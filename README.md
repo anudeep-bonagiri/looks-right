@@ -4,7 +4,8 @@ For students who study with AI: find out how often you accept a wrong worked sol
 
 ## What runs today
 
-- A ten round check in the browser. Part one shows five worked algebra solutions and asks how well you followed each. It does not say that two of them are wrong. Then it tells you, and shows each bad line in red with the fix beside it. Part two shows five more, and you tap the bad line or tap "All correct".
+- A ten round check in the browser. It opens straight into part one: five worked algebra solutions, and after each you say whether you could have done it yourself. It does not say that two of them are wrong. Then the five run back, each bad line turns red and hangs from one pin, and the characters that differ from the fix fall out. The fix is beside it. Put the fallen piece back, or tap the line, and the fix is set in. Part two shows five more, and you tap or pull the bad line or tap "All correct".
+- Keys 1, 2 and 3 press the three answers in part one. With reduced motion switched on in the system, nothing moves and everything still works by tap or key. Sound is off until you switch it on.
 - A result with two numbers: wrong ones accepted and right ones doubted. It also compares part one with part two.
 - A bank of 16 algebra solutions in `src/data/bank.json`. 10 are correct and 6 have one planted slip each.
 - A Python script that checks every line of every solution with SymPy and writes `src/data/check-report.json`. The site shows that report as a page.
@@ -24,6 +25,10 @@ npm run dev      # the app, on the address it prints
 npm run check    # check all 16 solutions with SymPy and rewrite the report
 npm test         # Python tests for the checker, then tests for scoring and screens
 ```
+
+Add `?seed=10` to the address to get the same ten solutions every time.
+
+The type is STIX Two Text and Libre Franklin, both under the SIL Open Font License, installed from fontsource. The sounds are made in the browser. There are no outside images.
 
 ## How a solution is checked
 
