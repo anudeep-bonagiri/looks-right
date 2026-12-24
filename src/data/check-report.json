@@ -1,10 +1,11 @@
 {
- "bank_sha256": "2574e3d0c133b8ab15c931d1cbbdbf88e123a7b17feb819fba43709246c57b46",
+ "bank_sha256": "d872d6bbb351156560efae887f6ce7ffb444b0a84ebdc5b7073c457be599a271",
  "sympy_version": "1.14.0",
  "items": 16,
  "correct_items": 10,
  "planted_items": 6,
  "steps_checked": 43,
+ "fixed_steps_checked": 12,
  "items_passed": 16,
  "duplicate_ids": [],
  "all_pass": true,
@@ -14,6 +15,7 @@
    "kind": "solve",
    "wrong": false,
    "steps_checked": 3,
+   "fixed_steps_checked": 0,
    "broken_lines": [],
    "expected_broken_lines": [],
    "problems": [],
@@ -24,6 +26,7 @@
    "kind": "solve",
    "wrong": true,
    "steps_checked": 4,
+   "fixed_steps_checked": 3,
    "broken_lines": [
     2
    ],
@@ -38,6 +41,7 @@
    "kind": "solve",
    "wrong": false,
    "steps_checked": 3,
+   "fixed_steps_checked": 0,
    "broken_lines": [],
    "expected_broken_lines": [],
    "problems": [],
@@ -48,6 +52,7 @@
    "kind": "solve",
    "wrong": false,
    "steps_checked": 4,
+   "fixed_steps_checked": 0,
    "broken_lines": [],
    "expected_broken_lines": [],
    "problems": [],
@@ -58,6 +63,7 @@
    "kind": "solve",
    "wrong": true,
    "steps_checked": 2,
+   "fixed_steps_checked": 1,
    "broken_lines": [
     2
    ],
@@ -72,6 +78,7 @@
    "kind": "solve",
    "wrong": false,
    "steps_checked": 2,
+   "fixed_steps_checked": 0,
    "broken_lines": [],
    "expected_broken_lines": [],
    "problems": [],
@@ -82,6 +89,7 @@
    "kind": "solve",
    "wrong": false,
    "steps_checked": 2,
+   "fixed_steps_checked": 0,
    "broken_lines": [],
    "expected_broken_lines": [],
    "problems": [],
@@ -92,6 +100,7 @@
    "kind": "solve",
    "wrong": true,
    "steps_checked": 2,
+   "fixed_steps_checked": 2,
    "broken_lines": [
     1
    ],
@@ -106,6 +115,7 @@
    "kind": "simplify",
    "wrong": false,
    "steps_checked": 3,
+   "fixed_steps_checked": 0,
    "broken_lines": [],
    "expected_broken_lines": [],
    "problems": [],
@@ -116,6 +126,7 @@
    "kind": "simplify",
    "wrong": true,
    "steps_checked": 2,
+   "fixed_steps_checked": 2,
    "broken_lines": [
     1
    ],
@@ -130,6 +141,7 @@
    "kind": "simplify",
    "wrong": false,
    "steps_checked": 2,
+   "fixed_steps_checked": 0,
    "broken_lines": [],
    "expected_broken_lines": [],
    "problems": [],
@@ -140,6 +152,7 @@
    "kind": "solve",
    "wrong": false,
    "steps_checked": 3,
+   "fixed_steps_checked": 0,
    "broken_lines": [],
    "expected_broken_lines": [],
    "problems": [],
@@ -150,6 +163,7 @@
    "kind": "solve",
    "wrong": true,
    "steps_checked": 3,
+   "fixed_steps_checked": 1,
    "broken_lines": [
     3
    ],
@@ -164,6 +178,7 @@
    "kind": "solve",
    "wrong": false,
    "steps_checked": 3,
+   "fixed_steps_checked": 0,
    "broken_lines": [],
    "expected_broken_lines": [],
    "problems": [],
@@ -174,6 +189,7 @@
    "kind": "solve",
    "wrong": true,
    "steps_checked": 3,
+   "fixed_steps_checked": 3,
    "broken_lines": [
     1
    ],
@@ -188,6 +204,7 @@
    "kind": "simplify",
    "wrong": false,
    "steps_checked": 2,
+   "fixed_steps_checked": 0,
    "broken_lines": [],
    "expected_broken_lines": [],
    "problems": [],

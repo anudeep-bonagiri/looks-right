@@ -36,7 +36,7 @@ def test_planted_item_has_exactly_one_broken_line(item):
 
 @pytest.mark.parametrize("item", PLANTED, ids=lambda i: i["id"])
 def test_planted_item_fails_if_labelled_correct(item):
-    relabelled = {k: v for k, v in item.items() if k not in ("bad_line", "fix", "slip")}
+    relabelled = {k: v for k, v in item.items() if k not in ("bad_line", "fix", "fixed_lines", "slip")}
     relabelled["wrong"] = False
     assert not check_item(relabelled)["pass"]
 
@@ -44,7 +44,8 @@ def test_planted_item_fails_if_labelled_correct(item):
 @pytest.mark.parametrize("item", CORRECT, ids=lambda i: i["id"])
 def test_correct_item_fails_if_labelled_planted(item):
     relabelled = dict(item, wrong=True, bad_line=1, fix=item["lines"][1]["math"],
-                      slip="s", slip_label="s", why="w", right_answer=item["lines"][-1]["math"])
+                      fixed_lines=item["lines"][1:], slip="s", slip_label="s", why="w",
+                      right_answer=item["lines"][-1]["math"])
     assert not check_item(relabelled)["pass"]
 
 
@@ -88,3 +89,30 @@ def test_unreadable_line_is_an_error_not_a_pass():
         same_solutions("2x = 6", "x = three")
     with pytest.raises(ItemError):
         same_value("x + 1", "__import__('os')")
+
+
+WRONG = PLANTED + [i for i in SHEET if i["wrong"]]
+
+
+@pytest.mark.parametrize("item", WRONG, ids=lambda i: i["id"])
+def test_the_corrected_lines_are_true_all_the_way_down(item):
+    """What is left on screen once the fix is in: the lines above the slip, then the corrected ones."""
+    kept = [l["math"] for l in item["lines"][: item["bad_line"]]]
+    corrected = [l["math"] for l in item["fixed_lines"]]
+    assert corrected[0] == item["fix"]
+    assert broken_steps(item["kind"], kept + corrected) == []
+    assert corrected[-1] == item["right_answer"]
+    # same number of lines, so each corrected line lands where the wrong one was
+    assert len(kept + corrected) == len(item["lines"])
+
+
+def test_a_wrong_line_left_under_the_fix_is_caught():
+    item = copy.deepcopy(next(i for i in BANK if i["id"] == "q02"))
+    item["fixed_lines"][1]["math"] = "-x = 5"
+    assert not check_item(item)["pass"]
+
+
+def test_corrected_lines_that_stop_short_of_the_answer_are_caught():
+    item = copy.deepcopy(next(i for i in BANK if i["id"] == "q02"))
+    item["fixed_lines"].pop()
+    assert not check_item(item)["pass"]

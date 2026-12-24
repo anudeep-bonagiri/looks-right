@@ -56,10 +56,27 @@
   ],
   "bad_line": 1,
   "fix": "6 - x + 4 = 3",
-  "slip": "dropped-minus",
-  "slip_label": "Dropped minus sign",
+  "slip": "minus-before-bracket",
+  "slip_label": "Minus in front of a bracket",
   "why": "Taking away x - 4 means taking away x and adding 4.",
-  "right_answer": "x = 7"
+  "right_answer": "x = 7",
+  "fixed_lines": [
+   {
+    "math": "6 - x + 4 = 3"
+   },
+   {
+    "math": "10 - x = 3",
+    "note": "Collect the numbers"
+   },
+   {
+    "math": "-x = -7",
+    "note": "Subtract 10 from both sides"
+   },
+   {
+    "math": "x = 7",
+    "note": "Multiply both sides by -1"
+   }
+  ]
  },
  {
   "id": "s3",
@@ -125,7 +142,16 @@
   "slip": "multiplied-one-term",
   "slip_label": "Multiplied only one term",
   "why": "The 3 multiplies both 2x and -5, so -5 becomes -15.",
-  "right_answer": "6x - 11"
+  "right_answer": "6x - 11",
+  "fixed_lines": [
+   {
+    "math": "6x - 15 + 4"
+   },
+   {
+    "math": "6x - 11",
+    "note": "Collect the numbers"
+   }
+  ]
  },
  {
   "id": "s6",
@@ -151,6 +177,15 @@
   "slip": "lost-negative-root",
   "slip_label": "Lost the negative square root",
   "why": "Both 5 and -5 square to 25, so there are two answers.",
-  "right_answer": "x = 7 or x = -3"
+  "right_answer": "x = 7 or x = -3",
+  "fixed_lines": [
+   {
+    "math": "x - 2 = 5 or x - 2 = -5"
+   },
+   {
+    "math": "x = 7 or x = -3",
+    "note": "Add 2 to both sides"
+   }
+  ]
  }
 ]

@@ -144,6 +144,12 @@ def check_item(item):
                 problems.append("fix is the same as the bad line")
             if not step_ok(kind, lines[bad - 1], fix):
                 problems.append("fix does not follow from the line above")
+            # what the page shows once the fix is in: every line of it has to be true
+            corrected = [line["math"] for line in item["fixed_lines"]]
+            if corrected[0] != fix or corrected[-1] != item.get("right_answer"):
+                problems.append("corrected lines must run from the fix to the right answer")
+            if broken_steps(kind, lines[:bad] + corrected):
+                problems.append("a corrected line does not follow")
             if step_ok(kind, lines[0], lines[-1]):
                 problems.append("final answer is still right, so the slip is arguable")
         for field in ("slip", "slip_label", "why", "right_answer"):
@@ -154,7 +160,7 @@ def check_item(item):
     else:
         if broken:
             problems.append("claims to be correct, script found broken lines %r" % broken)
-        for field in ("bad_line", "fix", "slip"):
+        for field in ("bad_line", "fix", "fixed_lines", "slip"):
             if item.get(field) is not None:
                 problems.append("correct item must not carry %s" % field)
 
@@ -163,6 +169,7 @@ def check_item(item):
         "kind": kind,
         "wrong": item["wrong"],
         "steps_checked": len(lines) - 1,
+        "fixed_steps_checked": len(item["fixed_lines"]) if item["wrong"] else 0,
         "broken_lines": broken,
         "expected_broken_lines": [item["bad_line"]] if item["wrong"] else [],
         "problems": problems,

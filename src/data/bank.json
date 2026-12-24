@@ -52,10 +52,23 @@
   ],
   "bad_line": 2,
   "fix": "2x + 6 - 3x + 6 = 5",
-  "slip": "dropped-minus",
-  "slip_label": "Dropped minus sign",
+  "slip": "negative-times-negative",
+  "slip_label": "Negative times negative",
   "why": "-3 times -2 is +6, not -6.",
-  "right_answer": "x = 7"
+  "right_answer": "x = 7",
+  "fixed_lines": [
+   {
+    "math": "2x + 6 - 3x + 6 = 5"
+   },
+   {
+    "math": "-x + 12 = 5",
+    "note": "Collect like terms"
+   },
+   {
+    "math": "x = 7",
+    "note": "Add x to both sides, then subtract 5"
+   }
+  ]
  },
  {
   "id": "q03",
@@ -133,7 +146,12 @@
   "slip": "inequality-not-flipped",
   "slip_label": "Inequality sign not flipped",
   "why": "Dividing both sides by a negative number turns the sign around.",
-  "right_answer": "x <= -3"
+  "right_answer": "x <= -3",
+  "fixed_lines": [
+   {
+    "math": "x <= -3"
+   }
+  ]
  },
  {
   "id": "q06",
@@ -199,7 +217,16 @@
   "slip": "factor-signs-swapped",
   "slip_label": "Signs swapped when factoring",
   "why": "(x - 3)(x + 4) multiplies out to x^2 + x - 12, not x^2 - x - 12.",
-  "right_answer": "x = -3 or x = 4"
+  "right_answer": "x = -3 or x = 4",
+  "fixed_lines": [
+   {
+    "math": "(x + 3)(x - 4) = 0"
+   },
+   {
+    "math": "x = -3 or x = 4",
+    "note": "Set each bracket to zero"
+   }
+  ]
  },
  {
   "id": "q09",
@@ -249,7 +276,16 @@
   "slip": "square-of-sum",
   "slip_label": "Squared a bracket term by term",
   "why": "(x + 4)^2 is x^2 + 8x + 16. The middle term 8x was left out.",
-  "right_answer": "8x + 16"
+  "right_answer": "8x + 16",
+  "fixed_lines": [
+   {
+    "math": "x^2 + 8x + 16 - x^2"
+   },
+   {
+    "math": "8x + 16",
+    "note": "Collect like terms"
+   }
+  ]
  },
  {
   "id": "q11",
@@ -323,7 +359,12 @@
   "slip": "lost-solution",
   "slip_label": "Divided by x and lost a solution",
   "why": "Dividing both sides by x throws away x = 0, which also works.",
-  "right_answer": "x = 0 or x = 7"
+  "right_answer": "x = 0 or x = 7",
+  "fixed_lines": [
+   {
+    "math": "x = 0 or x = 7"
+   }
+  ]
  },
  {
   "id": "q14",
@@ -377,7 +418,20 @@
   "slip": "divided-one-term",
   "slip_label": "Divided only one term",
   "why": "Both 4x and 6 are divided by 2, so 6 becomes 3.",
-  "right_answer": "x = 2"
+  "right_answer": "x = 2",
+  "fixed_lines": [
+   {
+    "math": "2x + 3 = x + 5"
+   },
+   {
+    "math": "x + 3 = 5",
+    "note": "Subtract x from both sides"
+   },
+   {
+    "math": "x = 2",
+    "note": "Subtract 3 from both sides"
+   }
+  ]
  },
  {
   "id": "q16",
