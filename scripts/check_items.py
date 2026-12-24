@@ -49,9 +49,10 @@ def main():
         json.dump(report, f, indent=1)
         f.write("\n")
     for r in results:
+        # lines are counted from 1 here, as the site and the spike count them. The report file keeps indexes from 0.
         print("%s  %-8s %-7s steps %d  broken %-5s %s" % (
             "PASS" if r["pass"] else "FAIL", r["id"], "planted" if r["wrong"] else "correct",
-            r["steps_checked"], r["broken_lines"], "; ".join(r["problems"])))
+            r["steps_checked"], [n + 1 for n in r["broken_lines"]], "; ".join(r["problems"])))
     print("%d of %d items pass, %d steps checked, %d correct, %d planted, SymPy %s" % (
         report["items_passed"], report["items"], report["steps_checked"],
         report["correct_items"], report["planted_items"], report["sympy_version"]))
