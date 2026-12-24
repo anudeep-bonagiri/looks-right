@@ -114,7 +114,8 @@ export const angleFor = (el, px) => (Math.atan(px / Math.max(el.offsetWidth, 1))
 // specs: [{ text, x, y, w, h }] in host coordinates. gap() gives the hole they came from.
 export function spawnPieces(host, specs, { fontSize, still, onSeat, gap, label }) {
   const W = () => host.clientWidth
-  const floor = (p) => host.clientHeight - p.h - 3
+  // a piece lies at a small angle, so its low end needs room or the bottom edge cuts it off
+  const floor = (p) => host.clientHeight - p.h - 3 - Math.abs(Math.sin((p.lie * Math.PI) / 180)) * (p.w / 2)
   let gone = false
   let stop = null
   const pieces = specs.map((s, i) => {

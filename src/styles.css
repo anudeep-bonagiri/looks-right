@@ -175,6 +175,7 @@ button.line[aria-disabled='true'] { cursor: default; }
 .cap { padding: 10px var(--side) 0 var(--edge); font-size: 13px; line-height: 1.35; opacity: 0; }
 .cap.on { opacity: 1; transition: opacity 300ms 500ms; }
 .cap h3 { font: 700 13px/1.3 var(--text); }
+.cap .todo { font-weight: 500; }
 .cap .fix { margin: 2px 0; }
 .cap .fix small { font: 500 12.5px var(--text); color: var(--ink2); margin-right: 6px; }
 .cap .fix .math { font-size: 21px; }

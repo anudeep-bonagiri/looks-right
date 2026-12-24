@@ -55,7 +55,7 @@ function useViewHeight() {
 function rowsRoom(mode, { W, H }, viewH) {
   const wide = W >= 760
   const view = viewH || H - 44 - (mode === 'one' ? (wide ? 150 : 250) : wide ? 230 : 260)
-  return view - 40 - (mode === 'one' ? 50 : 176)
+  return view - 40 - (mode === 'one' ? 50 : 196)
 }
 
 // Type size and row height so the widest line spans the column. Every line starts at one left edge
@@ -353,6 +353,7 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
           <h3>
             Line {item.bad_line + 1}: {item.slip_label.toLowerCase()}
           </h3>
+          {!fixed && <p className="todo">Tap the red line, or drag the fallen piece back, to put the fix in.</p>}
           <p className="fix">
             <small>fix</small> <span className="math">{pretty(item.fix)}</span>
           </p>
@@ -569,8 +570,8 @@ export function Reveal({ answers, onNext, onReport }) {
       </Log>
       <div className="dock rise late">
         <p className="fine">
-          This page did not tell you that some solutions had a mistake. That was the test. Put the fallen
-          piece back, or tap the red line. The other {p.rightShown} were correct.
+          That was the test: this page never said that some solutions had a mistake. The other{' '}
+          {p.rightShown} were correct.
           {p.rightDoubted > 0 ? ` You doubted ${p.rightDoubted} of them.` : ''}
         </p>
         <div className="bars two">
