@@ -281,7 +281,8 @@ export function dropHeap(host, texts, { fontSize, still, minus }) {
     const room = Math.max(host.clientWidth - w - 16, 0)
     const x = 8 + room * [0.3, 0.75, 0.12, 0.6, 0.45][i % 5]
     const lie = [-5, 4, -2.5, 6, -9][i % 5]
-    const restY = host.clientHeight - h - 2 - i * lineH * 1.3
+    const dip = Math.abs(Math.sin((lie * Math.PI) / 180)) * (w / 2)
+    const restY = host.clientHeight - h - 2 - dip - i * lineH * 1.3
     const p = { el, x, y: still ? restY : -h - 40 - i * 160, vy: 0, rot: still ? lie : lie * 3, lie, restY, hits: 0, rest: still }
     el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.rot}deg)`
     return p
