@@ -16,7 +16,7 @@ For students who study with AI: find out how often you accept a wrong worked sol
 
 ## Run it
 
-Needs Node 22 or newer and Python 3 with SymPy (`pip install -r requirements.txt`).
+Built and tested on Node 24 and Python 3 with SymPy 1.14 (`pip install -r requirements.txt`).
 
 ```
 npm install
