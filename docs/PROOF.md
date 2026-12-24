@@ -65,3 +65,46 @@ PASS  q16      correct steps 2  broken []
 16 of 16 items pass, 43 steps checked, 10 correct, 6 planted, SymPy 1.14.0
 PASS
 ```
+
+## 2026-12-24 14:15 PASS command: `python3 scripts/check_items.py`
+Commit: db8d103
+Exit 0 in 1 s
+```
+PASS  q01      correct steps 3  broken []    
+PASS  q02      planted steps 4  broken [3]   
+PASS  q03      correct steps 3  broken []    
+PASS  q04      correct steps 4  broken []    
+PASS  q05      planted steps 2  broken [3]   
+PASS  q06      correct steps 2  broken []    
+PASS  q07      correct steps 2  broken []    
+PASS  q08      planted steps 2  broken [2]   
+PASS  q09      correct steps 3  broken []    
+PASS  q10      planted steps 2  broken [2]   
+PASS  q11      correct steps 2  broken []    
+PASS  q12      correct steps 3  broken []    
+PASS  q13      planted steps 3  broken [4]   
+PASS  q14      correct steps 3  broken []    
+PASS  q15      planted steps 3  broken [2]   
+PASS  q16      correct steps 2  broken []    
+16 of 16 items pass, 43 steps checked, 10 correct, 6 planted, SymPy 1.14.0
+Paper sheet, six new solutions:
+PASS  s1       correct steps 4  broken []    
+PASS  s2       planted steps 4  broken [2]   
+PASS  s3       correct steps 2  broken []    
+PASS  s4       correct steps 2  broken []    
+PASS  s5       planted steps 2  broken [2]   
+PASS  s6       planted steps 2  broken [2]   
+6 of 6 on the sheet pass, 16 steps checked, 3 planted, none repeated from the bank
+PASS
+```
+
+## 2026-12-24 14:15 PASS command: `python3 scripts/plan_sim.py`
+Commit: db8d103
+Exit 0 in 2 s
+```
+24 students, 12 a group, 3 wrong solutions each, 20000 made-up runs per line
+real effect  0 points: the 15 point rule is met in 12% of runs
+real effect 15 points: the 15 point rule is met in 49% of runs
+real effect 25 points: the 15 point rule is met in 79% of runs
+real effect 35 points: the 15 point rule is met in 95% of runs
+```
