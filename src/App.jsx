@@ -493,7 +493,6 @@ function PartOne({ items, index, answers, onAnswer }) {
       </Log>
       <div className="dock rise">
         <h1 className="ask">Looks right. Could you have done it yourself?</h1>
-        <p className="fine">Five worked algebra solutions. Read each one, answer, and move on.</p>
         <div className="bars three">
           <button type="button" onClick={() => onAnswer('could')}>
             <kbd aria-hidden="true">1</kbd>I could have done this
