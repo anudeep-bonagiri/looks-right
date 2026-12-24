@@ -61,9 +61,9 @@ const isShort = ({ W, H }) => H <= 500 && W > H
 const SIDE = 270
 const NOTE = 116
 function rowsRoom(mode, win, viewH) {
-  const { W, H } = win
+  const { H } = win
   if (isShort(win)) return (viewH || H - 114) - 26 - (mode === 'one' ? 30 : 0)
-  return (viewH || H - 220) - 40 - UNDER[mode] - (W >= 760 && mode !== 'one' ? 14 : 0)
+  return (viewH || H - 220) - 40 - UNDER[mode]
 }
 
 // Type size and row height so the widest line spans the column. Every line starts at one left edge
@@ -156,8 +156,8 @@ function Cells({ col, out, hole, caret, fails }) {
 // line the bank marks as bad lets go of its right pin and the characters that differ fall out.
 // tapped: part two only. A line index, or null for "all correct".
 // step, for a wrong solution once it is shown: 0 the bad line hangs, 1 the answer has been put
-// back into line 1, 2 the corrected lines are in. The button under the page and the red line both move it on.
-function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, tapped, onTap, off, step = 0, onStep }) {
+// back into line 1, 2 the corrected lines are in (then `after` is set under the check). The button under the page and the red line both move it on.
+function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, tapped, onTap, off, step = 0, onStep, after }) {
   const host = useRef(null)
   const slabs = useRef([])
   const pieces = useRef(null)
@@ -416,6 +416,7 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
           <p className="check" role="status" ref={found}>
             {glue(!item.wrong || step === 1 ? sentence(tried) : fixed ? sentence(putFixBack(item)) : '')}
           </p>
+          {fixed && after && <p className="after">{after}</p>}
         </div>
       )}
     </section>
@@ -625,6 +626,9 @@ export function Reveal({ answers, steps = {}, onStep, onNext, onReport }) {
     else if (next !== undefined) other()
     else onNext()
   }
+  const others =
+    `The other ${p.rightShown} were correct.` +
+    (p.rightDoubted > 0 ? ` You doubted ${p.rightDoubted === p.rightShown ? 'them all' : p.rightDoubted}.` : '')
   const said = (a) => (a.wasWrong && a.said === 'doubt' ? `${SAID.doubt} Good catch.` : SAID[a.said])
   return (
     <main className={`scene reveal p-${phase}`}>
@@ -644,14 +648,11 @@ export function Reveal({ answers, steps = {}, onStep, onNext, onReport }) {
             step={stepOf(i)}
             onStep={(step) => onStep(a.itemId, step)}
             off={i !== at}
+            after={i === planted.at(-1) ? others : null}
           />
         ))}
       </Log>
       <div className="dock rise late" inert={phase !== 'shown' || undefined}>
-        <p className={next === undefined && !doing ? 'fine' : 'fine off'}>
-          The other {p.rightShown} were correct.
-          {p.rightDoubted > 0 ? ` You doubted ${p.rightDoubted === p.rightShown ? 'them all' : p.rightDoubted}.` : ''}
-        </p>
         <div className="bars">
           <button type="button" onClick={forward}>
             {doing ?? (next !== undefined ? 'Show the other one' : 'Start part two')}
