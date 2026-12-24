@@ -9,6 +9,11 @@
   --bar: 54px;
   --side: 18px;
   --edge: 44px; /* the one left edge: name, instruction, every line, every note, the question */
+  color-scheme: light dark;
+}
+/* dark: the same two colours, swapped. The red is lighter so it still reads on black-green */
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0e2a1d; --ink: #9be3bc; --ink2: #7fc7a2; --red: #ff7b6e; --hover: #b9efd3; }
 }
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
