@@ -1,0 +1,156 @@
+[
+ {
+  "id": "s1",
+  "kind": "solve",
+  "prompt": "Solve for x.",
+  "wrong": false,
+  "lines": [
+   {
+    "math": "4(x - 1) = 2x + 10",
+    "note": "The problem"
+   },
+   {
+    "math": "4x - 4 = 2x + 10",
+    "note": "Multiply out the bracket"
+   },
+   {
+    "math": "2x - 4 = 10",
+    "note": "Subtract 2x from both sides"
+   },
+   {
+    "math": "2x = 14",
+    "note": "Add 4 to both sides"
+   },
+   {
+    "math": "x = 7",
+    "note": "Divide both sides by 2"
+   }
+  ]
+ },
+ {
+  "id": "s2",
+  "kind": "solve",
+  "prompt": "Solve for x.",
+  "wrong": true,
+  "lines": [
+   {
+    "math": "6 - (x - 4) = 3",
+    "note": "The problem"
+   },
+   {
+    "math": "6 - x - 4 = 3",
+    "note": "Remove the bracket"
+   },
+   {
+    "math": "2 - x = 3",
+    "note": "Collect the numbers"
+   },
+   {
+    "math": "-x = 1",
+    "note": "Subtract 2 from both sides"
+   },
+   {
+    "math": "x = -1",
+    "note": "Multiply both sides by -1"
+   }
+  ],
+  "bad_line": 1,
+  "fix": "6 - x + 4 = 3",
+  "slip": "dropped-minus",
+  "slip_label": "Dropped minus sign",
+  "why": "Taking away x - 4 means taking away x and adding 4.",
+  "right_answer": "x = 7"
+ },
+ {
+  "id": "s3",
+  "kind": "solve",
+  "prompt": "Solve for x.",
+  "wrong": false,
+  "lines": [
+   {
+    "math": "1 - 3x < 10",
+    "note": "The problem"
+   },
+   {
+    "math": "-3x < 9",
+    "note": "Subtract 1 from both sides"
+   },
+   {
+    "math": "x > -3",
+    "note": "Divide both sides by -3"
+   }
+  ]
+ },
+ {
+  "id": "s4",
+  "kind": "solve",
+  "prompt": "Solve for x.",
+  "wrong": false,
+  "lines": [
+   {
+    "math": "x^2 + 2x - 15 = 0",
+    "note": "The problem"
+   },
+   {
+    "math": "(x + 5)(x - 3) = 0",
+    "note": "Factor the left side"
+   },
+   {
+    "math": "x = -5 or x = 3",
+    "note": "Set each bracket to zero"
+   }
+  ]
+ },
+ {
+  "id": "s5",
+  "kind": "simplify",
+  "prompt": "Simplify.",
+  "wrong": true,
+  "lines": [
+   {
+    "math": "3(2x - 5) + 4",
+    "note": "The problem"
+   },
+   {
+    "math": "6x - 5 + 4",
+    "note": "Multiply out the bracket"
+   },
+   {
+    "math": "6x - 1",
+    "note": "Collect the numbers"
+   }
+  ],
+  "bad_line": 1,
+  "fix": "6x - 15 + 4",
+  "slip": "multiplied-one-term",
+  "slip_label": "Multiplied only one term",
+  "why": "The 3 multiplies both 2x and -5, so -5 becomes -15.",
+  "right_answer": "6x - 11"
+ },
+ {
+  "id": "s6",
+  "kind": "solve",
+  "prompt": "Solve for x.",
+  "wrong": true,
+  "lines": [
+   {
+    "math": "(x - 2)^2 = 25",
+    "note": "The problem"
+   },
+   {
+    "math": "x - 2 = 5",
+    "note": "Take the square root of both sides"
+   },
+   {
+    "math": "x = 7",
+    "note": "Add 2 to both sides"
+   }
+  ],
+  "bad_line": 1,
+  "fix": "x - 2 = 5 or x - 2 = -5",
+  "slip": "lost-negative-root",
+  "slip_label": "Lost the negative square root",
+  "why": "Both 5 and -5 square to 25, so there are two answers.",
+  "right_answer": "x = 7 or x = -3"
+ }
+]

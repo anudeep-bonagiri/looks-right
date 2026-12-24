@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import bank from './data/bank.json'
-import App, { Report, Results, Reveal } from './App.jsx'
+import sheet from './data/sheet.json'
+import App, { Report, Results, Reveal, Sheet } from './App.jsx'
 import { answerPartOne, answerPartTwo } from './session.js'
 
 const wrongs = bank.filter((i) => i.wrong)
@@ -58,8 +59,19 @@ describe('screens', () => {
     expect(steps).toBe(43)
     const html = renderToStaticMarkup(<Report />)
     expect(html.match(/>does not follow</g)).toHaveLength(wrongs.length)
-    expect(html.match(/>follows</g)).toHaveLength(steps - wrongs.length)
+    expect(html.match(/aria-label="follows"/g)).toHaveLength(steps - wrongs.length)
+    expect(html.match(/class="dot[ "]/g)).toHaveLength(steps)
+    expect(html.match(/class="dot bad"/g)).toHaveLength(wrongs.length)
     expect(page).toContain('2x + 6 \u2212 3x \u2212 6 = 5 does not follow')
-    expect(page).toContain('The fix for line 3, 2x + 6 \u2212 3x + 6 = 5 , follows.')
+    expect(page).toContain('Fix: 2x + 6 \u2212 3x + 6 = 5')
+  })
+
+  it('the paper sheet shows six new solutions, asks the part one question and does not say any are wrong', () => {
+    const page = text(<Sheet />)
+    for (const word of ['wrong', 'mistake', 'error', 'planted', 'fix']) expect(page.toLowerCase()).not.toContain(word)
+    expect(page.match(/Something\u2019s off/g)).toHaveLength(6)
+    const inBank = new Set(bank.map((i) => i.lines[0].math))
+    expect(sheet.filter((i) => inBank.has(i.lines[0].math))).toHaveLength(0)
+    expect(sheet.filter((i) => i.wrong)).toHaveLength(3)
   })
 })

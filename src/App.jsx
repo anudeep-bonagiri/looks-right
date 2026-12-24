@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import bank from './data/bank.json'
 import report from './data/check-report.json'
+import sheet from './data/sheet.json'
 import { columns, pretty, slipDiff } from './math.js'
 import { angleFor, angleOf, dropHeap, holdAt, isStill, sound, spawnPieces, swingTo, widthEm } from './scene.js'
 import {
@@ -748,60 +749,61 @@ export function Report({ onBack, backLabel = 'Back', over }) {
   }, [over, onBack])
   const page = (
     <main className="report">
-      <h1>
-        {report.items} solutions. {report.steps_checked} steps. A script checked every one.
-      </h1>
+      <h1>A script checked all {report.steps_checked} steps</h1>
       <p>
-        {report.items_passed} of {report.items} solutions pass. {report.correct_items} correct,{' '}
-        {report.planted_items} planted.
+        {report.items_passed} of {report.items} solutions pass. {report.planted_items} have one wrong line, put there on purpose.
       </p>
-      <details>
-        <summary className="quiet">How the script checks</summary>
-        <p>
-          A Python script reads the same text you saw and uses SymPy {report.sympy_version} to test that
-          each line follows from the line above it. A correct solution must have no broken line. A planted
-          solution has one wrong line put in on purpose. It must have exactly one broken line, on the line
-          we say, and its fix must follow.
-        </p>
-        <p>
-          The short notes beside each line in the check are written by hand and are not checked by the
-          script.
-        </p>
-      </details>
       <ol className="checked">
         {report.results.map((r) => {
           const item = byId[r.id]
           if (!item) return null
           return (
             <li key={r.id}>
-              <h2>
-                {r.id}. {item.prompt}{' '}
-                <small>
-                  {r.wrong ? 'Planted' : 'Correct'}, {r.steps_checked} steps, {r.pass ? 'pass' : 'FAIL'}
-                </small>
-              </h2>
-              <ol>
-                {item.lines.map((line, i) => {
-                  const broken = r.broken_lines.includes(i)
-                  return (
-                    <li key={i} className={broken ? 'broken' : undefined}>
-                      <span className="n">{i + 1}</span>
-                      <span className="math">{pretty(line.math)}</span>
-                      <span className="v">{i === 0 ? 'the problem' : broken ? 'does not follow' : 'follows'}</span>
+              {/* The first planted one starts open: it shows what the script catches. */}
+              <details open={r.id === report.results.find((x) => x.wrong).id}>
+                <summary aria-label={`Solution ${Number(r.id.slice(1))}, ${r.wrong ? 'planted' : 'correct'}, ${r.steps_checked} steps, ${r.pass ? 'pass' : 'FAIL'}`}>
+                  <span className="n">{Number(r.id.slice(1))}</span>
+                  <span className="dots" aria-hidden="true">
+                    {item.lines.slice(1).map((_, i) => (
+                      <i key={i} className={r.broken_lines.includes(i + 1) ? 'dot bad' : 'dot'} />
+                    ))}
+                  </span>
+                  {!r.pass && <b className="broken">FAIL</b>}
+                </summary>
+                <ol data-sample>
+                  {item.lines.map((line, i) => {
+                    const broken = r.broken_lines.includes(i)
+                    return (
+                      <li key={i} className={broken ? 'broken' : undefined}>
+                        <span className="n">{i + 1}</span>
+                        <span className="math">{pretty(line.math)}</span>
+                        <span className="v">{i === 0 ? '' : broken ? 'does not follow' : <span aria-label="follows">✓</span>}</span>
+                      </li>
+                    )
+                  })}
+                  {r.wrong && r.pass && (
+                    <li className="mend">
+                      Fix: <span className="math">{pretty(item.fix)}</span>
                     </li>
-                  )
-                })}
-              </ol>
-              {r.wrong && r.pass && (
-                <p className="mend">
-                  {item.slip_label}. The fix for line {item.bad_line + 1},{' '}
-                  <span className="math">{pretty(item.fix)}</span>, follows.
-                </p>
-              )}
+                  )}
+                </ol>
+              </details>
             </li>
           )
         })}
       </ol>
+      <details className="how">
+        <summary className="quiet">How the script checks</summary>
+        <p>
+          A Python script reads the same text you saw and uses SymPy {report.sympy_version} to test that
+          each line follows from the line above it. A correct solution must have no broken line. A planted
+          solution must have exactly one, on the line we say, and its fix must follow.
+        </p>
+        <p>
+          The short notes beside each line in the check are written by hand and are not checked by the
+          script.
+        </p>
+      </details>
       <div className="bars">
         <button type="button" ref={back} onClick={onBack}>
           {backLabel}
@@ -814,6 +816,44 @@ export function Report({ onBack, backLabel = 'Back', over }) {
     <div className="over" role="dialog" aria-modal="true" aria-label="Check report">
       {page}
     </div>
+  )
+}
+
+// ?sheet in the address: six new solutions to print, for a test on paper a week after the check.
+// It asks the same question with the same three answers as part one, and does not say that any are wrong.
+export function Sheet() {
+  return (
+    <main className="sheet">
+      <div className="bars no-print">
+        <button type="button" onClick={() => window.print()}>
+          Print this sheet
+        </button>
+      </div>
+      <h1>Could you have done each of these yourself?</h1>
+      <p>Tick one box for each. No name needed.</p>
+      <ol data-sample>
+        {sheet.map((item, k) => (
+          <li key={item.id}>
+            <h2>
+              {k + 1}. {item.prompt}
+            </h2>
+            <ol>
+              {item.lines.map((line, i) => (
+                <li key={i}>
+                  <span className="math">{pretty(line.math)}</span>
+                  {i > 0 && <small>{pretty(line.note)}</small>}
+                </li>
+              ))}
+            </ol>
+            <p className="ticks">
+              <span>I could do this</span>
+              <span>Not yet</span>
+              <span>Something’s off</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+    </main>
   )
 }
 
@@ -833,8 +873,8 @@ function seededRng() {
 }
 
 // ?report in the address opens the check report first.
-const startsOnReport = () =>
-  typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('report')
+const inAddress = (name) =>
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).has(name)
 
 export default function App() {
   const [session, setSession] = useState(() => pickSession(bank, seededRng()))
@@ -842,7 +882,7 @@ export default function App() {
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState([])
   // 'address': the visitor came for the report. 'over': opened on top of a sitting.
-  const [reportOpen, setReportOpen] = useState(() => (startsOnReport() ? 'address' : null))
+  const [reportOpen, setReportOpen] = useState(() => (inAddress('report') ? 'address' : null))
   const go = (next) => {
     setScreen(next)
     setIndex(0)
@@ -851,6 +891,7 @@ export default function App() {
   const partOne = answers.filter((a) => a.part === 1)
   const openReport = () => setReportOpen('over')
 
+  if (inAddress('sheet')) return <Sheet />
   if (reportOpen === 'address') {
     return (
       <Report

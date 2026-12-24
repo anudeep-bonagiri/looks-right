@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from checker import ItemError, broken_steps, check_item, same_solutions, same_value  # noqa: E402
 
 BANK = json.load(open(os.path.join(ROOT, "src", "data", "bank.json")))
+SHEET = json.load(open(os.path.join(ROOT, "src", "data", "sheet.json")))
 CORRECT = [i for i in BANK if not i["wrong"]]
 PLANTED = [i for i in BANK if i["wrong"]]
 
@@ -21,7 +22,7 @@ def test_bank_shape():
     assert len({i["slip"] for i in PLANTED}) == 6
 
 
-@pytest.mark.parametrize("item", BANK, ids=lambda i: i["id"])
+@pytest.mark.parametrize("item", BANK + SHEET, ids=lambda i: i["id"])
 def test_every_item_passes(item):
     report = check_item(item)
     assert report["pass"], report["problems"]

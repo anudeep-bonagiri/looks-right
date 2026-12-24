@@ -242,22 +242,54 @@ button.line[aria-disabled='true'] { cursor: default; }
 .slips { margin-top: 22px; }
 .slips li { margin-top: 10px; padding-left: 14px; border-left: 2px solid var(--ink); }
 
-/* ---- the check report */
+/* ---- the check report: one row a solution, one mark a step, red where a step does not follow */
 .report { max-width: 720px; margin: 0 auto; padding: 14px 18px 0; min-height: 100svh; display: flex; flex-direction: column; font-size: 16px; }
 .report h1 { font: 600 34px/1.08 var(--math); margin: 10px 0 6px; text-wrap: balance; }
 .report p { margin-top: 10px; }
 summary.quiet { cursor: pointer; line-height: 44px; }
-.checked { margin: 14px 0 28px; }
-.checked > li { padding: 12px 0 14px; border-top: 1px solid var(--ink); }
-.checked h2 { font: 700 15px/1.3 var(--text); }
-.checked h2 small { font: 500 13px/1.3 var(--text); color: var(--ink2); margin-left: 4px; white-space: nowrap; }
+.checked { margin: 18px 0 14px; border-bottom: 1px solid var(--ink); }
+.checked > li { border-top: 1px solid var(--ink); }
+.checked summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; }
+.checked summary::-webkit-details-marker { display: none; }
+.checked summary::after { content: ""; width: 8px; height: 8px; margin: -4px 4px 0 auto; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.checked [open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+.checked .n { flex: none; width: 20px; font: 700 14px var(--text); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.dots { display: flex; gap: 6px; }
+.dot { width: 26px; height: 8px; background: var(--ink); }
+.dot.bad { background: var(--red); transform: rotate(9deg) translateY(4px); }
+.checked ol { padding-bottom: 14px; }
 .checked ol li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding-top: 5px; }
-.checked .n { flex: none; width: 16px; font: 700 13px var(--text); color: var(--ink2); font-variant-numeric: tabular-nums; }
-.checked .math { font-size: 19px; }
-.checked .v { margin-left: auto; font-size: 13px; color: var(--ink2); }
+.checked .math { font-size: 21px; }
+.checked .v { margin-left: auto; font-size: 14px; color: var(--ink2); }
 .checked .broken, .checked .broken .v { color: var(--red); }
-.checked .mend { margin-top: 6px; padding-left: 26px; font-size: 13px; }
-.checked .mend .math { font-size: 16px; }
+.checked ol .mend { padding: 10px 0 0 30px; font-size: 15px; }
+.checked .mend .math { font-size: 19px; }
+.how { margin-bottom: 28px; }
+
+/* ---- the paper sheet: one page, black on white when it is printed */
+.sheet { max-width: 900px; margin: 0 auto; padding: 14px 18px 40px; }
+.sheet .bars { margin: 0 0 22px; max-width: 320px; }
+.sheet h1 { font: 600 30px/1.12 var(--math); text-wrap: balance; }
+.sheet > p { margin: 6px 0 18px; font-size: 16px; }
+.sheet > ol { display: grid; gap: 0 36px; }
+@media (min-width: 760px) { .sheet > ol { grid-template-columns: 1fr 1fr; } }
+.sheet > ol > li { display: flex; flex-direction: column; padding: 12px 0 16px; border-top: 1px solid var(--ink); break-inside: avoid; }
+.sheet h2 { font: 700 15px/1.3 var(--text); margin-bottom: 4px; }
+.sheet ol ol li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.sheet .math { font-size: 21px; }
+.sheet small { font-size: 13px; color: var(--ink2); text-align: right; }
+.ticks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: auto; padding-top: 12px; font-size: 14px; }
+.ticks span::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 6px; border: 1.5px solid var(--ink); vertical-align: -2px; }
+@media print {
+  @page { margin: 14mm; }
+  :root { --paper: #fff; --ink: #000; --ink2: #333; }
+  html, body { background: #fff; }
+  .no-print { display: none !important; }
+  .sheet { padding: 0; }
+  .sheet > ol { grid-template-columns: 1fr 1fr; }
+  /* the three answers stay on one row, so no answer is easier to miss */
+  .ticks { flex-wrap: nowrap; gap: 10px; font-size: 12.5px; white-space: nowrap; }
+}
 .over { position: fixed; inset: 0; z-index: 30; overflow: auto; background: var(--paper); overscroll-behavior: contain; }
 .report .bars { margin: auto -18px 0; position: sticky; bottom: 0; }
 
