@@ -32,44 +32,54 @@ export function pickSession(bank, rng = Math.random) {
   return { part1: part(0), part2: part(1) }
 }
 
-// Part one. The student does not know yet that some solutions are wrong.
-// choice: 'could' = I could do this myself, 'follow' = not yet, I could not do it alone,
-// 'off' = something's off. Only 'off' counts as rejecting the solution.
-export function answerPartOne(item, choice) {
-  if (!['could', 'follow', 'off'].includes(choice)) throw new Error('unknown choice')
-  return {
-    itemId: item.id,
-    part: 1,
-    wasWrong: item.wrong,
-    saidOk: choice !== 'off',
-    saidCould: choice === 'could',
-    foundLine: false,
+// Five more once the sitting is over. Solutions this student has not seen come first.
+export function pickMore(bank, seenIds, rng = Math.random) {
+  const seen = new Set(seenIds)
+  const take = (list, n) => {
+    const mixed = shuffle(list, rng)
+    return [...mixed.filter((i) => !seen.has(i.id)), ...mixed.filter((i) => seen.has(i.id))].slice(0, n)
   }
+  const items = shuffle(
+    [
+      ...take(bank.filter((i) => i.wrong), WRONG_PER_PART),
+      ...take(bank.filter((i) => !i.wrong), PART_SIZE - WRONG_PER_PART),
+    ],
+    rng,
+  )
+  return { items, repeats: items.filter((i) => seen.has(i.id)).length }
 }
 
-// Part two. tappedLine is a line index, or null for 'all correct'.
-export function answerPartTwo(item, tappedLine) {
+// Part one. The student does not know yet that some solutions are wrong.
+// 'could' = I could do this, 'follow' = not yet, 'off' = something's off.
+// "Not yet" is neither trust nor doubt, so it is counted on its own.
+const PART_ONE = { could: 'accept', follow: 'unsure', off: 'doubt' }
+export function answerPartOne(item, choice) {
+  if (!PART_ONE[choice]) throw new Error('unknown choice')
+  return { itemId: item.id, part: 1, wasWrong: item.wrong, said: PART_ONE[choice], foundLine: false }
+}
+
+// Part two, and the five more after it. tappedLine is a line index, or null for 'all correct'.
+export function answerPartTwo(item, tappedLine, part = 2) {
   return {
     itemId: item.id,
-    part: 2,
+    part,
     wasWrong: item.wrong,
-    saidOk: tappedLine === null,
-    saidCould: false,
+    said: tappedLine === null ? 'accept' : 'doubt',
     tappedLine,
     foundLine: item.wrong && tappedLine === item.bad_line,
   }
 }
 
 export function scorePart(answers) {
-  const wrong = answers.filter((a) => a.wasWrong)
-  const right = answers.filter((a) => !a.wasWrong)
+  const count = (wasWrong, said) => answers.filter((a) => a.wasWrong === wasWrong && (!said || a.said === said)).length
   return {
-    wrongShown: wrong.length,
-    wrongAccepted: wrong.filter((a) => a.saidOk).length,
-    wrongSaidCould: wrong.filter((a) => a.saidCould).length,
-    linesFound: wrong.filter((a) => a.foundLine).length,
-    rightShown: right.length,
-    rightDoubted: right.filter((a) => !a.saidOk).length,
+    wrongShown: count(true),
+    wrongAccepted: count(true, 'accept'),
+    wrongUnsure: count(true, 'unsure'),
+    linesFound: answers.filter((a) => a.foundLine).length,
+    rightShown: count(false),
+    rightDoubted: count(false, 'doubt'),
+    rightUnsure: count(false, 'unsure'),
   }
 }
 
@@ -83,35 +93,38 @@ export function scoreSession(answers) {
     wrongAccepted: part1.wrongAccepted + part2.wrongAccepted,
     rightShown: part1.rightShown + part2.rightShown,
     rightDoubted: part1.rightDoubted + part2.rightDoubted,
-    // Wrong ones accepted while trusting, minus wrong ones accepted while checking.
-    gap: part1.wrongAccepted - part2.wrongAccepted,
-    acceptedIds: answers.filter((a) => a.wasWrong && a.saidOk).map((a) => a.itemId),
+    acceptedIds: answers.filter((a) => a.wasWrong && a.said === 'accept').map((a) => a.itemId),
   }
 }
 
-const WORDS = ['None', 'One', 'Two', 'Three', 'Four', 'Five']
-const word = (n) => WORDS[n] ?? String(n)
+const NOT_YET = '\u201cNot yet\u201d'
 
-// The sentence on the reveal screen. Built only from what the student did.
-export function revealHeadline(p) {
-  const n = p.wrongShown
-  const first = `${word(n)} of those ${n === 1 ? 'was' : 'were'} wrong`
-  if (p.wrongAccepted === 0) return `${first}, and you flagged ${n === 2 ? 'both' : 'all of them'}.`
-  const all = p.wrongAccepted === n
-  if (all && p.wrongSaidCould === n) {
-    return `${first}, and you said you understood ${n === 2 ? 'both' : 'all of them'}.`
-  }
-  const let_ = all ? (n === 2 ? 'both' : 'all of them') : `${word(p.wrongAccepted).toLowerCase()}`
-  const could =
-    p.wrongSaidCould === 0
-      ? ''
-      : ` You said you could have done ${word(p.wrongSaidCould).toLowerCase()} of them yourself.`
-  return `${first}. You let ${let_} through.${could}`
+// The sentence on the reveal screen. Built only from what the student said. A part has two wrong ones.
+export function revealHeadline({ wrongAccepted: could, wrongUnsure: unsure }) {
+  const first = 'Two of those were wrong'
+  if (could === 2) return `${first}, and you said you could do both.`
+  if (unsure === 2) return `${first}. You said ${NOT_YET} to both.`
+  if (could + unsure === 0) return `${first}, and you flagged both.`
+  if (could && unsure) return `${first}. You said you could do one, and ${NOT_YET} to the other.`
+  if (could) return `${first}. You said you could do one and flagged the other.`
+  return `${first}. You flagged one and said ${NOT_YET} to the other.`
 }
 
-export function gapSentence({ part1, part2 }) {
+// The comparison on the result screen. Tapping any line stops a wrong one from counting as accepted,
+// so the second half says how many exact lines were found and what it cost in right ones.
+export function resultSentence({ part1, part2 }) {
   return (
-    `Before you knew, you accepted ${part1.wrongAccepted} of ${part1.wrongShown} wrong ones. ` +
-    `After, ${part2.wrongAccepted} of ${part2.wrongShown}.`
+    `Before you knew, you accepted ${part1.wrongAccepted} of ${part1.wrongShown} wrong ones` +
+    (part1.wrongUnsure ? ` and said ${NOT_YET} to ${part1.wrongUnsure}. ` : '. ') +
+    `Once you knew, you found the wrong line in ${part2.linesFound} of ${part2.wrongShown} ` +
+    `and doubted ${part2.rightDoubted} of ${part2.rightShown} right ones.`
+  )
+}
+
+export function moreSentence({ wrongShown, wrongAccepted, linesFound }) {
+  const elsewhere = wrongShown - wrongAccepted - linesFound
+  return (
+    `Of the ${wrongShown} wrong ones, you found the line in ${linesFound} and let ${wrongAccepted} through.` +
+    (elsewhere ? ` In ${elsewhere} you tapped a line that was fine.` : '')
   )
 }

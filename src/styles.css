@@ -31,6 +31,8 @@ ol, ul { list-style: none; }
 button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; margin: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .math { font-family: var(--math); font-weight: 600; white-space: nowrap; }
+/* words for a screen reader only */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---- the scene: one screen, no scrolling. On a very short window it keeps `--least`, the page
    scrolls and the bottom bar stays in view */
@@ -146,6 +148,13 @@ button.line[aria-disabled='true'] { cursor: default; }
 .hole { display: inline-block; width: 0; height: 0.7em; }
 .line.down .hole { width: 0.55em; }
 .line.fixed .note { color: var(--ink); }
+/* the corrected lines are set in one after the other */
+.line.fixed .eq { animation: setin 260ms ease-out both; animation-delay: calc(var(--i) * 60ms); }
+@keyframes setin { from { opacity: 0; transform: translateY(-6px); } }
+/* the number that went in for x, and the relation sign it broke */
+.put { background: var(--ink); color: var(--paper); font-weight: inherit; padding: 0 0.12em; margin: 0 0.04em; animation: setin 220ms ease-out both; display: inline-block; line-height: 1.05; }
+.rel.fails { color: var(--red); position: relative; }
+.rel.fails::after { content: ''; position: absolute; left: 50%; top: 50%; width: 0.95em; height: 0.075em; margin: 0 0 0 -0.475em; background: currentColor; transform: rotate(-62deg); }
 
 .piece {
   position: absolute;
@@ -180,9 +189,7 @@ button.line[aria-disabled='true'] { cursor: default; }
 .cap { padding: 10px var(--side) 0 var(--edge); font-size: 14px; line-height: 1.35; opacity: 0; }
 .cap.on { opacity: 1; transition: opacity 300ms 500ms; }
 .cap h3 { font: 700 14px/1.3 var(--text); }
-.cap .fix { margin: 2px 0; }
-.cap .fix small { font: 500 13px var(--text); color: var(--ink2); margin-right: 4px; }
-.cap .fix .math { font-size: 21px; }
+.cap .check { margin-top: 3px; font: 600 20px/1.2 var(--math); text-wrap: pretty; }
 
 /* the sentence across the top at the reveal */
 .head { flex: none; padding: 4px 18px 6px var(--edge); font: 600 23px/1.14 var(--math); text-wrap: balance; }
@@ -197,7 +204,8 @@ button.line[aria-disabled='true'] { cursor: default; }
 @keyframes dockin { from { transform: translateY(100%); } }
 /* Part one asks its question first, above the solution. */
 .lead { flex: none; padding: 6px 14px 4px var(--edge); font: 600 min(30px, 7.4vw)/1.12 var(--math); text-wrap: balance; }
-.ask { padding: 4px 14px 16px var(--edge); font: 600 min(21px, 5.1vw)/1.15 var(--math); text-wrap: balance; }
+/* two lines high whatever it says, so the solution above does not move when the verdict comes in */
+.ask { min-height: calc(2.3em + 18px); padding: 4px 14px 14px var(--edge); font: 600 min(21px, 5.1vw)/1.15 var(--math); text-wrap: balance; }
 .fine { padding: 6px 18px 12px var(--edge); font-size: 14px; line-height: 1.38; color: var(--ink); }
 .bars { display: grid; gap: 1px; background: var(--paper); }
 .bars button {
@@ -243,52 +251,61 @@ button.line[aria-disabled='true'] { cursor: default; }
 .slips li { margin-top: 10px; padding-left: 14px; border-left: 2px solid var(--ink); }
 
 /* ---- the check report: one row a solution, one mark a step, red where a step does not follow */
-.report { max-width: 720px; margin: 0 auto; padding: 14px 18px 0; min-height: 100svh; display: flex; flex-direction: column; font-size: 16px; }
+.report { max-width: 760px; margin: 0 auto; padding: 14px 18px 0; min-height: 100svh; display: flex; flex-direction: column; font-size: 16px; }
 .report h1 { font: 600 34px/1.08 var(--math); margin: 10px 0 6px; text-wrap: balance; }
 .report p { margin-top: 10px; }
 summary.quiet { cursor: pointer; line-height: 44px; }
 .checked { margin: 18px 0 14px; border-bottom: 1px solid var(--ink); }
 .checked > li { border-top: 1px solid var(--ink); }
-.checked summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; }
+.checked summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 9px 0; cursor: pointer; list-style: none; }
 .checked summary::-webkit-details-marker { display: none; }
-.checked summary::after { content: ""; width: 8px; height: 8px; margin: -4px 4px 0 auto; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.checked summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 4px 0; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .checked [open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
 .checked .n { flex: none; width: 20px; font: 700 14px var(--text); color: var(--ink2); font-variant-numeric: tabular-nums; }
-.dots { display: flex; gap: 6px; }
-.dot { width: 26px; height: 8px; background: var(--ink); }
-.dot.bad { background: var(--red); transform: rotate(9deg) translateY(4px); }
-.checked ol { padding-bottom: 14px; }
-.checked ol li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding-top: 5px; }
 .checked .math { font-size: 21px; }
+.checked summary .math { display: block; font-size: 18px; line-height: 1.25; }
+.what { flex: 1; min-width: 0; position: relative; }
+.mark { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 13px; line-height: 20px; }
+.end { flex: none; text-align: right; }
+.end small { display: block; font-size: 12px; line-height: 16px; color: var(--ink2); }
+.dots { display: flex; gap: 4px; }
+.dot { width: 16px; height: 7px; background: var(--ink); }
+.dot.bad { background: var(--red); transform: rotate(9deg) translateY(3px); }
+.checked ol { padding-bottom: 14px; }
+.checked ol li { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding-top: 5px; }
 .checked .v { margin-left: auto; font-size: 14px; color: var(--ink2); }
 .checked .broken, .checked .broken .v { color: var(--red); }
-.checked ol .mend { padding: 10px 0 0 30px; font-size: 15px; }
-.checked .mend .math { font-size: 19px; }
+.checked .mend { margin: 0; padding: 0 0 4px 30px; font-size: 15px; }
 .how { margin-bottom: 28px; }
 
-/* ---- the paper sheet: one page, black on white when it is printed */
+/* ---- the paper sheet: A, B and the key, one page each, black on white when they are printed */
 .sheet { max-width: 900px; margin: 0 auto; padding: 14px 18px 40px; }
 .sheet .bars { margin: 0 0 22px; max-width: 320px; }
+.page { position: relative; padding-bottom: 46px; }
+.page + .page { padding-top: 26px; border-top: 6px solid var(--ink); }
+.group { float: right; margin-left: 18px; font: 600 54px/0.8 var(--math); }
 .sheet h1 { font: 600 30px/1.12 var(--math); text-wrap: balance; }
-.sheet > p { margin: 6px 0 18px; font-size: 16px; }
-.sheet > ol { display: grid; gap: 0 36px; }
-@media (min-width: 760px) { .sheet > ol { grid-template-columns: 1fr 1fr; } }
-.sheet > ol > li { display: flex; flex-direction: column; padding: 12px 0 16px; border-top: 1px solid var(--ink); break-inside: avoid; }
+.page > p:not(.group) { margin: 6px 0 18px; font-size: 16px; }
+.page > ol { clear: both; display: grid; gap: 0 36px; }
+@media (min-width: 760px) { .page > ol { grid-template-columns: 1fr 1fr; } }
+.page > ol > li { display: flex; flex-direction: column; padding: 12px 0 16px; border-top: 1px solid var(--ink); break-inside: avoid; }
 .sheet h2 { font: 700 15px/1.3 var(--text); margin-bottom: 4px; }
 .sheet ol ol li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 3px 0; }
 .sheet .math { font-size: 21px; }
+.key .math { font-size: 18px; }
+.key > h2 { margin-top: 20px; }
+.key .slips { margin-top: 0; }
 .sheet small { font-size: 13px; color: var(--ink2); text-align: right; }
-.ticks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: auto; padding-top: 12px; font-size: 14px; }
+.ticks { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: auto; padding-top: 12px; font-size: 14px; }
 .ticks span::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 6px; border: 1.5px solid var(--ink); vertical-align: -2px; }
 @media print {
   @page { margin: 14mm; }
   :root { --paper: #fff; --ink: #000; --ink2: #333; }
   html, body { background: #fff; }
   .no-print { display: none !important; }
-  .sheet { padding: 0; }
-  .sheet > ol { grid-template-columns: 1fr 1fr; }
-  /* the three answers stay on one row, so no answer is easier to miss */
-  .ticks { flex-wrap: nowrap; gap: 10px; font-size: 12.5px; white-space: nowrap; }
+  .sheet, .page, .page + .page { padding: 0; border: 0; }
+  .page + .page { break-before: page; }
+  .page > ol { grid-template-columns: 1fr 1fr; }
 }
 .over { position: fixed; inset: 0; z-index: 30; overflow: auto; background: var(--paper); overscroll-behavior: contain; }
 .report .bars { margin: auto -18px 0; position: sticky; bottom: 0; }
@@ -303,11 +320,12 @@ summary.quiet { cursor: pointer; line-height: 44px; }
   /* the dock text sits in the same 820px column as the lines, at the same left edge */
   .ask, .head, .fine { max-width: 820px; margin-left: auto; margin-right: auto; }
   .ask, .head { font-size: 30px; padding-top: 10px; }
+  .ask { min-height: 0; font-size: 28px; text-wrap: nowrap; }
   .lead { width: 100%; max-width: 820px; margin-left: auto; margin-right: auto; font-size: 38px; padding-top: 14px; }
   .head { width: 100%; font-size: 26px; padding-right: 0; }
   .cap, .cap h3, .fine { font-size: 16px; }
-  .said small, .cap .fix small { font-size: 14px; }
-  .cap .fix .math { font-size: 24px; }
+  .cap .check { font-size: 24px; }
+  .said small { font-size: 14px; }
   .bars button, .bars.three button { font-size: 18px; }
   .gapline, .more { max-width: 1040px; margin: 0 auto; width: 100%; }
   .gapline { font-size: 30px; }
@@ -316,6 +334,42 @@ summary.quiet { cursor: pointer; line-height: 44px; }
   .number strong { font-size: min(16vw, 16svh, 190px); }
   .note { font-size: 14px; }
   .num { font-size: 15px; }
+}
+
+/* ---- a phone on its side. The same test is isShort in App.jsx, and 270px is SIDE there.
+   The note sets beside its line, the check beside the solution, and the question beside its button */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --bar: 48px; }
+  .scene, .scene.reveal, .scene.two { --least: 300px; }
+  .top { flex-wrap: nowrap; height: 36px; padding-bottom: 0; }
+  .brand { flex: none; order: 0; font-size: 18px; line-height: 36px; }
+  .pitch { display: none; }
+  .tools { margin-left: auto; }
+  .count { margin-left: 12px; }
+  .chip { height: 36px; }
+  .lead { padding: 0 14px 0 var(--edge); font-size: 21px; }
+  .prompt { height: 26px; padding-top: 0; font-size: 16px; line-height: 26px; }
+  .line { flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; padding-bottom: 0; }
+  .note { font-size: 13px; }
+  .said { min-height: 30px; padding-top: 4px; font-size: 18px; }
+  .head { padding: 0 14px 2px var(--edge); font-size: 19px; }
+  .ask, .ask:first-child { flex: 1; min-height: 0; margin: 0; padding: 0 14px 0 var(--edge); font-size: 18px; text-wrap: balance; }
+  .fine { flex: none; margin: 0; padding: 0 18px 0 var(--edge); }
+  .fine.off { display: none; }
+  .dock { display: flex; align-items: center; }
+  .dock .bars { flex: 1; }
+  .scene.two .dock .bars { flex: none; width: 45%; }
+  .block.m-reveal, .block.m-two { display: grid; grid-template-columns: minmax(0, 1fr) 270px; grid-template-rows: 26px auto 1fr; }
+  .m-reveal .rows, .m-two .rows { grid-column: 1; grid-row: 2 / 4; }
+  .m-reveal .said { grid-column: 2; grid-row: 1 / 3; padding: 2px 14px 0 0; }
+  .m-reveal .cap, .m-two .cap { grid-column: 2; grid-row: 2 / 4; padding: 40px 14px 0 0; }
+  .m-two .cap { padding-top: 6px; }
+  .cap .check { font-size: 19px; }
+  .scene.end { --least: 360px; height: max(100svh, var(--least)); }
+  .numbers { display: flex; padding-top: 0; }
+  .number { flex: 1; padding-top: 4px; padding-bottom: 4px; }
+  .number strong { font-size: 76px; }
+  .gapline { font-size: 19px; padding-top: 2px; }
 }
 @media (hover: hover) {
   .bars button:hover { background: var(--hover); }

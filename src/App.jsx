@@ -2,14 +2,17 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import bank from './data/bank.json'
 import report from './data/check-report.json'
 import sheet from './data/sheet.json'
-import { columns, pretty, slipDiff } from './math.js'
+import { putBack, putFixBack, sentence, substitute, tryLabel } from './check.js'
+import { columns, pretty, slipDiff, spoken } from './math.js'
 import { angleFor, angleOf, dropHeap, holdAt, isStill, sound, spawnPieces, swingTo, widthEm } from './scene.js'
 import {
   PART_SIZE,
   answerPartOne,
   answerPartTwo,
-  gapSentence,
+  moreSentence,
+  pickMore,
   pickSession,
+  resultSentence,
   revealHeadline,
   scorePart,
   scoreSession,
@@ -18,11 +21,10 @@ import {
 const byId = Object.fromEntries(bank.map((i) => [i.id, i]))
 
 const SAID = {
-  could: 'I could do this.',
-  follow: 'Not yet.',
-  off: 'Something\u2019s off.',
+  accept: 'I could do this.',
+  unsure: 'Not yet.',
+  doubt: 'Something\u2019s off.',
 }
-const saidOf = (a) => (a.saidCould ? SAID.could : a.saidOk ? SAID.follow : SAID.off)
 
 // ---- window size, and a nudge when the math face has loaded so the lines are fitted again
 function useWindow() {
@@ -52,9 +54,14 @@ function useViewHeight() {
 }
 
 // Room for the lines of one solution: the window, less the prompt and what sets under the lines
-// (the visitor's sentence in part one, the sentence and the fix at the reveal, the fix in part two).
-const UNDER = { one: 50, reveal: 130, two: 88 }
-function rowsRoom(mode, { W, H }, viewH) {
+// (the visitor's sentence in part one, the sentence and the check at the reveal, the check in part two).
+const UNDER = { one: 50, reveal: 148, two: 108 }
+// A phone on its side: the check sets beside the lines, not under them. The same test is in styles.css.
+const isShort = ({ W, H }) => H <= 500 && W > H
+const SIDE = 270
+function rowsRoom(mode, win, viewH) {
+  const { W, H } = win
+  if (isShort(win)) return (viewH || H - 114) - 26 - (mode === 'one' ? 30 : 0)
   return (viewH || H - 220) - 40 - UNDER[mode] - (W >= 760 && mode !== 'one' ? 14 : 0)
 }
 
@@ -63,37 +70,49 @@ function rowsRoom(mode, { W, H }, viewH) {
 // that column, unless that costs more than a quarter of the type size or pushes a line more than
 // 3em from the edge. Then every line starts at the edge.
 // An expression has its first line at the edge and "= ..." under it at the same edge.
+// Once lines can change (the number put in, the corrected lines) the room for them is there from the start.
 const edgeOf = (W) => (W >= 760 ? 64 : 44)
+const ems = (tokens) => widthEm(tokens.join(' ').replace(/[\u0001\u0002]/g, ''))
 function fitItem(item, mode, win, viewH) {
   const all = item.lines.map((l, i) => columns(l.math, item.kind, i))
-  if (item.wrong) all.push(columns(item.fix, item.kind, item.bad_line))
+  if (mode !== 'one' && item.wrong) {
+    all.push(columns(substitute(item.lines[0].math, putBack(item).tries[0].x), item.kind, 0))
+    item.fixed_lines.forEach((l, i) => all.push(columns(l.math, item.kind, item.bad_line + i)))
+  }
   const REL = 1.2
-  const widest = Math.max(...all.map((c) => widthEm(c.tokens.join(' ')) + (c.rel ? REL : 0))) + 0.7
+  const widest = Math.max(...all.map((c) => ems(c.tokens) + (c.rel ? REL : 0))) + 0.7
   let L = 0
   let aligned = true
   let span = widest
   if (item.kind === 'solve') {
-    const lefts = all.map((c) => widthEm(c.tokens.slice(0, c.lhs).join(' ')))
+    const lefts = all.map((c) => ems(c.tokens.slice(0, c.lhs)))
     L = Math.max(...lefts)
-    const R = Math.max(...all.map((c) => widthEm(c.tokens.slice(c.at).join(' ')))) + 0.7
+    const R = Math.max(...all.map((c) => ems(c.tokens.slice(c.at)))) + 0.7
     // the column is only worth it when no line is pushed far from the edge and its note
     aligned = L + REL + R <= widest * 1.25 && L - Math.min(...lefts) <= 3
     if (aligned) span = L + REL + R
   }
   const n = item.lines.length
   const wide = win.W >= 760
-  const col = Math.min(win.W, wide ? 820 : win.W)
+  const short = isShort(win)
+  const least = short ? 110 : 170
+  const col = Math.min(win.W, wide ? 820 : win.W) - (short && mode !== 'one' ? SIDE : 0)
   const sizeIn = (h) =>
-    Math.max(15, Math.min((col - edgeOf(win.W) - (wide ? 40 : 24)) / span, (h / n) * 0.5, win.H * 0.09, 84))
-  let room = Math.max(rowsRoom(mode, win, viewH), 170)
-  // a clear floor under the fix, as high as the characters that fall onto it
-  if (mode !== 'one') room = Math.max(room - sizeIn(room) * 1.4, 170)
+    Math.max(15, Math.min((col - edgeOf(win.W) - (wide ? 40 : 24)) / span, (h / n) * (short ? 0.58 : 0.5), win.H * 0.09, 84))
+  let room = Math.max(rowsRoom(mode, win, viewH), least)
+  // a clear floor under the check, as high as the characters that fall onto it
+  if (mode !== 'one') room = Math.max(room - sizeIn(room) * 1.4, least)
   const fs = sizeIn(room)
   return { L, REL, fs, rowH: Math.min(room / n, fs * 4), room, aligned }
 }
 
+// A number that was put in for x is marked in the text. It is set on ink, so the eye finds where it went.
+const withNumber = (token) =>
+  token.split(/[\u0001\u0002]/).map((part, i) => (i % 2 ? <b key={i} className="put">{part}</b> : part))
+
 // The tokens of one line, set in three columns. `out` tokens are the ones that fall.
-function Cells({ col, out, hole, caret }) {
+// `fails` strikes the relation sign: with the number in, the two sides do not agree.
+function Cells({ col, out, hole, caret, fails }) {
   const cell = (from, to) => {
     const parts = []
     for (let j = from; j < to; j++) {
@@ -101,7 +120,7 @@ function Cells({ col, out, hole, caret }) {
       const gone = out.includes(j)
       parts.push(
         <span key={j} className={gone ? 'tok out' : 'tok'} data-out={gone ? col.tokens[j] : undefined}>
-          {col.tokens[j]}
+          {withNumber(col.tokens[j])}
         </span>,
       )
       if (j < to - 1) parts.push(' ')
@@ -113,7 +132,7 @@ function Cells({ col, out, hole, caret }) {
     <>
       <span className="lhs">{cell(0, col.lhs)}</span>
       {col.rel !== '' && (
-        <span className="rel">
+        <span className={fails ? 'rel fails' : 'rel'}>
           {' '}
           {col.rel === null ? cell(col.relAt, col.relAt + 1) : col.rel}{' '}
         </span>
@@ -131,14 +150,17 @@ function Cells({ col, out, hole, caret }) {
 // mode 'one': calm, nothing can be flagged. 'reveal' and 'two': when `show` turns true the
 // line the bank marks as bad lets go of its right pin and the characters that differ fall out.
 // tapped: part two only. A line index, or null for "all correct".
-function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, tapped, onTap, off }) {
+// step, for a wrong solution once it is shown: 0 the bad line hangs, 1 the answer has been put
+// back into line 1, 2 the corrected lines are in. The button under the page and the red line both move it on.
+function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, tapped, onTap, off, step = 0, onStep }) {
   const host = useRef(null)
   const slabs = useRef([])
   const pieces = useRef(null)
   const lastPull = useRef(0)
   const pull = useRef(null)
   const [down, setDown] = useState(() => Boolean(show && item.wrong && isStill()))
-  const [fixed, setFixed] = useState(false)
+  const fixed = item.wrong && step === 2
+  const tried = useMemo(() => putBack(item), [item])
   const fit = useMemo(() => fitItem(item, mode, win, viewH), [item, mode, win, viewH])
   const fitRef = useRef(fit)
   fitRef.current = fit
@@ -151,15 +173,21 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
       ? { at: slip.missing[0].at, text: slip.missing.map((m) => m.text).join(' ') }
       : null
 
-  const seat = () => {
+  const stepRef = useRef(step)
+  stepRef.current = step
+  const forward = () => onStep?.(Math.min(stepRef.current + 1, 2))
+
+  // the number is in: the fallen piece can be picked up. The fix is in: the line swings level.
+  useEffect(() => {
+    if (step === 1) pieces.current?.unlock()
+    if (step !== 2 || !pieces.current) return
     const slab = slabs.current[item.bad_line]
-    pieces.current?.home()
+    pieces.current.home()
     pieces.current = null
-    setFixed(true)
     if (isStill()) holdAt(slab, 0)
     else swingTo(slab, 0, { k: 320, c: 20 })
     sound.tap()
-  }
+  }, [step, item])
 
   const drop = () => {
     const slab = slabs.current[item.bad_line]
@@ -187,10 +215,11 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
     pieces.current = spawnPieces(host.current, specs, {
       fontSize: fitRef.current.fs,
       still,
-      onSeat: seat,
+      onSeat: forward,
       gap: () => local(marks[0]),
       label: `Put the fix into line ${item.bad_line + 1}`,
     })
+    if (stepRef.current === 1) pieces.current.unlock()
     const rest = Math.max(angleFor(slab, Math.min(fitRef.current.rowH * 0.7, 48)), 4.2)
     if (still) holdAt(slab, rest)
     else {
@@ -226,7 +255,7 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
     } else if (still && typeof tapped === 'number') {
       holdAt(slabs.current[tapped], 0)
     }
-    if (item.wrong) timers.push(setTimeout(drop, wait))
+    if (item.wrong && !fixed) timers.push(setTimeout(drop, wait))
     return () => timers.forEach(clearTimeout)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [show])
@@ -257,6 +286,14 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
   }
 
   const last = item.lines.length - 1
+  const putIn = Boolean(show && item.wrong && step === 1)
+  const lineAt = (i) => {
+    if (show && fixed && i >= item.bad_line) {
+      const line = item.fixed_lines[i - item.bad_line]
+      return { math: line.math, note: line.note ?? item.why }
+    }
+    return item.lines[i]
+  }
   return (
     <section className={`block m-${mode}`} ref={host} aria-hidden={off || undefined} inert={off || undefined}>
       <p className="prompt">{item.prompt}</p>
@@ -270,30 +307,38 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
           '--fs': `${fit.fs}px`,
         }}
       >
-        {item.lines.map((line, i) => {
+        {item.lines.map((_, i) => {
           const isBad = Boolean(show && item.wrong && item.bad_line === i)
           const hung = isBad && down && !fixed
-          const mended = isBad && fixed
+          const mended = Boolean(show && fixed && i >= item.bad_line)
           const cls = ['line', isBad && !fixed && 'bad', hung && 'down', mended && 'fixed'].filter(Boolean).join(' ')
-          const col = mended ? columns(item.fix, item.kind, i) : columns(line.math, item.kind, i)
+          const line = lineAt(i)
+          const text = i === 0 && putIn ? substitute(line.math, tried.tries[0].x) : line.math
+          const words = `Line ${i + 1}: ${spoken(text)}.`
+          const note = i > 0 ? pretty(line.note) : ''
           const body = (
             <>
-              {mode !== 'one' && <span className="num">{i + 1}</span>}
-              <span className="eq">
+              {mode !== 'one' && <span className="num" aria-hidden="true">{i + 1}</span>}
+              <span className="sr">{words}</span>
+              <span className="eq" aria-hidden="true">
                 <Cells
-                  col={col}
+                  col={columns(text, item.kind, i)}
                   out={isBad && !fixed ? slip.out : []}
                   hole={isBad && !fixed ? hole : null}
                   caret={i === last && mode === 'one' && fresh}
+                  fails={i === 0 && putIn && !tried.passes}
                 />
               </span>
-              {(mended || i > 0) && <span className="note">{pretty(mended ? item.why : line.note)}</span>}
+              {note && <span className="note">{note}</span>}
             </>
           )
           const rowCls = ['row', fresh && 'drop', hung && 'let'].filter(Boolean).join(' ')
           const ref = (el) => {
             slabs.current[i] = el
           }
+          const canFix = hung && step === 1
+          const does = live ? ' Mark this line as wrong.' : isBad && !fixed ? ' This line is wrong.' : ''
+          const label = `${words}${note ? ` ${note.replace(/\.$/, '')}.` : ''}${does}${canFix ? ' Fix it.' : ''}`
           return (
             <li key={i} className={rowCls} style={{ height: fit.rowH, '--i': i, '--d': `${delay}ms` }}>
               <i className="pin l" />
@@ -303,18 +348,16 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
                   type="button"
                   ref={ref}
                   className={cls}
-                  aria-label={
-                    hung ? `Line ${i + 1}: put the fix in` : live ? `Line ${i + 1} is wrong` : `Line ${i + 1}`
-                  }
-                  aria-disabled={!live && !hung ? true : undefined}
+                  aria-label={label}
+                  aria-disabled={!live && !canFix ? true : undefined}
                   onPointerDown={pullStart(i)}
                   onPointerMove={pullMove}
                   onPointerUp={pullEnd}
                   onPointerCancel={pullEnd}
                   onClick={() => {
-                    if (hung) return seat()
-                    if (!live || Date.now() - lastPull.current < 400) return
-                    onTap(i)
+                    if (Date.now() - lastPull.current < 400) return
+                    if (hung) return forward()
+                    if (live) onTap(i)
                   }}
                 >
                   {body}
@@ -323,16 +366,16 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
                 <div
                   ref={ref}
                   className={cls}
-                  role={hung ? 'button' : undefined}
-                  tabIndex={hung ? 0 : undefined}
-                  aria-label={hung ? `Line ${i + 1}: put the fix in` : undefined}
-                  onClick={hung ? seat : undefined}
+                  role={canFix ? 'button' : undefined}
+                  tabIndex={canFix ? 0 : undefined}
+                  aria-label={canFix ? label : undefined}
+                  onClick={hung ? forward : undefined}
                   onKeyDown={
-                    hung
+                    canFix
                       ? (e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault()
-                            seat()
+                            forward()
                           }
                         }
                       : undefined
@@ -352,21 +395,24 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
           {said}
         </p>
       )}
-      {show && item.wrong && (
-        <div className={down ? 'cap on' : 'cap'}>
-          <h3>
-            Line {item.bad_line + 1}: {item.slip_label.toLowerCase()}
-          </h3>
-          <p className="fix">
-            <small>{fixed ? 'Correct answer' : 'Fix'}</small>{' '}
-            <span className="math">{pretty(fixed ? item.right_answer : item.fix)}</span>
+      {show && (
+        <div className={!item.wrong || down || fixed ? 'cap on' : 'cap'}>
+          {item.wrong && (
+            <h3>
+              Line {item.bad_line + 1}: {item.slip_label.toLowerCase()}
+            </h3>
+          )}
+          <p className="check" role="status">
+            {!item.wrong || step === 1 ? sentence(tried) : fixed ? sentence(putFixBack(item)) : ''}
           </p>
-          {!fixed && <p>Tap the red line to fix it.</p>}
         </div>
       )}
     </section>
   )
 }
+
+// What the button under a wrong solution does next, or null once the corrected lines are in.
+const nextStep = (item, step) => (step === 0 ? tryLabel(putBack(item)) : step === 1 ? 'Fix it' : null)
 
 // The log: every solution of this part in one tall column. The window shows one at a time.
 function Log({ at, motion, viewRef, children }) {
@@ -393,10 +439,10 @@ function About({ onClose, onReport }) {
   return (
     <div className="about" role="dialog" aria-modal="true" aria-label="About Looks Right">
       <h2>Looks Right</h2>
-      <p>A ten minute check for students who study with AI.</p>
+      <p>A short check for students who study with AI.</p>
       <p>
-        Part one is a short study session. You read five worked algebra solutions, the kind an AI tutor
-        writes. After each one, say how well you followed it.
+        You read five worked algebra solutions, the kind an AI tutor writes. After each one, say if you
+        could have done it yourself.
       </p>
       <p>No login. No name. Nothing leaves this device.</p>
       <p>The solutions and the code were drafted with Claude Code. No model is called while the site runs.</p>
@@ -495,7 +541,7 @@ function PartOne({ items, index, answers, onAnswer }) {
             viewH={viewH}
             fresh
             delay={i === 0 ? 0 : 300}
-            said={answers[i] ? saidOf(answers[i]) : null}
+            said={answers[i] ? SAID[answers[i].said] : null}
             sayRise
             off={i !== index}
           />
@@ -519,22 +565,26 @@ function PartOne({ items, index, answers, onAnswer }) {
 }
 
 // The same five solutions, run back. Stops on the ones the bank marks as planted.
-export function Reveal({ answers, onNext, onReport }) {
+// steps[id] says how far this student has got with each one: see Block.
+export function Reveal({ answers, steps = {}, onStep, onNext, onReport }) {
   const win = useWindow()
   const [viewH, viewRef] = useViewHeight()
   const p = scorePart(answers)
+  const stepOf = (i) => steps[answers[i].itemId] ?? 0
   const planted = answers.map((a, i) => (a.wasWrong ? i : -1)).filter((i) => i >= 0)
   const lastIndex = answers.length - 1
-  const [still] = useState(isStill)
+  // the page was reloaded part way through: open where it was left, with no second rewind
+  const [resumed] = useState(() => planted.some((i) => stepOf(i) > 0))
+  const [stop] = useState(() => (resumed ? (planted.find((i) => stepOf(i) < 2) ?? planted.at(-1)) : (planted[0] ?? 0)))
+  const [still] = useState(() => isStill() || resumed)
   const [phase, setPhase] = useState(still ? 'shown' : 'hold')
-  const [at, setAt] = useState(still ? (planted[0] ?? 0) : lastIndex)
-  const [seen, setSeen] = useState(() => (still ? planted : []))
+  const [at, setAt] = useState(still ? stop : lastIndex)
+  const [seen, setSeen] = useState(() => (still ? planted.filter((i) => i <= stop) : []))
   const [motion, setMotion] = useState('rewind')
   const timers = useRef([])
   const later = (fn, ms) => timers.current.push(setTimeout(fn, ms))
   useEffect(() => {
     if (still) return
-    const stop = planted[0] ?? 0
     later(() => {
       setPhase('rewind')
       setAt(stop)
@@ -547,17 +597,24 @@ export function Reveal({ answers, onNext, onReport }) {
     return () => pending.forEach(clearTimeout)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  // the button walks through the planted ones, then on to part two
+  // the button puts the answer back, puts the fix in, walks on to the other one, then on to part two
   const next = phase === 'shown' ? planted[planted.indexOf(at) + 1] : planted[1]
   const other = () => {
     setMotion('shove')
     setAt(next)
-    if (!seen.includes(next)) later(() => setSeen((s) => [...s, next]), still ? 0 : 520)
+    const show = () => setSeen((s) => [...s, next])
+    if (isStill()) show()
+    else later(show, 520)
   }
-  const said = (a) => {
-    if (a.wasWrong && !a.saidOk) return `${SAID.off} Good catch.`
-    return saidOf(a)
+  const here = phase === 'shown' ? at : stop
+  const doing = nextStep(byId[answers[here].itemId], stepOf(here))
+  const forward = () => {
+    if (!seen.includes(here)) return
+    if (doing) onStep(answers[here].itemId, stepOf(here) + 1)
+    else if (next !== undefined) other()
+    else onNext()
   }
+  const said = (a) => (a.wasWrong && a.said === 'doubt' ? `${SAID.doubt} Good catch.` : SAID[a.said])
   return (
     <main className={`scene reveal p-${phase}`}>
       <Top onReport={onReport} right={phase === 'hold' ? `${answers.length} of ${answers.length}` : ''} />
@@ -572,48 +629,37 @@ export function Reveal({ answers, onNext, onReport }) {
             viewH={viewH}
             said={said(a)}
             sayRise={i === lastIndex}
-            show={a.wasWrong && (still || seen.includes(i))}
+            show={a.wasWrong && seen.includes(i)}
+            step={stepOf(i)}
+            onStep={(step) => onStep(a.itemId, step)}
             off={i !== at}
           />
         ))}
       </Log>
       <div className="dock rise late" inert={phase !== 'shown' || undefined}>
-        <p className={next === undefined ? 'fine' : 'fine off'}>
+        <p className={next === undefined && !doing ? 'fine' : 'fine off'}>
           The other {p.rightShown} were correct.
           {p.rightDoubted > 0 ? ` You doubted ${p.rightDoubted === p.rightShown ? 'them all' : p.rightDoubted}.` : ''}
         </p>
         <div className="bars">
-          {next !== undefined ? (
-            <button type="button" onClick={other}>
-              {planted.length === 2 ? 'Show the other one' : 'Show the next one'}
-            </button>
-          ) : (
-            <button type="button" onClick={() => seen.includes(at) && onNext()}>
-              Start part two
-            </button>
-          )}
+          <button type="button" onClick={forward}>
+            {doing ?? (next !== undefined ? 'Show the other one' : 'Start part two')}
+          </button>
         </div>
       </div>
     </main>
   )
 }
 
-function PartTwo({ items, index, onAnswer, onNext, onReport }) {
+// Part two, and the five more after it: now the student knows, and points at the line.
+function PartTwo({ items, index, label, answers, steps, onStep, onAnswer, onNext, lastLabel, onReport }) {
   const win = useWindow()
   const [viewH, viewRef] = useViewHeight()
-  const [taps, setTaps] = useState([])
   const item = items[index]
-  const tapped = taps[index]
+  const tapped = answers[index]?.tappedLine
   const done = tapped !== undefined
-  const choose = (line) => {
-    if (done) return
-    setTaps((t) => {
-      const next = [...t]
-      next[index] = line
-      return next
-    })
-    onAnswer(line)
-  }
+  const step = steps[item.id] ?? 0
+  const doing = done && item.wrong ? nextStep(item, step) : null
   let verdict = ''
   if (done && item.wrong) {
     verdict =
@@ -625,9 +671,10 @@ function PartTwo({ items, index, onAnswer, onNext, onReport }) {
   } else if (done) {
     verdict = tapped === null ? 'Correct, every line follows.' : 'You doubted a right one.'
   }
+  const ask = putBack(item).form === 'equation' ? 'Put the answer back in.' : 'Try a number in line 1.'
   return (
     <main className="scene two">
-      <Top right={`Part two, ${index + 1} of ${items.length}`} onReport={onReport} />
+      <Top right={`${label}, ${index + 1} of ${items.length}`} onReport={onReport} />
       <Log at={index} motion="shove" viewRef={viewRef}>
         {items.slice(0, index + 1).map((it, i) => (
           <Block
@@ -638,23 +685,27 @@ function PartTwo({ items, index, onAnswer, onNext, onReport }) {
             viewH={viewH}
             fresh={i > 0}
             delay={300}
-            show={taps[i] !== undefined}
-            tapped={taps[i]}
-            onTap={choose}
+            show={answers[i] !== undefined}
+            tapped={answers[i]?.tappedLine}
+            onTap={(line) => !done && onAnswer(line)}
+            step={steps[it.id] ?? 0}
+            onStep={(to) => onStep(it.id, to)}
             off={i !== index}
           />
         ))}
       </Log>
       <div className="dock">
-        <h1 className="ask">{done ? verdict : 'Tap the wrong line, if any.'}</h1>
+        <h1 className="ask" aria-live="polite">
+          {done ? verdict : `${ask} Then tap the wrong line, if any.`}
+        </h1>
         <div className="bars">
           {!done ? (
-            <button key="all" type="button" onClick={() => choose(null)}>
+            <button key="all" type="button" onClick={() => onAnswer(null)}>
               All correct
             </button>
           ) : (
-            <button key="next" type="button" onClick={onNext}>
-              {index + 1 < items.length ? 'Next' : 'See my result'}
+            <button key="next" type="button" autoFocus onClick={() => (doing ? onStep(item.id, step + 1) : onNext())}>
+              {doing ?? (index + 1 < items.length ? 'Next' : lastLabel)}
             </button>
           )}
         </div>
@@ -663,10 +714,24 @@ function PartTwo({ items, index, onAnswer, onNext, onReport }) {
   )
 }
 
-export function Results({ answers, onAgain, onReport }) {
+// The last screen, for the whole sitting or for the five more after it.
+export function Results({ answers, newLeft = true, onMore, onRestart, onReport }) {
+  const extra = answers.filter((a) => a.part === 3)
   const s = scoreSession(answers)
+  const five = scorePart(extra)
   const heap = useRef(null)
-  const missed = s.acceptedIds.map((id) => byId[id])
+  const missed = extra.length
+    ? extra.filter((a) => a.wasWrong && a.said === 'accept').map((a) => byId[a.itemId])
+    : s.acceptedIds.map((id) => byId[id])
+  const numbers = extra.length
+    ? [
+        [five.linesFound, five.wrongShown, 'wrong lines found'],
+        [five.rightDoubted, five.rightShown, 'right ones doubted'],
+      ]
+    : [
+        [s.wrongAccepted, s.wrongShown, 'wrong ones accepted'],
+        [s.rightDoubted, s.rightShown, 'right ones doubted'],
+      ]
   useEffect(() => {
     if (!heap.current || missed.length === 0) return
     const W = heap.current.clientWidth
@@ -676,7 +741,7 @@ export function Results({ answers, onAgain, onReport }) {
       {
         fontSize: Math.max(20, Math.min(W * 0.07, 44)),
         still: isStill(),
-        minus: missed.some((it) => it.slip === 'dropped-minus'),
+        minus: missed.some((it) => it.slip === 'negative-times-negative'),
       },
     )
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -686,53 +751,84 @@ export function Results({ answers, onAgain, onReport }) {
       <section className="scene end">
         <Top onReport={onReport} />
         <div className="numbers">
-          <p className="number">
-            <strong>
-              {s.wrongAccepted} of {s.wrongShown}
-            </strong>
-            <span>wrong ones accepted</span>
-          </p>
-          <p className="number">
-            <strong>
-              {s.rightDoubted} of {s.rightShown}
-            </strong>
-            <span>right ones doubted</span>
-          </p>
+          {numbers.map(([n, of, what]) => (
+            <p className="number" key={what}>
+              <strong>
+                {n} of {of}
+              </strong>
+              <span>{what}</span>
+            </p>
+          ))}
         </div>
-        <p className="gapline">{gapSentence(s)}</p>
+        <p className="gapline">{extra.length ? moreSentence(five) : resultSentence(s)}</p>
         <div className="heap" ref={heap} aria-hidden="true" />
         <div className="dock">
           <div className="bars">
-            <button type="button" onClick={onAgain}>
-              Try again
+            <button type="button" onClick={onMore}>
+              {newLeft ? 'Try five new ones' : 'Five more, some you have seen'}
             </button>
           </div>
         </div>
       </section>
       <section className="more">
+        <h2>The check to keep</h2>
+        <ul className="slips">
+          <li>Put the answer back into line 1. If the two sides differ, a line is wrong.</li>
+          <li>Is there a square in line 1, and only one answer? Look for a second.</li>
+          <li>No answer to put back? Try x = 2 in the first line and the last. They must match.</li>
+        </ul>
         {missed.length > 0 && (
           <>
             <h2>What got past you</h2>
             <ul className="slips">
               {missed.map((it) => (
                 <li key={it.id}>
-                  <strong>{it.slip_label}.</strong> {pretty(it.why)}
+                  <strong>{it.slip_label}.</strong> {pretty(it.why)} {sentence(putBack(it))}
                 </li>
               ))}
             </ul>
           </>
         )}
         <h2>Reading the two numbers</h2>
-        <p>Both should be low. Doubting everything only moves the miss to the second one.</p>
-        <p>
-          In part two you pointed at the exact bad line in {s.part2.linesFound} of {s.part2.wrongShown}{' '}
-          wrong solutions.
-        </p>
+        {extra.length ? (
+          <p>You want the first high and the second at 0.</p>
+        ) : (
+          <p>
+            Both should be low. Doubting everything only moves the miss to the second one. “Not yet” is counted on
+            its own, in the sentence under them.
+          </p>
+        )}
         <button type="button" className="quiet" onClick={onReport}>
           How the solutions were checked
         </button>
+        <br />
+        <button type="button" className="quiet" onClick={onRestart}>
+          Start over for someone else
+        </button>
       </section>
     </main>
+  )
+}
+
+const rightAnswer = (item) => item.right_answer ?? item.lines.at(-1).math
+
+// What the report says beside a line. A tick is only for a line that is true: the lines after a slip
+// follow from it, so the script passes the step, but a tick beside a wrong answer would mislead.
+const markOf = (item, r, i) => {
+  if (i === 0) return ''
+  if (r.broken_lines.includes(i)) return 'does not follow'
+  if (!r.wrong || i < item.bad_line) return 'follows'
+  return i === item.lines.length - 1 ? 'wrong answer' : 'carries the slip'
+}
+
+function ReportLine({ n, math, mark }) {
+  return (
+    <li className={mark === 'does not follow' ? 'broken' : undefined}>
+      <span className="n">{n}</span>
+      <span className="sr">{spoken(math)}.</span>
+      <span className="math" aria-hidden="true">{pretty(math)}</span>
+      <span className="v">{mark === 'follows' ? <span role="img" aria-label="follows">✓</span> : mark}</span>
+    </li>
   )
 }
 
@@ -751,7 +847,8 @@ export function Report({ onBack, backLabel = 'Back', over }) {
     <main className="report">
       <h1>A script checked all {report.steps_checked} steps</h1>
       <p>
-        {report.items_passed} of {report.items} solutions pass. {report.planted_items} have one wrong line, put there on purpose.
+        {report.items_passed} of {report.items} solutions pass. {report.planted_items} have one wrong line, put
+        there on purpose. Their {report.fixed_steps_checked} corrected lines pass too.
       </p>
       <ol className="checked">
         {report.results.map((r) => {
@@ -761,32 +858,45 @@ export function Report({ onBack, backLabel = 'Back', over }) {
             <li key={r.id}>
               {/* The first planted one starts open: it shows what the script catches. */}
               <details open={r.id === report.results.find((x) => x.wrong).id}>
-                <summary aria-label={`Solution ${Number(r.id.slice(1))}, ${r.wrong ? 'planted' : 'correct'}, ${r.steps_checked} steps, ${r.pass ? 'pass' : 'FAIL'}`}>
+                <summary>
                   <span className="n">{Number(r.id.slice(1))}</span>
-                  <span className="dots" aria-hidden="true">
-                    {item.lines.slice(1).map((_, i) => (
-                      <i key={i} className={r.broken_lines.includes(i + 1) ? 'dot bad' : 'dot'} />
-                    ))}
+                  <span className="what">
+                    <span className="sr">
+                      {spoken(item.lines[0].math)}. {r.steps_checked} steps.
+                    </span>
+                    <span className="math" aria-hidden="true">{pretty(item.lines[0].math)}</span>
+                    <span className="mark">
+                      <span className="dots" aria-hidden="true">
+                        {item.lines.slice(1).map((_, i) => (
+                          <i key={i} className={r.broken_lines.includes(i + 1) ? 'dot bad' : 'dot'} />
+                        ))}
+                      </span>
+                      <span className="slip">{r.wrong ? item.slip_label : 'No wrong line'}</span>
+                      {!r.pass && <b className="broken">FAIL</b>}
+                    </span>
                   </span>
-                  {!r.pass && <b className="broken">FAIL</b>}
+                  <span className="end">
+                    <small>Answer</small>
+                    <span className="math">{pretty(rightAnswer(item))}</span>
+                  </span>
                 </summary>
                 <ol data-sample>
-                  {item.lines.map((line, i) => {
-                    const broken = r.broken_lines.includes(i)
-                    return (
-                      <li key={i} className={broken ? 'broken' : undefined}>
-                        <span className="n">{i + 1}</span>
-                        <span className="math">{pretty(line.math)}</span>
-                        <span className="v">{i === 0 ? '' : broken ? 'does not follow' : <span aria-label="follows">✓</span>}</span>
-                      </li>
-                    )
-                  })}
-                  {r.wrong && r.pass && (
-                    <li className="mend">
-                      Fix: <span className="math">{pretty(item.fix)}</span>
-                    </li>
-                  )}
+                  {item.lines.map((line, i) => (
+                    <ReportLine key={i} n={i + 1} math={line.math} mark={markOf(item, r, i)} />
+                  ))}
                 </ol>
+                {r.wrong && r.pass && (
+                  <>
+                    <p className="mend">
+                      {sentence(putBack(item))} {pretty(item.why)} Corrected:
+                    </p>
+                    <ol data-sample>
+                      {item.fixed_lines.map((line, i) => (
+                        <ReportLine key={i} n={item.bad_line + i + 1} math={line.math} mark="follows" />
+                      ))}
+                    </ol>
+                  </>
+                )}
               </details>
             </li>
           )
@@ -802,6 +912,10 @@ export function Report({ onBack, backLabel = 'Back', over }) {
         <p>
           The short notes beside each line in the check are written by hand and are not checked by the
           script.
+        </p>
+        <p>
+          How answers are counted: “I could do this” on a wrong solution counts as accepting it. “Not yet” is
+          counted on its own. Only “Something’s off” on a right solution counts as doubting it.
         </p>
       </details>
       <div className="bars">
@@ -819,17 +933,15 @@ export function Report({ onBack, backLabel = 'Back', over }) {
   )
 }
 
-// ?sheet in the address: six new solutions to print, for a test on paper a week after the check.
-// It asks the same question with the same three answers as part one, and does not say that any are wrong.
-export function Sheet() {
+// ?sheet in the address: a test on paper, a week after the check. Three pages: the sheet for group A,
+// the same sheet for group B, and the key. Both groups get the question in full, so nobody has to know a trick.
+const GROUPS = { A: 'went through Looks Right', B: 'read the lesson text from the study' }
+
+function PaperSheet({ group }) {
   return (
-    <main className="sheet">
-      <div className="bars no-print">
-        <button type="button" onClick={() => window.print()}>
-          Print this sheet
-        </button>
-      </div>
-      <h1>Could you have done each of these yourself?</h1>
+    <section className="page" aria-label={`Sheet for group ${group}`}>
+      <p className="group">{group}</p>
+      <h1>Is this right? If not, circle the wrong line.</h1>
       <p>Tick one box for each. No name needed.</p>
       <ol data-sample>
         {sheet.map((item, k) => (
@@ -846,21 +958,72 @@ export function Sheet() {
               ))}
             </ol>
             <p className="ticks">
-              <span>I could do this</span>
-              <span>Not yet</span>
-              <span>Something’s off</span>
+              <span>Right</span>
+              <span>Wrong</span>
+              <span>Not sure</span>
             </p>
           </li>
         ))}
       </ol>
+    </section>
+  )
+}
+
+function SheetKey() {
+  return (
+    <section className="page key" aria-label="Answer key">
+      <h1>Answer key. Keep this page.</h1>
+      <p>
+        {Object.entries(GROUPS).map(([group, did]) => `Group ${group} ${did}. `)}
+        The two sheets are the same but for the letter.
+      </p>
+      <ol data-sample>
+        {sheet.map((item, k) => (
+          <li key={item.id}>
+            <h2>
+              {k + 1}. {item.wrong ? `Wrong on line ${item.bad_line + 1}: ${item.slip_label.toLowerCase()}` : 'Right'}
+            </h2>
+            <p>
+              Answer: <span className="math">{pretty(rightAnswer(item))}</span>
+            </p>
+            <p>
+              {item.wrong ? `${pretty(item.why)} ` : ''}
+              {sentence(putBack(item))}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <h2>How to count each sheet</h2>
+      <ul className="slips">
+        <li>Wrong solution, ticked Right: accepted. Out of {sheet.filter((i) => i.wrong).length}.</li>
+        <li>Right solution, ticked Wrong: doubted. Out of {sheet.filter((i) => !i.wrong).length}.</li>
+        <li>Not sure: count it on its own. It is neither.</li>
+        <li>Wrong solution with the line above circled: found.</li>
+      </ul>
+    </section>
+  )
+}
+
+export function Sheet() {
+  return (
+    <main className="sheet">
+      <div className="bars no-print">
+        <button type="button" onClick={() => window.print()}>
+          Print A, B and the key
+        </button>
+      </div>
+      <PaperSheet group="A" />
+      <PaperSheet group="B" />
+      <SheetKey />
     </main>
   )
 }
 
 // ?seed=10 gives the same ten solutions every time. Used for screenshots and the video.
+const inAddress = (name) =>
+  typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get(name)
 function seededRng() {
-  if (typeof window === 'undefined') return Math.random
-  const seed = Number(new URLSearchParams(window.location.search).get('seed'))
+  const seed = Number(inAddress('seed'))
   if (!seed) return Math.random
   let a = seed >>> 0
   return () => {
@@ -872,26 +1035,47 @@ function seededRng() {
   }
 }
 
-// ?report in the address opens the check report first.
-const inAddress = (name) =>
-  typeof window !== 'undefined' && new URLSearchParams(window.location.search).has(name)
+// One sitting: which solutions, how far, and what was said. Kept in this browser tab only, so a reload
+// opens on the same screen. It goes when the tab is closed, and it never leaves the device.
+const KEY = 'looks-right'
+const ids = (items) => items.map((i) => i.id)
+function newSitting(rng) {
+  const { part1, part2 } = pickSession(bank, rng)
+  return { seed: inAddress('seed'), screen: 'part1', index: 0, part1: ids(part1), part2: ids(part2), more: [], shown: [], answers: [], steps: {} }
+}
+function openSitting() {
+  try {
+    const kept = JSON.parse(window.sessionStorage.getItem(KEY))
+    const known = [...kept.part1, ...kept.part2, ...kept.more].every((id) => byId[id])
+    if (known && kept.seed === inAddress('seed')) return kept
+  } catch {
+    // nothing kept, storage switched off, or an older page wrote it
+  }
+  return newSitting(seededRng())
+}
 
 export default function App() {
-  const [session, setSession] = useState(() => pickSession(bank, seededRng()))
-  const [screen, setScreen] = useState('part1')
-  const [index, setIndex] = useState(0)
-  const [answers, setAnswers] = useState([])
+  const [at, setAt] = useState(openSitting)
   // 'address': the visitor came for the report. 'over': opened on top of a sitting.
-  const [reportOpen, setReportOpen] = useState(() => (inAddress('report') ? 'address' : null))
-  const go = (next) => {
-    setScreen(next)
-    setIndex(0)
+  const [reportOpen, setReportOpen] = useState(() => (inAddress('report') !== null ? 'address' : null))
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(KEY, JSON.stringify(at))
+    } catch {
+      // storage is switched off: the check still runs, a reload starts it again
+    }
+  }, [at])
+  const go = (screen, change = {}) => {
+    setAt((s) => ({ ...s, ...change, screen, index: 0 }))
     window.scrollTo(0, 0)
   }
-  const partOne = answers.filter((a) => a.part === 1)
+  const { screen, index, answers, steps } = at
+  const itemsOf = (name) => at[name].map((id) => byId[id])
+  const answersOf = (part) => answers.filter((a) => a.part === part)
+  const onStep = (id, step) => setAt((s) => ({ ...s, steps: { ...s.steps, [id]: step } }))
   const openReport = () => setReportOpen('over')
 
-  if (inAddress('sheet')) return <Sheet />
+  if (inAddress('sheet') !== null) return <Sheet />
   if (reportOpen === 'address') {
     return (
       <Report
@@ -907,42 +1091,59 @@ export default function App() {
   // Part one has no way to the report: it says that some solutions are planted.
   let view
   if (screen === 'part1') {
+    const items = itemsOf('part1')
     view = (
       <PartOne
-        items={session.part1}
+        items={items}
         index={index}
-        answers={partOne}
+        answers={answersOf(1)}
         onAnswer={(choice) => {
-          setAnswers((a) => [...a, answerPartOne(session.part1[index], choice)])
-          if (index + 1 < session.part1.length) setIndex(index + 1)
-          else go('reveal')
+          const change = { answers: [...answers, answerPartOne(items[index], choice)] }
+          if (index + 1 < items.length) setAt({ ...at, ...change, index: index + 1 })
+          else go('reveal', change)
         }}
       />
     )
   } else if (screen === 'reveal') {
-    view = <Reveal answers={partOne} onNext={() => go('part2')} onReport={openReport} />
-  } else if (screen === 'part2') {
+    view = (
+      <Reveal answers={answersOf(1)} steps={steps} onStep={onStep} onNext={() => go('part2')} onReport={openReport} />
+    )
+  } else if (screen === 'part2' || screen === 'more') {
+    const part = screen === 'part2' ? 2 : 3
+    const items = itemsOf(screen)
     view = (
       <PartTwo
-        items={session.part2}
+        key={at[screen].join()}
+        items={items}
         index={index}
+        label={part === 2 ? 'Part two' : 'Five more'}
+        answers={answersOf(part)}
+        steps={steps}
+        onStep={onStep}
         onReport={openReport}
-        onAnswer={(line) => setAnswers((a) => [...a, answerPartTwo(session.part2[index], line)])}
+        onAnswer={(line) => setAt({ ...at, answers: [...answers, answerPartTwo(items[index], line, part)] })}
+        lastLabel="See my result"
         onNext={() => {
-          if (index + 1 < session.part2.length) setIndex(index + 1)
-          else go('results')
+          if (index + 1 < items.length) setAt({ ...at, index: index + 1 })
+          else go('results', { shown: [...new Set([...at.shown, ...at.part1, ...at.part2, ...at.more])] })
         }}
       />
     )
   } else {
     view = (
       <Results
+        key={at.more.join()}
         answers={answers}
+        newLeft={pickMore(bank, at.shown).repeats === 0}
         onReport={openReport}
-        onAgain={() => {
-          setSession(pickSession(bank))
-          setAnswers([])
-          go('part1')
+        onMore={() => {
+          const more = ids(pickMore(bank, at.shown).items)
+          const left = Object.fromEntries(Object.entries(steps).filter(([id]) => !more.includes(id)))
+          go('more', { more, steps: left, answers: answers.filter((a) => a.part !== 3) })
+        }}
+        onRestart={() => {
+          setAt(newSitting(Math.random))
+          window.scrollTo(0, 0)
         }}
       />
     )

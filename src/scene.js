@@ -125,6 +125,7 @@ export function spawnPieces(host, specs, { fontSize, still, onSeat, gap, label }
     el.textContent = s.text
     el.style.fontSize = `${fontSize}px`
     el.setAttribute('aria-label', label)
+    el.inert = true // until unlock(): the answer goes back into line 1 before the fix goes in
     host.appendChild(el)
     const p = {
       el,
@@ -243,6 +244,9 @@ export function spawnPieces(host, specs, { fontSize, still, onSeat, gap, label }
   }
 
   return {
+    unlock() {
+      for (const p of pieces) p.el.inert = false
+    },
     settle() {
       for (const p of pieces) {
         if (!p.rest || p.held) continue

@@ -9,6 +9,28 @@ export function pretty(text) {
     .replace(/-/g, '\u2212')
 }
 
+// The same line in words, for a screen reader: "2(x + 3) = 5" on its own is read out with the brackets missing.
+const WORDS = {
+  '+': 'plus', '=': 'equals', '<': 'is less than', '>': 'is greater than',
+  '<=': 'is less than or equal to', '>=': 'is greater than or equal to', '/': 'over', '^2': 'squared', '^3': 'cubed', or: 'or',
+}
+export function spoken(text) {
+  const tokens = text.match(/\d+|x|\^\d|<=|>=|or|[-+=<>/()]/g) ?? []
+  let out = ''
+  tokens.forEach((t, i) => {
+    const before = tokens[i - 1]
+    const number = /^(\d+|x)$/.test(before ?? '')
+    if (t === '(') out += number ? ' times, open bracket,' : before === ')' ? ', times, open bracket,' : ' open bracket,'
+    else if (t === ')') out += ', close bracket'
+    else {
+      const word = t === '-' ? (number || before === ')' || /^\^/.test(before ?? '') ? 'minus' : 'negative') : (WORDS[t] ?? t)
+      const pause = t === 'or' || (before === ')' && !out.endsWith(',')) || (/^\^/.test(before ?? '') && tokens[i - 2] === ')')
+      out += `${pause ? ',' : ''} ${word}`
+    }
+  })
+  return out.trim()
+}
+
 const RELS = new Set(['=', '\u2264', '\u2265', '<', '>'])
 
 // One line as the three columns of a worked solution: left side, relation sign, right side.

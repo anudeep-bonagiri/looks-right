@@ -3,11 +3,13 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import bank from './data/bank.json'
 import sheet from './data/sheet.json'
 import App, { Report, Results, Reveal, Sheet } from './App.jsx'
+import { pretty } from './math.js'
 import { answerPartOne, answerPartTwo } from './session.js'
 
 const wrongs = bank.filter((i) => i.wrong)
 const rights = bank.filter((i) => !i.wrong)
-const text = (el) => renderToStaticMarkup(el).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+const bare = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/\s+/g, ' ')
+const text = (el) => bare(renderToStaticMarkup(el))
 
 describe('screens', () => {
   it('the first screen does not say that some solutions are wrong', () => {
@@ -15,7 +17,7 @@ describe('screens', () => {
     for (const word of ['wrong', 'mistake', 'error', 'catch', 'trick']) expect(intro).not.toContain(word)
   })
 
-  it('the reveal shows the demo sentence, the bad line and its fix', () => {
+  it('the reveal says what the student said, names the slip and shows the bad line', () => {
     const q02 = bank.find((i) => i.id === 'q02')
     const answers = [
       answerPartOne(q02, 'could'),
@@ -23,15 +25,15 @@ describe('screens', () => {
       ...rights.slice(0, 3).map((i) => answerPartOne(i, 'could')),
     ]
     const html = renderToStaticMarkup(<Reveal answers={answers} onNext={() => {}} />)
-    expect(html).toContain('Two of those were wrong, and you said you understood both.')
-    expect(html).toContain('Line 3: dropped minus sign')
+    expect(html).toContain('Two of those were wrong, and you said you could do both.')
+    expect(html).toContain('Line 3: negative times negative')
+    expect(html).not.toMatch(/understood|dropped/i)
     // the bad line is set token by token so the wrong ones can fall out: compare its text, not its markup
     const bad = html.match(/class="line bad[^"]*"[^>]*>(.*?)<\/div><\/li>/)[1]
     expect(bad.replace(/<[^>]+>/g, '')).toContain('2x + 6 \u2212 3x \u2212 6 = 5')
-    expect(html).toMatch(/class="fix".*2x \+ 6 \u2212 3x \+ 6 = 5/)
   })
 
-  it('the result shows both numbers, compares the two parts and names no class feature', () => {
+  it('the result shows both numbers, how many exact lines were found and what it cost, and names no class feature', () => {
     const answers = [
       ...wrongs.slice(0, 2).map((i) => answerPartOne(i, 'could')),
       ...rights.slice(0, 3).map((i) => answerPartOne(i, 'could')),
@@ -43,35 +45,72 @@ describe('screens', () => {
     const page = text(<Results answers={answers} />)
     expect(page).toContain('3 of 4 wrong ones accepted')
     expect(page).toContain('1 of 6 right ones doubted')
-    expect(page).toContain('Before you knew, you accepted 2 of 2 wrong ones. After, 1 of 2.')
+    expect(page).toContain('Once you knew, you found the wrong line in 1 of 2 and doubted 1 of 3 right ones.')
+    expect(page).toContain('Put the answer back into line 1.')
     expect(page).not.toMatch(/not connected|class/i)
   })
 
   it('the check report prints the counts from the report file', () => {
     const page = text(<Report />)
     expect(page).toContain('16 of 16 solutions pass')
+    expect(page).toContain('Their 12 corrected lines pass too')
     expect(page).not.toContain('FAIL')
   })
 
-  it('the check report sets every line of every solution, with the broken line and its fix', () => {
+  it('the check report sets every line, names every slip and gives every final answer', () => {
     const page = text(<Report />)
     const steps = bank.reduce((n, i) => n + i.lines.length - 1, 0)
     expect(steps).toBe(43)
     const html = renderToStaticMarkup(<Report />)
     expect(html.match(/>does not follow</g)).toHaveLength(wrongs.length)
-    expect(html.match(/aria-label="follows"/g)).toHaveLength(steps - wrongs.length)
     expect(html.match(/class="dot[ "]/g)).toHaveLength(steps)
     expect(html.match(/class="dot bad"/g)).toHaveLength(wrongs.length)
-    expect(page).toContain('2x + 6 \u2212 3x \u2212 6 = 5 does not follow')
-    expect(page).toContain('Fix: 2x + 6 \u2212 3x + 6 = 5')
+    for (const item of wrongs) expect(page).toContain(item.slip_label)
+    expect(html.match(/<small>Answer<\/small>/g)).toHaveLength(bank.length)
+    expect(page).toContain('Answer x = 7')
+    expect(page).toContain('x = \u22125 gives 17, not 5.')
+    expect(page).toContain('\u201cNot yet\u201d is counted on its own')
   })
 
-  it('the paper sheet shows six new solutions, asks the part one question and does not say any are wrong', () => {
-    const page = text(<Sheet />)
-    for (const word of ['wrong', 'mistake', 'error', 'planted', 'fix']) expect(page.toLowerCase()).not.toContain(word)
-    expect(page.match(/Something\u2019s off/g)).toHaveLength(6)
+  it('the check report puts no tick beside a line that comes after a slip', () => {
+    const html = renderToStaticMarkup(<Report />)
+    const rows = html.match(/<li><span class="n">.*?<\/li>/g)
+    const ticked = rows.filter((r) => r.includes('aria-label="follows"')).map((r) => r.match(/aria-hidden="true">(.*?)<\/span>/)[1])
+    const after = wrongs.reduce((n, i) => n + i.lines.length - 1 - i.bad_line, 0)
+    expect(ticked).toHaveLength(43 - wrongs.length - after + 12)
+    // in each wrong solution, as the page first prints it, the last line has words beside it and no tick
+    const shown = html.split('<details').slice(1).filter((d) => d.includes('does not follow'))
+    expect(shown).toHaveLength(wrongs.length)
+    for (const d of shown) {
+      const lastLine = d.split('</ol>')[0].split('<li').at(-1)
+      expect(lastLine).toMatch(/wrong answer|does not follow/)
+      expect(lastLine).not.toContain('follows')
+    }
+  })
+
+  it('both paper sheets ask the full question with the group letter on them, and use six new solutions', () => {
+    const html = renderToStaticMarkup(<Sheet />)
+    const pages = html.split('<section').slice(1).map((p) => bare(`<section${p}`))
+    expect(pages).toHaveLength(3)
+    for (const [k, group] of ['A', 'B'].entries()) {
+      expect(pages[k]).toMatch(new RegExp(`^ ${group} `))
+      expect(pages[k]).toContain('Is this right? If not, circle the wrong line.')
+      expect(pages[k].match(/Right Wrong Not sure/g)).toHaveLength(6)
+      expect(pages[k]).not.toMatch(/Looks Right|could you|yourself|Something/i)
+    }
+    // nothing but the letter tells the two apart
+    expect(pages[0].replace(/^ A/, '')).toBe(pages[1].replace(/^ B/, ''))
     const inBank = new Set(bank.map((i) => i.lines[0].math))
     expect(sheet.filter((i) => inBank.has(i.lines[0].math))).toHaveLength(0)
-    expect(sheet.filter((i) => i.wrong)).toHaveLength(3)
+  })
+
+  it('the key names the wrong line, the slip and the answer for each one, and counts "Not sure" on its own', () => {
+    const key = bare(`<section${renderToStaticMarkup(<Sheet />).split('<section')[3]}`)
+    expect(key.match(/Wrong on line \d/g)).toHaveLength(3)
+    for (const item of sheet) {
+      expect(key).toContain(pretty(item.right_answer ?? item.lines.at(-1).math))
+      if (item.wrong) expect(key).toContain(`Wrong on line ${item.bad_line + 1}: ${item.slip_label.toLowerCase()}`)
+    }
+    expect(key).toContain('Not sure: count it on its own')
   })
 })
