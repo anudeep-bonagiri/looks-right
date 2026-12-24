@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "python3 scripts/check_items.py",
+    "plan": "python3 scripts/plan_sim.py",
     "test": "python3 -m pytest tests -q && vitest run",
     "spike": "python3 spike/sympy_spike.py && node --env-file-if-exists=.env.local spike/supabase.mjs"
   },
