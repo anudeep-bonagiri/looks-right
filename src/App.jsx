@@ -827,7 +827,7 @@ export function Report({ onBack, backLabel = 'Back', over }) {
   )
 }
 
-// ?seed=7 gives the same ten solutions every time. Used for screenshots and the video.
+// ?seed=10 gives the same ten solutions every time. Used for screenshots and the video.
 function seededRng() {
   if (typeof window === 'undefined') return Math.random
   const seed = Number(new URLSearchParams(window.location.search).get('seed'))
