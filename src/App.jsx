@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import bank from './data/bank.json'
 import report from './data/check-report.json'
 import sheet from './data/sheet.json'
@@ -210,7 +210,7 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
       let x = r.x
       return el.dataset.out.split(' ').map((text) => {
         const w = Math.max(widthEm(text) * fs, 8)
-        const spec = { text, x, y: r.y, w, h: r.h || fs * 1.2 }
+        const spec = { text, x, y: r.y, w, h: Math.max(r.h, fs * 1.2) } // a gap is lower than the characters that left it
         x += w + fs * 0.3
         return spec
       })
@@ -232,6 +232,12 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
       sound.knock()
     }
   }
+
+  // on a window too short for the whole scene, what the check found is brought above the button
+  const found = useRef(null)
+  useEffect(() => {
+    if (step > 0 && !off) found.current?.scrollIntoView?.({ block: 'nearest', behavior: isStill() ? 'auto' : 'smooth' })
+  }, [step, off])
 
   // What the lines do once the answer is in: a knock down every line for "all correct",
   // a stretch and snap for a sound line that was doubted, then the bad line drops.
@@ -407,7 +413,7 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
               Line {item.bad_line + 1}: {item.slip_label.toLowerCase()}
             </h3>
           )}
-          <p className="check" role="status">
+          <p className="check" role="status" ref={found}>
             {glue(!item.wrong || step === 1 ? sentence(tried) : fixed ? sentence(putFixBack(item)) : '')}
           </p>
         </div>
@@ -778,7 +784,7 @@ export function Results({ answers, newLeft = true, onMore, onRestart, onReport }
       <section className="more">
         <h2>The check to keep</h2>
         <ul className="slips">
-          <li>Put the answer back into line 1. If the two sides differ, a line is wrong.</li>
+          <li>Put the answer back into line 1. If line 1 is not true any more, a line is wrong.</li>
           <li>Is there a square in line 1, and only one answer? Look for a second.</li>
           <li>No answer to put back? Try x = 2 in the first line and the last. They must match.</li>
         </ul>
@@ -1077,6 +1083,14 @@ export default function App() {
   const itemsOf = (name) => at[name].map((id) => byId[id])
   const answersOf = (part) => answers.filter((a) => a.part === part)
   const onStep = (id, step) => setAt((s) => ({ ...s, steps: { ...s.steps, [id]: step } }))
+  // reads the state it is given, so two quick key presses answer two solutions
+  const answerOne = useCallback((choice) => {
+    setAt((s) => {
+      if (s.screen !== 'part1') return s
+      const answers = [...s.answers, answerPartOne(byId[s.part1[s.index]], choice)]
+      return s.index + 1 < s.part1.length ? { ...s, answers, index: s.index + 1 } : { ...s, answers, screen: 'reveal', index: 0 }
+    })
+  }, [])
   const openReport = () => setReportOpen('over')
 
   if (inAddress('sheet') !== null) return <Sheet />
@@ -1101,11 +1115,7 @@ export default function App() {
         items={items}
         index={index}
         answers={answersOf(1)}
-        onAnswer={(choice) => {
-          const change = { answers: [...answers, answerPartOne(items[index], choice)] }
-          if (index + 1 < items.length) setAt({ ...at, ...change, index: index + 1 })
-          else go('reveal', change)
-        }}
+        onAnswer={answerOne}
       />
     )
   } else if (screen === 'reveal') {
@@ -1125,10 +1135,16 @@ export default function App() {
         steps={steps}
         onStep={onStep}
         onReport={openReport}
-        onAnswer={(line) => setAt({ ...at, answers: [...answers, answerPartTwo(items[index], line, part)] })}
+        onAnswer={(line) =>
+          setAt((s) =>
+            s.answers.some((a) => a.part === part && a.itemId === items[index].id)
+              ? s
+              : { ...s, answers: [...s.answers, answerPartTwo(items[index], line, part)] },
+          )
+        }
         lastLabel="See my result"
         onNext={() => {
-          if (index + 1 < items.length) setAt({ ...at, index: index + 1 })
+          if (index + 1 < items.length) setAt((s) => ({ ...s, index: index + 1 }))
           else go('results', { shown: [...new Set([...at.shown, ...at.part1, ...at.part2, ...at.more])] })
         }}
       />
