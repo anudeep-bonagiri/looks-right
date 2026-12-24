@@ -20,11 +20,12 @@ describe('a full sitting, clicked through', () => {
     render(<App />)
     for (let i = 1; i <= 5; i++) {
       expect(screen.getByText(`${i} of 5`)).toBeTruthy()
-      click('I could have done this')
+      click('I could do this')
     }
     expect(screen.getByText('Two of those were wrong, and you said you understood both.')).toBeTruthy()
     expect(document.querySelectorAll('.line.bad')).toHaveLength(2)
     expect(document.querySelectorAll('.fix')).toHaveLength(2)
+    click('Show the other one')
     click('Start part two')
     for (let i = 1; i <= 5; i++) {
       expect(screen.getByText(`Part two, ${i} of 5`)).toBeTruthy()
@@ -33,15 +34,16 @@ describe('a full sitting, clicked through', () => {
     }
     expect(screen.getByText('4 of 4')).toBeTruthy()
     expect(screen.getByText('0 of 6')).toBeTruthy()
-    expect(screen.getByText(/Not connected\./)).toBeTruthy()
+    expect(document.body.textContent).not.toMatch(/not connected|class/i)
     click('How the solutions were checked')
     expect(screen.getByText(/16 of 16 solutions pass/)).toBeTruthy()
   })
 
   it('doubting everything: 0 wrong accepted, 6 of 6 right ones doubted', () => {
     render(<App />)
-    for (let i = 0; i < 5; i++) click('Something does not add up')
+    for (let i = 0; i < 5; i++) click('Something\u2019s off')
     expect(screen.getByText('Two of those were wrong, and you flagged both.')).toBeTruthy()
+    click('Show the other one')
     click('Start part two')
     for (let i = 1; i <= 5; i++) {
       click('Line 2 is wrong')
@@ -56,10 +58,10 @@ describe('a full sitting, clicked through', () => {
 describe('the scene', () => {
   it('opens straight into round one, and the safety line is one tap away', () => {
     render(<App />)
-    expect(screen.getByText('Looks right. Could you have done it yourself?')).toBeTruthy()
+    expect(screen.getByText('Could you have done this yourself?')).toBeTruthy()
     expect(screen.getByText('Looks Right')).toBeTruthy()
-    expect(screen.getByText('A check for students who study with AI.')).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: /^(I could have done this|Not yet|Something does not add up)$/ })).toHaveLength(3)
+    expect(screen.getByText('For students who study with AI')).toBeTruthy()
+    expect(screen.getAllByRole('button', { name: /^(I could do this|Not yet|Something\u2019s off)$/ })).toHaveLength(3)
     click('About')
     expect(screen.getByText('No login. No name. Nothing leaves this device.')).toBeTruthy()
   })
@@ -69,12 +71,11 @@ describe('the scene', () => {
     click('About')
     expect(screen.queryByRole('button', { name: 'How the solutions were checked' })).toBeNull()
     click('Close')
-    for (let i = 0; i < 5; i++) click('I could have done this')
+    for (let i = 0; i < 5; i++) click('I could do this')
     click('About')
     click('How the solutions were checked')
     expect(screen.getByText(/16 of 16 solutions pass/)).toBeTruthy()
     click('Back')
-    expect(screen.getByText('End of part one')).toBeTruthy()
     expect(document.querySelectorAll('.line.bad')).toHaveLength(2)
   })
 
@@ -90,12 +91,12 @@ describe('the scene', () => {
   it('keys 1, 2 and 3 press the three bars', () => {
     render(<App />)
     for (const key of ['1', '2', '3', '1', '2']) fireEvent.keyDown(window, { key })
-    expect(screen.getByText('End of part one')).toBeTruthy()
+    expect(screen.getByText(/^Two of those were wrong/)).toBeTruthy()
   })
 
   it('tapping the hanging line seats the fix', () => {
     render(<App />)
-    for (let i = 0; i < 5; i++) click('I could have done this')
+    for (let i = 0; i < 5; i++) click('I could do this')
     expect(document.querySelectorAll('.line.bad')).toHaveLength(2)
     fireEvent.click(document.querySelector('.line.bad'))
     expect(document.querySelectorAll('.line.bad')).toHaveLength(1)
@@ -113,7 +114,7 @@ describe('the reveal with motion on', () => {
     reducedMotion(false)
     vi.useFakeTimers()
     render(<App />)
-    for (let i = 0; i < 5; i++) click('I could have done this')
+    for (let i = 0; i < 5; i++) click('I could do this')
     expect(document.querySelectorAll('.line.bad')).toHaveLength(0)
     act(() => vi.advanceTimersByTime(2300))
     expect(document.querySelectorAll('.line.bad')).toHaveLength(1)

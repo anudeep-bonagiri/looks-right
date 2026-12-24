@@ -6,7 +6,7 @@
   --math: 'STIX Two Text Variable', 'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif;
   --text: 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif;
   --hover: #123524;
-  --bar: 54px;
+  --bar: 64px;
   --side: 18px;
   --edge: 44px; /* the one left edge: name, instruction, every line, every note, the question */
   color-scheme: light dark;
@@ -32,13 +32,15 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .math { font-family: var(--math); font-weight: 600; white-space: nowrap; }
 
-/* ---- the scene: one screen, no scrolling */
+/* ---- the scene: one screen, no scrolling. On a very short window it keeps `--least`, the page
+   scrolls and the bottom bar stays in view */
 .scene {
   position: relative;
-  height: 100svh;
+  --least: 480px;
+  height: max(100svh, var(--least));
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: clip;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -51,14 +53,16 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
   font-size: 13px;
 }
 .brand { flex: 1 0 auto; font: 600 21px/44px var(--math); white-space: nowrap; }
-.tools { flex: none; display: flex; order: 1; }
+.tools { flex: none; display: flex; order: 1; color: var(--ink2); }
 .pitch { order: 2; flex: 1 0 auto; font-size: 13px; line-height: 18px; }
+.pitch.off, .fine.off { visibility: hidden; } /* the row stays, so the solution does not move */
 .count { order: 3; margin-left: auto; padding-right: 8px; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
 .chip { height: 44px; min-width: 44px; padding: 0 8px; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; }
 .chip:active { transform: translateY(1px); }
-.switch i { width: 22px; height: 12px; border: 2px solid var(--ink); border-radius: 6px; position: relative; }
-.switch i::after { content: ''; position: absolute; left: 1px; top: 1px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); transition: transform 120ms ease-out; }
-.switch[aria-pressed='true'] i::after { transform: translateX(10px); }
+.switch i { width: 22px; height: 12px; border: 2px solid; border-radius: 6px; position: relative; }
+.switch i::after { content: ''; position: absolute; left: 1px; top: 1px; width: 6px; height: 6px; border-radius: 50%; background: currentColor; transition: transform 120ms ease-out; }
+.switch[aria-pressed='true'] i { background: currentColor; }
+.switch[aria-pressed='true'] i::after { transform: translateX(10px); background: var(--paper); }
 
 .about {
   position: absolute;
@@ -76,10 +80,11 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
 }
 .about h2 { font: 600 40px/1.05 var(--math); }
 .about p { max-width: 34em; }
+.quiet { min-height: 44px; text-align: left; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .about .chip { margin-top: 4px; padding: 0 18px; height: 48px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 15px; }
 
 /* ---- the log: a tall column of solutions, one window high each */
-.view { flex: 1; min-height: 0; overflow: hidden; position: relative; }
+.view { flex: 1; min-height: 0; overflow: clip; position: relative; }
 .log { will-change: transform; }
 .log.shove { transition: transform 420ms cubic-bezier(0.3, 1.1, 0.45, 1); }
 .log.rewind { transition: transform 1100ms cubic-bezier(0.55, 0, 0.9, 0.6); }
@@ -129,7 +134,7 @@ button.line[aria-disabled='true'] { cursor: default; }
 .rel { width: var(--REL); text-align: center; }
 .rhs { text-align: left; }
 .free .lhs { width: auto; }
-.note { font: 500 12.5px/1.25 var(--text); color: var(--ink2); }
+.note { font: 500 13px/1.25 var(--text); color: var(--ink2); }
 .caret { display: inline-block; width: 0.4em; height: 0.72em; margin-left: 0.14em; background: var(--ink); vertical-align: -0.04em; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
@@ -158,28 +163,26 @@ button.line[aria-disabled='true'] { cursor: default; }
 .piece.held { cursor: grabbing; }
 .piece:focus-visible { outline-offset: 6px; }
 
-/* lines set down from above, 140ms apart */
+/* lines set down from above, 140ms apart. Each falls only through its own row, never across another line */
 .row.drop { animation: land 360ms both; animation-delay: calc(var(--d) + var(--i) * 140ms); }
 @keyframes land {
-  0% { transform: translateY(-42vh); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.55); }
-  10% { opacity: 1; }
+  0% { transform: translateY(-28%); opacity: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.55); }
+  40% { opacity: 1; }
   62% { transform: translateY(6px); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
   100% { transform: none; }
 }
 
-.said { flex: none; min-height: 40px; padding: 6px var(--side) 0 var(--edge); font: italic 500 22px/1.2 var(--math); }
-.said small { font: 500 12.5px var(--text); color: var(--ink2); margin-right: 2px; }
+.said { flex: none; min-height: 40px; padding: 10px var(--side) 0 var(--edge); font: italic 500 22px/1.2 var(--math); }
+.said small { font: 500 13px var(--text); color: var(--ink2); margin-right: 2px; }
 .said.rise { animation: rise 280ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
 @keyframes rise { from { transform: translateY(80px); opacity: 0; } }
 
-.cap { padding: 10px var(--side) 0 var(--edge); font-size: 13px; line-height: 1.35; opacity: 0; }
+.cap { padding: 10px var(--side) 0 var(--edge); font-size: 14px; line-height: 1.35; opacity: 0; }
 .cap.on { opacity: 1; transition: opacity 300ms 500ms; }
-.cap h3 { font: 700 13px/1.3 var(--text); }
-.cap .todo { font-weight: 500; }
+.cap h3 { font: 700 14px/1.3 var(--text); }
 .cap .fix { margin: 2px 0; }
-.cap .fix small { font: 500 12.5px var(--text); color: var(--ink2); margin-right: 6px; }
+.cap .fix small { font: 500 13px var(--text); color: var(--ink2); margin-right: 4px; }
 .cap .fix .math { font-size: 21px; }
-.cap .why .math { font-size: 15px; }
 
 /* the sentence across the top at the reveal */
 .head { flex: none; padding: 4px 18px 6px var(--edge); font: 600 23px/1.14 var(--math); text-wrap: balance; }
@@ -188,13 +191,12 @@ button.line[aria-disabled='true'] { cursor: default; }
 @keyframes headin { from { opacity: 0; transform: translateY(-10px); } }
 
 /* ---- the bottom edge */
-.dock { flex: none; position: relative; z-index: 8; background: var(--paper); padding-bottom: env(safe-area-inset-bottom); }
+.dock { flex: none; position: sticky; bottom: 0; z-index: 8; background: var(--paper); padding-bottom: env(safe-area-inset-bottom); }
 .dock.rise { animation: dockin 200ms ease-out both; }
 .dock.rise.late { animation-delay: 1900ms; }
 @keyframes dockin { from { transform: translateY(100%); } }
-.ask { padding: 4px 18px 0 var(--edge); font: 600 23px/1.15 var(--math); text-wrap: balance; }
-.fine { padding: 6px 18px 10px var(--edge); font-size: 13px; line-height: 1.38; color: var(--ink); }
-.verdict { padding: 8px 18px 12px var(--edge); font: italic 500 22px/1.2 var(--math); }
+.ask { padding: 4px 14px 16px var(--edge); font: 600 min(21px, 5.1vw)/1.15 var(--math); text-wrap: balance; }
+.fine { padding: 6px 18px 12px var(--edge); font-size: 14px; line-height: 1.38; color: var(--ink); }
 .bars { display: grid; gap: 1px; background: var(--paper); }
 .bars button {
   height: var(--bar);
@@ -208,35 +210,42 @@ button.line[aria-disabled='true'] { cursor: default; }
 }
 .bars button:active { transform: translateY(2px); }
 .bars button:focus-visible { outline: 3px solid var(--paper); outline-offset: -7px; }
-.bars kbd { display: none; }
-.bars.two { grid-template-columns: 1fr 1fr; }
-.end .bars.two { grid-template-columns: 1fr; }
+/* the three answers: one bar cut in equal thirds, so no answer is bigger or nearer than another */
+.bars.three { grid-template-columns: repeat(3, 1fr); }
+.bars.three button { padding: 0 4px; font-size: min(16px, 3.75vw); }
 
 /* ---- the result */
 .results { min-height: 100%; }
+/* a little short of the window, so the heading of the next section shows under the button */
+.scene.end { height: calc(max(100svh, var(--least)) - 58px); }
+.scene.reveal { --least: 640px; }
+.scene.two { --least: 560px; }
+.scene.end { --least: 600px; }
+@media (max-height: 600px) { .scene.reveal { --least: 740px; } }
 .numbers { flex: none; padding-top: 2svh; }
-.number { position: relative; padding: 1.2svh 42px; }
-.number .pin { top: calc(1.2svh + min(31vw, 16svh, 190px) * 0.5); }
+.number { padding: 1.2svh 18px 1.2svh var(--edge); }
 .number strong { display: block; font: 600 min(31vw, 16svh, 190px) / 0.95 var(--math); letter-spacing: -0.02em; white-space: nowrap; }
 .number span { display: block; font: 700 16px/1.3 var(--text); padding-top: 4px; }
 /* the comparison of part one with part two: the measure, so it is set as a headline */
-.gapline { flex: none; padding: 1.4svh 42px 0; font: 600 21px/1.16 var(--math); max-width: 1040px; text-wrap: balance; }
-.low { flex: none; padding: 6px 42px 0; font-size: 13px; line-height: 1.38; max-width: 1040px; }
+.gapline { flex: none; padding: 1.4svh 18px 0 var(--edge); font: 600 21px/1.16 var(--math); max-width: 1040px; text-wrap: balance; }
 .heap { flex: 1; min-height: 0; position: relative; }
 .heapline { position: absolute; left: 0; top: 0; font: 600 30px/1.1 var(--math); color: var(--red); white-space: nowrap; will-change: transform; }
-.heapline.mascot { font-size: 60px !important; line-height: 0.6; }
-.more { max-width: 640px; margin: 0 auto; padding: 28px 18px 72px; font-size: 16px; }
+.heapline.mascot { font-size: 60px !important; line-height: 0.5; }
+.more { padding: 18px 18px 72px var(--edge); font-size: 16px; }
+.more > * { max-width: 34em; }
 .more p { margin-top: 10px; }
-.more h2 { font: 600 26px/1.15 var(--math); margin-top: 34px; }
+.more h2 { font: 600 24px/1.15 var(--math); }
+.more h2 ~ h2 { margin-top: 34px; }
+.more .quiet { margin-top: 14px; }
+.slips { margin-top: 22px; }
 .slips li { margin-top: 10px; padding-left: 14px; border-left: 2px solid var(--ink); }
-.notice { border: 2px solid var(--ink); padding: 12px 14px; }
 
 /* ---- the check report */
 .report { max-width: 720px; margin: 0 auto; padding: 14px 18px 0; min-height: 100svh; display: flex; flex-direction: column; font-size: 16px; }
-.report .count { margin: 0; padding: 0; }
 .report h1 { font: 600 34px/1.08 var(--math); margin: 10px 0 6px; text-wrap: balance; }
 .report p { margin-top: 10px; }
-.checked { margin: 22px 0 28px; }
+summary.quiet { cursor: pointer; line-height: 44px; }
+.checked { margin: 14px 0 28px; }
 .checked > li { padding: 12px 0 14px; border-top: 1px solid var(--ink); }
 .checked h2 { font: 700 15px/1.3 var(--text); }
 .checked h2 small { font: 500 13px/1.3 var(--text); color: var(--ink2); margin-left: 4px; white-space: nowrap; }
@@ -258,23 +267,25 @@ button.line[aria-disabled='true'] { cursor: default; }
   .tools { margin-left: auto; }
   .count { margin-left: 0; padding-right: 0; }
   /* the dock text sits in the same 820px column as the lines, at the same left edge */
-  .ask, .head, .fine, .verdict { max-width: 820px; margin-left: auto; margin-right: auto; }
+  .ask, .head, .fine { max-width: 820px; margin-left: auto; margin-right: auto; }
   .ask, .head { font-size: 30px; padding-top: 10px; }
-  .verdict { font-size: 26px; }
-  .bars.three { grid-template-columns: 1fr 1fr 1fr; }
-  .end .bars.two { grid-template-columns: 1fr 1fr; }
-  .bars button { font-size: 17px; }
-  .bars kbd { display: inline-block; font: 500 12px/18px var(--text); width: 20px; margin-right: 10px; border: 1px solid var(--paper); border-radius: 3px; vertical-align: 1px; }
-  .number, .gapline, .low { padding-left: 64px; padding-right: 64px; max-width: 1040px; margin: 0 auto; width: 100%; }
+  .head { width: 100%; font-size: 26px; padding-right: 0; }
+  .cap, .cap h3, .fine { font-size: 16px; }
+  .said small, .cap .fix small { font-size: 14px; }
+  .cap .fix .math { font-size: 24px; }
+  .bars button, .bars.three button { font-size: 18px; }
+  .gapline, .more { max-width: 1040px; margin: 0 auto; width: 100%; }
   .gapline { font-size: 30px; }
-  .low { font-size: 15px; }
   .numbers { display: flex; max-width: 1040px; margin: 0 auto; width: 100%; }
   .number { flex: 1; }
-  .note { font-size: 13.5px; }
+  .number strong { font-size: min(16vw, 16svh, 190px); }
+  .note { font-size: 14px; }
   .num { font-size: 15px; }
 }
 @media (hover: hover) {
   .bars button:hover { background: var(--hover); }
+  /* part two: the rule under a line darkens, so a line reads as something to press */
+  button.line:not([aria-disabled]):hover::after { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

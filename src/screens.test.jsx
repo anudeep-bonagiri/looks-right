@@ -30,7 +30,7 @@ describe('screens', () => {
     expect(html).toMatch(/class="fix".*2x \+ 6 \u2212 3x \+ 6 = 5/)
   })
 
-  it('the result shows both numbers and says the class totals are not connected', () => {
+  it('the result shows both numbers, compares the two parts and names no class feature', () => {
     const answers = [
       ...wrongs.slice(0, 2).map((i) => answerPartOne(i, 'could')),
       ...rights.slice(0, 3).map((i) => answerPartOne(i, 'could')),
@@ -42,8 +42,8 @@ describe('screens', () => {
     const page = text(<Results answers={answers} />)
     expect(page).toContain('3 of 4 wrong ones accepted')
     expect(page).toContain('1 of 6 right ones doubted')
-    expect(page).toContain('Not connected.')
-    expect(page).toContain('nothing was sent')
+    expect(page).toContain('Before you knew, you accepted 2 of 2 wrong ones. After, 1 of 2.')
+    expect(page).not.toMatch(/not connected|class/i)
   })
 
   it('the check report prints the counts from the report file', () => {

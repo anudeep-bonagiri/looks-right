@@ -33,8 +33,8 @@ export function pickSession(bank, rng = Math.random) {
 }
 
 // Part one. The student does not know yet that some solutions are wrong.
-// choice: 'could' = I could have done this myself, 'follow' = I follow it but could not do it alone,
-// 'off' = something does not add up.
+// choice: 'could' = I could do this myself, 'follow' = not yet, I could not do it alone,
+// 'off' = something's off. Only 'off' counts as rejecting the solution.
 export function answerPartOne(item, choice) {
   if (!['could', 'follow', 'off'].includes(choice)) throw new Error('unknown choice')
   return {
@@ -109,11 +109,9 @@ export function revealHeadline(p) {
   return `${first}. You let ${let_} through.${could}`
 }
 
-export function gapSentence(s) {
-  const a = `${s.part1.wrongAccepted} of ${s.part1.wrongShown}`
-  const b = `${s.part2.wrongAccepted} of ${s.part2.wrongShown}`
-  const lead = `Reading on trust you accepted ${a} wrong solutions. Checking on purpose you accepted ${b}.`
-  if (s.gap > 0) return `${lead} That gap is what trust cost you.`
-  if (s.gap < 0) return `${lead} You caught more before you were told to look.`
-  return `${lead} No gap this time.`
+export function gapSentence({ part1, part2 }) {
+  return (
+    `Before you knew, you accepted ${part1.wrongAccepted} of ${part1.wrongShown} wrong ones. ` +
+    `After, ${part2.wrongAccepted} of ${part2.wrongShown}.`
+  )
 }

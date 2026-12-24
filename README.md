@@ -8,7 +8,7 @@ Live: https://anudeepb.tech/hackathon/constructed
 
 ## What runs today
 
-- A ten round check in the browser. It opens straight into part one: five worked algebra solutions, and after each you say whether you could have done it yourself. It does not say that two of them are wrong. Then the five run back, each bad line turns red and hangs from one pin, and the characters that differ from the fix fall out. The fix is beside it. Put the fallen piece back, or tap the line, and the fix is set in. Part two shows five more, and you tap or pull the bad line or tap "All correct".
+- A ten round check in the browser. It opens straight into part one: five worked algebra solutions, and after each you answer "I could do this", "Not yet" or "Something’s off". Only the third counts as rejecting it. It does not say that two of them are wrong. Then the five run back, each bad line turns red and hangs from one pin, and the characters that differ from the fix fall out. The fix is under the solution. Put the fallen piece back, or tap the line, and the fix is set in. Part two shows five more, and you tap or pull the bad line or tap "All correct".
 - Keys 1, 2 and 3 press the three answers in part one. With reduced motion switched on in the system, nothing moves and everything still works by tap or key. Sound is off until you switch it on. With the system set to dark, the page is black-green with green type.
 - A result with two numbers: wrong ones accepted and right ones doubted. It also compares part one with part two.
 - A bank of 16 algebra solutions in `src/data/bank.json`. 10 are correct and 6 have one planted slip each.
@@ -16,7 +16,8 @@ Live: https://anudeepb.tech/hackathon/constructed
 
 ## What does not run yet
 
-- The class link and the live totals page. The result screen says "Not connected". No answer leaves the device.
+- The class link for teachers and the live totals page are not finished. The Supabase code in `spike/` has never run against a real project, so the site shows neither. No answer leaves the device.
+- No students have sat it yet, so there are no results from real people.
 
 ## Run it
 

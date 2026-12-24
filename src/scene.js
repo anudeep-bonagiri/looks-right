@@ -243,6 +243,14 @@ export function spawnPieces(host, specs, { fontSize, still, onSeat, gap, label }
   }
 
   return {
+    settle() {
+      for (const p of pieces) {
+        if (!p.rest || p.held) continue
+        p.x = Math.max(6, Math.min(p.x, W() - p.w - 6))
+        p.y = floor(p)
+        draw(p)
+      }
+    },
     // fly back into the hole, then go
     home() {
       const g = gap()
@@ -265,26 +273,39 @@ export function spawnPieces(host, specs, { fontSize, still, onSeat, gap, label }
 
 // ---- the heap on the result screen: every line that got past, dropped along the bottom edge.
 export function dropHeap(host, texts, { fontSize, still, minus }) {
-  const made = []
-  const lineH = fontSize * 0.9
-  const items = texts.map((text, i) => ({ text, cls: 'heapline', i }))
-  if (minus) items.push({ text: '\u2212', cls: 'heapline mascot', i: texts.length })
-  const parts = items.map(({ text, cls, i }) => {
+  const items = texts.map((text) => ({ text, cls: 'heapline' }))
+  if (minus) items.push({ text: '\u2212', cls: 'heapline mascot' })
+  const made = items.map(({ text, cls }) => {
     const el = document.createElement('span')
     el.className = cls
     el.textContent = text
-    el.style.fontSize = `${fontSize}px`
     host.appendChild(el)
-    made.push(el)
-    const w = el.offsetWidth
-    const h = el.offsetHeight
-    const room = Math.max(host.clientWidth - w - 16, 0)
-    const x = 8 + room * [0.3, 0.75, 0.12, 0.6, 0.45][i % 5]
-    const lie = [-5, 4, -2.5, 6, -9][i % 5]
-    const dip = Math.abs(Math.sin((lie * Math.PI) / 180)) * (w / 2)
-    const restY = host.clientHeight - h - 2 - dip - i * lineH * 1.3
-    const p = { el, x, y: still ? restY : -h - 40 - i * 160, vy: 0, rot: still ? lie : lie * 3, lie, restY, hits: 0, rest: still }
-    el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.rot}deg)`
+    return el
+  })
+  // where everything comes to lie: on whatever is already under it, or on the floor
+  const stack = (size) => {
+    const lying = []
+    made.forEach((el, i) => {
+      el.style.fontSize = `${size}px`
+      const w = el.offsetWidth
+      const h = el.offsetHeight
+      const spare = Math.max(host.clientWidth - w - 16, 0)
+      const x = i === texts.length ? lying[0].x + lying[0].w * 0.3 : 8 + spare * [0.3, 0.75, 0.12, 0.6][i % 4]
+      const lie = [-5, 4, -2.5, 6, -9][i % 5]
+      const dip = Math.abs(Math.sin((lie * Math.PI) / 180)) * (w / 2)
+      const under = lying.filter((o) => o.x < x + w && x < o.x + o.w).map((o) => o.top)
+      const restY = Math.min(host.clientHeight - 2, ...under) - h - dip
+      lying.push({ x, w, h, lie, restY, top: restY - dip })
+    })
+    return lying
+  }
+  // smaller type when the heap would grow into the text above it
+  let size = fontSize
+  let lying = stack(size)
+  while (size > 13 && lying.some((o) => o.top < 0)) lying = stack((size *= 0.9))
+  const parts = lying.map(({ x, h, lie, restY }, i) => {
+    const p = { el: made[i], x, y: still ? restY : -h - 40 - i * 160, vy: 0, rot: still ? lie : lie * 3, lie, restY, hits: 0, rest: still }
+    p.el.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.rot}deg)`
     return p
   })
   const stop = still

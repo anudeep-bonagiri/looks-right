@@ -51,7 +51,7 @@ describe('pickSession', () => {
 })
 
 describe('answers', () => {
-  it('part one: only "something does not add up" counts as a doubt', () => {
+  it('part one: only "something\u2019s off" counts as a doubt', () => {
     expect(answerPartOne(wrongItem, 'could')).toMatchObject({ saidOk: true, saidCould: true, wasWrong: true })
     expect(answerPartOne(wrongItem, 'follow')).toMatchObject({ saidOk: true, saidCould: false })
     expect(answerPartOne(wrongItem, 'off')).toMatchObject({ saidOk: false, saidCould: false })
@@ -121,8 +121,7 @@ describe('scoring', () => {
   })
 
   it('states the gap in counts', () => {
-    expect(gapSentence(s)).toContain('accepted 2 of 2 wrong solutions')
-    expect(gapSentence(s)).toContain('you accepted 1 of 2')
+    expect(gapSentence(s)).toBe('Before you knew, you accepted 2 of 2 wrong ones. After, 1 of 2.')
   })
 })
 
