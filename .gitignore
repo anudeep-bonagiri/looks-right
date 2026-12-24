@@ -27,3 +27,5 @@ docs/facts.json
 dist/
 docs/inspo/
 docs/style.json
+# design notes: prize strategy and references. The build is the record of the look.
+DESIGN.md
