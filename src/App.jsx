@@ -58,23 +58,36 @@ function rowsRoom(mode, { W, H }, viewH) {
   return view - 40 - (mode === 'one' ? 50 : 176)
 }
 
-// Type size and row height so the widest line spans the column and the equals signs line up.
-// When lining the signs up would cost more than a quarter of the type size, each line is centred.
+// Type size and row height so the widest line spans the column. Every line starts at one left edge
+// and the relation signs sit in one column. For a "solve" item the left sides are set right against
+// that column, unless that costs more than a quarter of the type size or pushes a line more than
+// 3em from the edge. Then every line starts at the edge.
+// An expression has its first line at the edge and "= ..." under it at the same edge.
+const edgeOf = (W) => (W >= 760 ? 64 : 44)
 function fitItem(item, mode, win, viewH) {
   const all = item.lines.map((l, i) => columns(l.math, item.kind, i))
   if (item.wrong) all.push(columns(item.fix, item.kind, item.bad_line))
-  const L = Math.max(...all.map((c) => widthEm(c.tokens.slice(0, c.lhs).join(' '))))
-  const R = Math.max(...all.map((c) => widthEm(c.tokens.slice(c.at).join(' ')))) + 0.7
   const REL = 1.2
-  const widest = Math.max(...all.map((c) => widthEm(c.tokens.join(' ')))) + 0.9
-  const aligned = L + REL + R <= widest * 1.25
+  const widest = Math.max(...all.map((c) => widthEm(c.tokens.join(' ')) + (c.rel ? REL : 0))) + 0.7
+  let L = 0
+  let aligned = true
+  let span = widest
+  if (item.kind === 'solve') {
+    const lefts = all.map((c) => widthEm(c.tokens.slice(0, c.lhs).join(' ')))
+    L = Math.max(...lefts)
+    const R = Math.max(...all.map((c) => widthEm(c.tokens.slice(c.at).join(' ')))) + 0.7
+    // the column is only worth it when no line is pushed far from the edge and its note
+    aligned = L + REL + R <= widest * 1.25 && L - Math.min(...lefts) <= 3
+    if (aligned) span = L + REL + R
+  }
   const n = item.lines.length
   const room = Math.max(rowsRoom(mode, win, viewH), 170)
-  const col = Math.min(win.W, 1040)
+  const wide = win.W >= 760
+  const col = Math.min(win.W, wide ? 820 : win.W)
   let rowH = room / n
-  const fs = Math.max(15, Math.min((col - 80) / (aligned ? L + REL + R : widest), rowH * 0.5, win.H * 0.09, 84))
+  const fs = Math.max(15, Math.min((col - edgeOf(win.W) - (wide ? 40 : 24)) / span, rowH * 0.5, win.H * 0.09, 84))
   rowH = Math.min(rowH, fs * 4)
-  return { L, R, REL, fs, rowH, room, aligned }
+  return { L, REL, fs, rowH, room, aligned }
 }
 
 // The tokens of one line, set in three columns. `out` tokens are the ones that fall.
@@ -97,10 +110,12 @@ function Cells({ col, out, hole, caret }) {
   return (
     <>
       <span className="lhs">{cell(0, col.lhs)}</span>
-      <span className="rel">
-        {' '}
-        {col.rel === null ? cell(col.relAt, col.relAt + 1) : col.rel}{' '}
-      </span>
+      {col.rel !== '' && (
+        <span className="rel">
+          {' '}
+          {col.rel === null ? cell(col.relAt, col.relAt + 1) : col.rel}{' '}
+        </span>
+      )}
       <span className="rhs">
         {cell(col.at, end)}
         {hole && hole.at >= end && <span className="tok hole" data-out={hole.text} />}
@@ -244,7 +259,12 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
       <p className="prompt">{item.prompt}</p>
       <ol
         className={fit.aligned ? 'rows' : 'rows free'}
-        style={{ height: fit.room, '--L': `${fit.L}em`, '--R': `${fit.R}em`, '--REL': `${fit.REL}em`, '--fs': `${fit.fs}px` }}
+        style={{
+          height: mode === 'one' ? fit.rowH * item.lines.length : fit.room,
+          '--L': `${fit.L}em`,
+          '--REL': `${fit.REL}em`,
+          '--fs': `${fit.fs}px`,
+        }}
       >
         {item.lines.map((line, i) => {
           const isBad = Boolean(show && item.wrong && item.bad_line === i)
@@ -321,6 +341,7 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
           )
         })}
       </ol>
+      {!said && mode === 'one' && <p className="said" aria-hidden="true" />}
       {said && (
         <p className={sayRise ? 'said rise' : 'said'}>
           {mode !== 'one' && <small>You said: </small>}
@@ -383,26 +404,30 @@ function About({ onClose }) {
   )
 }
 
-function Top({ right }) {
+function Top({ right, pitch }) {
   const [on, setOn] = useState(sound.on)
   const [about, setAbout] = useState(false)
   return (
     <header className="top">
-      <button
-        type="button"
-        className="chip switch"
-        aria-pressed={on}
-        onClick={() => {
-          sound.set(!on)
-          setOn(!on)
-        }}
-      >
-        <i />
-        {on ? 'Sound on' : 'Sound off'}
-      </button>
-      <button type="button" className="chip" onClick={() => setAbout(true)}>
-        About
-      </button>
+      <p className="brand">Looks Right</p>
+      {pitch && <p className="pitch">A check for students who study with AI.</p>}
+      <div className="tools">
+        <button type="button" className="chip" onClick={() => setAbout(true)}>
+          About
+        </button>
+        <button
+          type="button"
+          className="chip switch"
+          aria-pressed={on}
+          onClick={() => {
+            sound.set(!on)
+            setOn(!on)
+          }}
+        >
+          <i />
+          {on ? 'Sound on' : 'Sound off'}
+        </button>
+      </div>
       <p className="count">{right}</p>
       {about && <About onClose={() => setAbout(false)} />}
     </header>
@@ -432,7 +457,7 @@ function PartOne({ items, index, answers, onAnswer }) {
   }, [index, items])
   return (
     <main className="scene one">
-      <Top right={`${index + 1} of ${items.length}`} />
+      <Top pitch right={`${index + 1} of ${items.length}`} />
       <Log at={index} motion="shove" viewRef={viewRef}>
         {items.slice(0, index + 1).map((item, i) => (
           <Block
@@ -451,7 +476,7 @@ function PartOne({ items, index, answers, onAnswer }) {
       </Log>
       <div className="dock rise">
         <h1 className="ask">Looks right. Could you have done it yourself?</h1>
-        <p className="fine">Five worked algebra solutions. Answer each one and move on.</p>
+        <p className="fine">Five worked algebra solutions. Read each one, answer, and move on.</p>
         <div className="bars three">
           <button type="button" onClick={() => onAnswer('could')}>
             <kbd aria-hidden="true">1</kbd>I could have done this

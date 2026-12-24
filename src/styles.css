@@ -5,8 +5,10 @@
   --red: #b01810; /* red pen. Only a line that fails the check, and what fell out of it. 4.7 to 1 on paper */
   --math: 'STIX Two Text Variable', 'STIX Two Text', 'STIX Two Math', 'Cambria Math', 'Times New Roman', serif;
   --text: 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif;
+  --hover: #123524;
   --bar: 54px;
   --side: 18px;
+  --edge: 44px; /* the one left edge: name, instruction, every line, every note, the question */
 }
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
@@ -37,14 +39,16 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
 }
 .top {
   flex: none;
-  height: 46px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
-  padding: 0 8px;
+  padding: 0 8px 4px var(--edge);
   font-size: 13px;
 }
-.count { margin-left: auto; padding-right: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.brand { flex: 1 0 auto; font: 600 21px/44px var(--math); white-space: nowrap; }
+.tools { flex: none; display: flex; order: 1; }
+.pitch { order: 2; flex: 1 0 auto; font-size: 13px; line-height: 18px; }
+.count { order: 3; margin-left: auto; padding-right: 8px; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; }
 .chip { height: 44px; min-width: 44px; padding: 0 8px; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; }
 .chip:active { transform: translateY(1px); }
 .switch i { width: 22px; height: 12px; border: 2px solid var(--ink); border-radius: 6px; position: relative; }
@@ -78,15 +82,17 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
   /* a blind let go: picks up speed, stops hard, bounces about 10px */
   .log.rewind { transition-timing-function: linear(0, 0.012 12%, 0.06 27%, 0.17 42%, 0.36 56%, 0.63 69%, 1 81%, 0.992 88%, 1 94%, 0.998 97%, 1); }
 }
-.block { height: 20%; position: relative; max-width: 1040px; margin: 0 auto; }
-.prompt { height: 40px; padding: 8px 42px 0; font: italic 500 19px/32px var(--math); }
+.block { height: 20%; position: relative; max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; }
+.block.m-one { justify-content: flex-end; }
+.prompt { flex: none; height: 40px; padding: 8px var(--side) 0 var(--edge); font: italic 500 19px/32px var(--math); }
 
-.rows { display: flex; flex-direction: column; justify-content: center; }
+.rows { flex: none; display: flex; flex-direction: column; justify-content: center; }
 .row { position: relative; flex: none; }
 .row.let { z-index: 3; }
-.pin { position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--ink); }
-.pin.l { left: calc(var(--side) - 3.5px); z-index: 4; }
-.pin.r { right: calc(var(--side) - 3.5px); }
+/* a pin at each end of the rule the line sits on */
+.pin { position: absolute; top: 100%; width: 9px; height: 9px; margin-top: -5px; border-radius: 50%; background: var(--ink); }
+.pin.l { left: calc(var(--side) - 4.5px); z-index: 4; }
+.pin.r { right: calc(var(--side) - 4.5px); }
 .row.let .pin.r { background: none; box-shadow: inset 0 0 0 2px var(--ink); }
 
 /* a line: the slab. Turns about its left pin */
@@ -94,27 +100,30 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
   position: absolute;
   inset: 0 var(--side);
   width: auto;
+  padding: 0 0 5px calc(var(--edge) - var(--side));
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   gap: 1px;
-  transform-origin: 0 50%;
+  transform-origin: 0 100%;
   will-change: transform;
-  text-align: center;
+  text-align: left;
 }
+/* the rule: the strip each line is, pinned at both ends. It swings and turns red with the line */
+.line::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; border-bottom: 1.5px solid currentColor; opacity: 0.3; pointer-events: none; }
 button.line { touch-action: none; }
 button.line[aria-disabled='true'] { cursor: default; }
 .line.down, .line[role='button'] { cursor: pointer; }
 .m-one .line { transition: transform 260ms cubic-bezier(0.3, 1.9, 0.5, 1); }
 .m-one .line:active { transform: translateY(3px); transition-duration: 60ms; }
-.num { position: absolute; left: 9px; top: 50%; margin-top: -8px; font: 500 11px/16px var(--text); color: var(--ink2); }
+.num { position: absolute; left: 0; width: calc(var(--edge) - var(--side) - 6px); text-align: center; top: 50%; margin-top: -9px; font: 700 14px/18px var(--text); color: var(--ink2); }
 .eq { font: 600 var(--fs) / 1.2 var(--math); white-space: nowrap; display: block; }
 .lhs, .rel, .rhs { display: inline-block; }
 .lhs { width: var(--L); text-align: right; }
 .rel { width: var(--REL); text-align: center; }
-.rhs { width: var(--R); text-align: left; }
-.free .lhs, .free .rhs { width: auto; }
+.rhs { text-align: left; }
+.free .lhs { width: auto; }
 .note { font: 500 12.5px/1.25 var(--text); color: var(--ink2); }
 .caret { display: inline-block; width: 0.4em; height: 0.72em; margin-left: 0.14em; background: var(--ink); vertical-align: -0.04em; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
@@ -122,6 +131,8 @@ button.line[aria-disabled='true'] { cursor: default; }
 .line.down { color: var(--red); }
 .line.down .out { visibility: hidden; }
 .line.down .note { visibility: hidden; }
+/* a hanging line has left its rule: the strip is off, and nothing strikes through the line below */
+.line.down::after { display: none; }
 .hole { display: inline-block; width: 0; height: 0.7em; }
 .line.down .hole { width: 0.55em; }
 .line.fixed .note { color: var(--ink); }
@@ -151,12 +162,12 @@ button.line[aria-disabled='true'] { cursor: default; }
   100% { transform: none; }
 }
 
-.said { padding: 6px 42px 0; font: italic 500 22px/1.2 var(--math); }
+.said { flex: none; min-height: 40px; padding: 6px var(--side) 0 var(--edge); font: italic 500 22px/1.2 var(--math); }
 .said small { font: 500 12.5px var(--text); color: var(--ink2); margin-right: 2px; }
 .said.rise { animation: rise 280ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
 @keyframes rise { from { transform: translateY(80px); opacity: 0; } }
 
-.cap { padding: 10px 42px 0; font-size: 13px; line-height: 1.35; opacity: 0; }
+.cap { padding: 10px var(--side) 0 var(--edge); font-size: 13px; line-height: 1.35; opacity: 0; }
 .cap.on { opacity: 1; transition: opacity 300ms 500ms; }
 .cap h3 { font: 700 13px/1.3 var(--text); }
 .cap .fix { margin: 2px 0; }
@@ -165,7 +176,7 @@ button.line[aria-disabled='true'] { cursor: default; }
 .cap .why .math { font-size: 15px; }
 
 /* the sentence across the top at the reveal */
-.head { flex: none; padding: 4px 18px 6px; font: 600 23px/1.14 var(--math); text-wrap: balance; }
+.head { flex: none; padding: 4px 18px 6px var(--edge); font: 600 23px/1.14 var(--math); text-wrap: balance; }
 .p-hold .head { display: none; }
 .p-rewind .head { animation: headin 320ms 900ms ease-out both; }
 @keyframes headin { from { opacity: 0; transform: translateY(-10px); } }
@@ -175,9 +186,9 @@ button.line[aria-disabled='true'] { cursor: default; }
 .dock.rise { animation: dockin 200ms ease-out both; }
 .dock.rise.late { animation-delay: 1900ms; }
 @keyframes dockin { from { transform: translateY(100%); } }
-.ask { padding: 8px 18px 0; font: 600 23px/1.15 var(--math); text-wrap: balance; }
-.fine { padding: 6px 18px 10px; font-size: 13px; line-height: 1.38; color: var(--ink); max-width: 1040px; }
-.verdict { padding: 8px 18px 12px; font: italic 500 22px/1.2 var(--math); }
+.ask { padding: 4px 18px 0 var(--edge); font: 600 23px/1.15 var(--math); text-wrap: balance; }
+.fine { padding: 6px 18px 10px var(--edge); font-size: 13px; line-height: 1.38; color: var(--ink); }
+.verdict { padding: 8px 18px 12px var(--edge); font: italic 500 22px/1.2 var(--math); }
 .bars { display: grid; gap: 1px; background: var(--paper); }
 .bars button {
   height: var(--bar);
@@ -224,12 +235,15 @@ button.line[aria-disabled='true'] { cursor: default; }
 
 /* ---- laptop: the same scene, bars side by side along the bottom edge */
 @media (min-width: 760px) {
-  :root { --bar: 72px; --side: 28px; }
-  .top { padding: 0 20px; }
-  .prompt, .said, .cap { padding-left: 64px; padding-right: 64px; }
-  .ask, .head { text-align: center; font-size: 30px; padding-top: 10px; }
-  .fine { text-align: center; margin: 0 auto; }
-  .verdict { text-align: center; font-size: 26px; }
+  :root { --bar: 72px; --side: 28px; --edge: 64px; }
+  .top { flex-wrap: nowrap; gap: 14px; padding: 0 20px; height: 46px; }
+  .brand, .pitch { flex: none; order: 0; }
+  .tools { margin-left: auto; }
+  .count { margin-left: 0; padding-right: 0; }
+  /* the dock text sits in the same 820px column as the lines, at the same left edge */
+  .ask, .head, .fine, .verdict { max-width: 820px; margin-left: auto; margin-right: auto; }
+  .ask, .head { font-size: 30px; padding-top: 10px; }
+  .verdict { font-size: 26px; }
   .bars.three { grid-template-columns: 1fr 1fr 1fr; }
   .end .bars.two { grid-template-columns: 1fr 1fr; }
   .bars button { font-size: 17px; }
@@ -238,9 +252,10 @@ button.line[aria-disabled='true'] { cursor: default; }
   .numbers { display: flex; max-width: 1040px; margin: 0 auto; width: 100%; }
   .number { flex: 1; }
   .note { font-size: 13.5px; }
+  .num { font-size: 15px; }
 }
 @media (hover: hover) {
-  .bars button:hover { background: #123524; }
+  .bars button:hover { background: var(--hover); }
 }
 
 @media (prefers-reduced-motion: reduce) {

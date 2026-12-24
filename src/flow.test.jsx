@@ -57,6 +57,8 @@ describe('the scene', () => {
   it('opens straight into round one, and the safety line is one tap away', () => {
     render(<App />)
     expect(screen.getByText('Looks right. Could you have done it yourself?')).toBeTruthy()
+    expect(screen.getByText('Looks Right')).toBeTruthy()
+    expect(screen.getByText('A check for students who study with AI.')).toBeTruthy()
     expect(screen.getAllByRole('button', { name: /^(I could have done this|Not yet|Something does not add up)$/ })).toHaveLength(3)
     click('About')
     expect(screen.getByText('No login. No name. Nothing leaves this device.')).toBeTruthy()
