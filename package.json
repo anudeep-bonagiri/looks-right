@@ -12,6 +12,8 @@
     "spike": "python3 spike/sympy_spike.py && node --env-file-if-exists=.env.local spike/supabase.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/libre-franklin": "^5.3.1",
+    "@fontsource-variable/stix-two-text": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
