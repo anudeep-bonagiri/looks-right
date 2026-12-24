@@ -266,8 +266,8 @@ summary.quiet { cursor: pointer; line-height: 44px; }
 .checked summary .math { display: block; font-size: 18px; line-height: 1.25; }
 .what { flex: 1; min-width: 0; position: relative; }
 .mark { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; font-size: 13px; line-height: 20px; }
-.end { flex: none; text-align: right; }
-.end small { display: block; font-size: 12px; line-height: 16px; color: var(--ink2); }
+.final { flex: none; text-align: right; }
+.final small { display: block; font-size: 12px; line-height: 16px; color: var(--ink2); }
 .dots { display: flex; gap: 4px; }
 .dot { width: 16px; height: 7px; background: var(--ink); }
 .dot.bad { background: var(--red); transform: rotate(9deg) translateY(3px); }
@@ -347,10 +347,11 @@ summary.quiet { cursor: pointer; line-height: 44px; }
   .tools { margin-left: auto; }
   .count { margin-left: 12px; }
   .chip { height: 36px; }
+  .block, .lead, .head { max-width: none; }
   .lead { padding: 0 14px 0 var(--edge); font-size: 21px; }
   .prompt { height: 26px; padding-top: 0; font-size: 16px; line-height: 26px; }
   .line { flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; padding-bottom: 0; }
-  .note { font-size: 13px; }
+  .note { flex: 0 1 auto; min-width: 100px; font-size: 13px; }
   .said { min-height: 30px; padding-top: 4px; font-size: 18px; }
   .head { padding: 0 14px 2px var(--edge); font-size: 19px; }
   .ask, .ask:first-child { flex: 1; min-height: 0; margin: 0; padding: 0 14px 0 var(--edge); font-size: 18px; text-wrap: balance; }

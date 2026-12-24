@@ -3,7 +3,7 @@ import bank from './data/bank.json'
 import report from './data/check-report.json'
 import sheet from './data/sheet.json'
 import { putBack, putFixBack, sentence, substitute, tryLabel } from './check.js'
-import { columns, pretty, slipDiff, spoken } from './math.js'
+import { columns, glue, pretty, slipDiff, spoken } from './math.js'
 import { angleFor, angleOf, dropHeap, holdAt, isStill, sound, spawnPieces, swingTo, widthEm } from './scene.js'
 import {
   PART_SIZE,
@@ -59,6 +59,7 @@ const UNDER = { one: 50, reveal: 148, two: 108 }
 // A phone on its side: the check sets beside the lines, not under them. The same test is in styles.css.
 const isShort = ({ W, H }) => H <= 500 && W > H
 const SIDE = 270
+const NOTE = 116
 function rowsRoom(mode, win, viewH) {
   const { W, H } = win
   if (isShort(win)) return (viewH || H - 114) - 26 - (mode === 'one' ? 30 : 0)
@@ -72,7 +73,11 @@ function rowsRoom(mode, win, viewH) {
 // An expression has its first line at the edge and "= ..." under it at the same edge.
 // Once lines can change (the number put in, the corrected lines) the room for them is there from the start.
 const edgeOf = (W) => (W >= 760 ? 64 : 44)
-const ems = (tokens) => widthEm(tokens.join(' ').replace(/[\u0001\u0002]/g, ''))
+const ems = (tokens) => {
+  const text = tokens.join(' ')
+  const numbers = text.split('\u0001').length - 1 // each one put in has ink around it: see .put
+  return widthEm(text.replace(/[\u0001\u0002]/g, '')) + numbers * 0.32
+}
 function fitItem(item, mode, win, viewH) {
   const all = item.lines.map((l, i) => columns(l.math, item.kind, i))
   if (mode !== 'one' && item.wrong) {
@@ -96,7 +101,7 @@ function fitItem(item, mode, win, viewH) {
   const wide = win.W >= 760
   const short = isShort(win)
   const least = short ? 110 : 170
-  const col = Math.min(win.W, wide ? 820 : win.W) - (short && mode !== 'one' ? SIDE : 0)
+  const col = short ? win.W - NOTE - (mode === 'one' ? 0 : SIDE) : Math.min(win.W, wide ? 820 : win.W)
   const sizeIn = (h) =>
     Math.max(15, Math.min((col - edgeOf(win.W) - (wide ? 40 : 24)) / span, (h / n) * (short ? 0.58 : 0.5), win.H * 0.09, 84))
   let room = Math.max(rowsRoom(mode, win, viewH), least)
@@ -315,7 +320,7 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
           const line = lineAt(i)
           const text = i === 0 && putIn ? substitute(line.math, tried.tries[0].x) : line.math
           const words = `Line ${i + 1}: ${spoken(text)}.`
-          const note = i > 0 ? pretty(line.note) : ''
+          const note = i > 0 ? glue(pretty(line.note)) : ''
           const body = (
             <>
               {mode !== 'one' && <span className="num" aria-hidden="true">{i + 1}</span>}
@@ -403,7 +408,7 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
             </h3>
           )}
           <p className="check" role="status">
-            {!item.wrong || step === 1 ? sentence(tried) : fixed ? sentence(putFixBack(item)) : ''}
+            {glue(!item.wrong || step === 1 ? sentence(tried) : fixed ? sentence(putFixBack(item)) : '')}
           </p>
         </div>
       )}
@@ -783,7 +788,7 @@ export function Results({ answers, newLeft = true, onMore, onRestart, onReport }
             <ul className="slips">
               {missed.map((it) => (
                 <li key={it.id}>
-                  <strong>{it.slip_label}.</strong> {pretty(it.why)} {sentence(putBack(it))}
+                  <strong>{it.slip_label}.</strong> {glue(pretty(it.why))} {glue(sentence(putBack(it)))}
                 </li>
               ))}
             </ul>
@@ -875,7 +880,7 @@ export function Report({ onBack, backLabel = 'Back', over }) {
                       {!r.pass && <b className="broken">FAIL</b>}
                     </span>
                   </span>
-                  <span className="end">
+                  <span className="final">
                     <small>Answer</small>
                     <span className="math">{pretty(rightAnswer(item))}</span>
                   </span>
@@ -888,7 +893,7 @@ export function Report({ onBack, backLabel = 'Back', over }) {
                 {r.wrong && r.pass && (
                   <>
                     <p className="mend">
-                      {sentence(putBack(item))} {pretty(item.why)} Corrected:
+                      {glue(sentence(putBack(item)))} {glue(pretty(item.why))} Corrected:
                     </p>
                     <ol data-sample>
                       {item.fixed_lines.map((line, i) => (
@@ -987,8 +992,7 @@ function SheetKey() {
               Answer: <span className="math">{pretty(rightAnswer(item))}</span>
             </p>
             <p>
-              {item.wrong ? `${pretty(item.why)} ` : ''}
-              {sentence(putBack(item))}
+              {glue(`${item.wrong ? `${pretty(item.why)} ` : ''}${sentence(putBack(item))}`)}
             </p>
           </li>
         ))}
@@ -998,7 +1002,7 @@ function SheetKey() {
         <li>Wrong solution, ticked Right: accepted. Out of {sheet.filter((i) => i.wrong).length}.</li>
         <li>Right solution, ticked Wrong: doubted. Out of {sheet.filter((i) => !i.wrong).length}.</li>
         <li>Not sure: count it on its own. It is neither.</li>
-        <li>Wrong solution with the line above circled: found.</li>
+        <li>Wrong solution, with the line named here circled: found.</li>
       </ul>
     </section>
   )

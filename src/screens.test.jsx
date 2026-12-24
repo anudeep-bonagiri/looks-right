@@ -8,7 +8,7 @@ import { answerPartOne, answerPartTwo } from './session.js'
 
 const wrongs = bank.filter((i) => i.wrong)
 const rights = bank.filter((i) => !i.wrong)
-const bare = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/\s+/g, ' ')
+const bare = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\u00a0/g, ' ').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/\s+/g, ' ')
 const text = (el) => bare(renderToStaticMarkup(el))
 
 describe('screens', () => {

@@ -9,6 +9,9 @@ export function pretty(text) {
     .replace(/-/g, '\u2212')
 }
 
+// Maths inside a sentence stays on one line: "13 \u2265 11" is not broken after the sign.
+export const glue = (text) => text.replace(/ ([\u2212+=\u2264\u2265<>]) /g, '\u00a0$1\u00a0')
+
 // The same line in words, for a screen reader: "2(x + 3) = 5" on its own is read out with the brackets missing.
 const WORDS = {
   '+': 'plus', '=': 'equals', '<': 'is less than', '>': 'is greater than',

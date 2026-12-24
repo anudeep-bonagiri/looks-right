@@ -25,7 +25,8 @@ afterEach(() => {
 })
 const click = (name) => fireEvent.click(screen.getByRole('button', { name }))
 const said = (name) => screen.queryByRole('button', { name })
-const page = () => document.body.textContent
+const words = (el) => el.textContent.replace(/\u00a0/g, ' ')
+const page = () => words(document.body)
 // the solution on screen, not the ones above or below it
 const here = () => document.querySelector('.block:not([aria-hidden])')
 const linesHere = () => [...here().querySelectorAll('.eq')].map((el) => el.textContent.replace(/\s+/g, ' ').trim())
@@ -33,7 +34,7 @@ const PUT = /^(Put x = .* back in|Try x = .* in line 1)$/
 // the three taps on a wrong solution: put the answer back, see it fail, put the fix in
 const teach = () => {
   click(PUT)
-  const seen = here().querySelector('.check').textContent
+  const seen = words(here().querySelector('.check'))
   click('Fix it')
   return seen
 }
@@ -118,14 +119,14 @@ describe('putting the answer back', () => {
     partOne('I could do this')
     const wrong = ['2(x + 3) \u2212 3(x \u2212 2) = 5', '2x + 6 \u2212 3(x \u2212 2) = 5', '2x + 6 \u2212 3x \u2212 6 = 5', '\u2212x = 5', 'x = \u22125']
     expect(linesHere()).toEqual(wrong)
-    expect(here().querySelector('.check').textContent).toBe('')
+    expect(words(here().querySelector('.check'))).toBe('')
     click('Put x = \u22125 back in')
     expect(linesHere()[0]).toBe('2(\u22125 + 3) \u2212 3(\u22125 \u2212 2) = 5')
     expect(here().querySelector('.rel.fails')).toBeTruthy()
-    expect(here().querySelector('.check').textContent).toBe('x = \u22125 gives 17, not 5.')
+    expect(words(here().querySelector('.check'))).toBe('x = \u22125 gives 17, not 5.')
     click('Fix it')
     expect(linesHere()).toEqual([...wrong.slice(0, 2), '2x + 6 \u2212 3x + 6 = 5', '\u2212x + 12 = 5', 'x = 7'])
-    expect(here().querySelector('.check').textContent).toBe('x = 7 gives 5 on both sides.')
+    expect(words(here().querySelector('.check'))).toBe('x = 7 gives 5 on both sides.')
   })
 
   it('every wrong solution in the bank ends on its corrected lines, which the script has checked', () => {
@@ -155,7 +156,7 @@ describe('putting the answer back', () => {
     partOne('I could do this')
     const red = () => here().querySelector('.line.bad')
     fireEvent.click(red())
-    expect(here().querySelector('.check').textContent).toContain('gives 17, not 5')
+    expect(words(here().querySelector('.check'))).toContain('gives 17, not 5')
     fireEvent.click(red())
     expect(red()).toBeNull()
     expect(here().querySelectorAll('.line.fixed')).toHaveLength(3)
@@ -170,7 +171,7 @@ describe('putting the answer back', () => {
     click('Start part two')
     click(/^Line 2:/)
     expect(page()).toContain('You doubted a right one.')
-    expect(here().querySelector('.check').textContent).toMatch(/on both sides|is true|are both/)
+    expect(words(here().querySelector('.check'))).toMatch(/on both sides|is true|are both/)
     expect(said('Next')).toBeTruthy()
   })
 })
