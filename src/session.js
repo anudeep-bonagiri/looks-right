@@ -125,6 +125,6 @@ export function moreSentence({ wrongShown, wrongAccepted, linesFound }) {
   const elsewhere = wrongShown - wrongAccepted - linesFound
   return (
     `Of the ${wrongShown} wrong ones, you found the line in ${linesFound} and let ${wrongAccepted} through.` +
-    (elsewhere ? ` In ${elsewhere} you tapped a line that was fine.` : '')
+    (elsewhere ? ` In ${elsewhere} you tapped a different line.` : '')
   )
 }

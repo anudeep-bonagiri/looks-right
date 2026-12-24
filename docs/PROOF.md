@@ -108,3 +108,48 @@ real effect 15 points: the 15 point rule is met in 49% of runs
 real effect 25 points: the 15 point rule is met in 79% of runs
 real effect 35 points: the 15 point rule is met in 95% of runs
 ```
+
+## 2026-12-24 15:51 PASS command: `python3 scripts/check_items.py`
+Commit: 76a7635
+Exit 0 in 0 s
+```
+PASS  q01      correct steps 3  broken []    
+PASS  q02      planted steps 4  broken [3]   
+PASS  q03      correct steps 3  broken []    
+PASS  q04      correct steps 4  broken []    
+PASS  q05      planted steps 2  broken [3]   
+PASS  q06      correct steps 2  broken []    
+PASS  q07      correct steps 2  broken []    
+PASS  q08      planted steps 2  broken [2]   
+PASS  q09      correct steps 3  broken []    
+PASS  q10      planted steps 2  broken [2]   
+PASS  q11      correct steps 2  broken []    
+PASS  q12      correct steps 3  broken []    
+PASS  q13      planted steps 3  broken [4]   
+PASS  q14      correct steps 3  broken []    
+PASS  q15      planted steps 3  broken [2]   
+PASS  q16      correct steps 2  broken []    
+16 of 16 items pass, 43 steps checked, 10 correct, 6 planted, 12 corrected steps checked, SymPy 1.14.0
+Paper sheet, six new solutions:
+PASS  s1       correct steps 4  broken []    
+PASS  s2       planted steps 4  broken [2]   
+PASS  s3       correct steps 2  broken []    
+PASS  s4       correct steps 2  broken []    
+PASS  s5       planted steps 2  broken [2]   
+PASS  s6       planted steps 2  broken [2]   
+6 of 6 on the sheet pass, 16 steps checked, 3 planted, none repeated from the bank
+PASS
+```
+
+## 2026-12-24 15:51 PASS command: `python3 scripts/plan_sim.py`
+Commit: 76a7635
+Exit 0 in 23 s
+```
+10000 made-up runs for each number. The rule: 15 points fewer accepted, and less than 10 points more doubted
+students    no effect    15 points    25 points    35 points
+      24          10%          40%          62%          76%
+      40           6%          45%          74%          84%
+      60           3%          44%          80%          89%
+      80           2%          49%          88%          93%
+     100           1%          48%          91%          95%
+```

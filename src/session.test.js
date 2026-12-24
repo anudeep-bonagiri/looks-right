@@ -145,7 +145,7 @@ describe('scoring', () => {
     ])
     expect(moreSentence(p)).toBe('Of the 2 wrong ones, you found the line in 1 and let 1 through.')
     expect(moreSentence({ wrongShown: 2, wrongAccepted: 0, linesFound: 0 })).toBe(
-      'Of the 2 wrong ones, you found the line in 0 and let 0 through. In 2 you tapped a line that was fine.',
+      'Of the 2 wrong ones, you found the line in 0 and let 0 through. In 2 you tapped a different line.',
     )
   })
 

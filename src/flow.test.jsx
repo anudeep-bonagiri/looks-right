@@ -123,6 +123,7 @@ describe('putting the answer back', () => {
     click('Put x = \u22125 back in')
     expect(linesHere()[0]).toBe('2(\u22125 + 3) \u2212 3(\u22125 \u2212 2) = 5')
     expect(here().querySelector('.rel.fails')).toBeTruthy()
+    expect(here().querySelector('.sr').textContent).toMatch(/equals 5\. That is not true\.$/)
     expect(words(here().querySelector('.check'))).toBe('x = \u22125 gives 17, not 5.')
     click('Fix it')
     expect(linesHere()).toEqual([...wrong.slice(0, 2), '2x + 6 \u2212 3x + 6 = 5', '\u2212x + 12 = 5', 'x = 7'])

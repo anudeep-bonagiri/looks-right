@@ -325,7 +325,8 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
           const cls = ['line', isBad && !fixed && 'bad', hung && 'down', mended && 'fixed'].filter(Boolean).join(' ')
           const line = lineAt(i)
           const text = i === 0 && putIn ? substitute(line.math, tried.tries[0].x) : line.math
-          const words = `Line ${i + 1}: ${spoken(text)}.`
+          const fails = i === 0 && putIn && !tried.passes
+          const words = `Line ${i + 1}: ${spoken(text)}.${fails ? ' That is not true.' : ''}`
           const note = i > 0 ? glue(pretty(line.note)) : ''
           const body = (
             <>
@@ -337,7 +338,7 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
                   out={isBad && !fixed ? slip.out : []}
                   hole={isBad && !fixed ? hole : null}
                   caret={i === last && mode === 'one' && fresh}
-                  fails={i === 0 && putIn && !tried.passes}
+                  fails={fails}
                 />
               </span>
               {note && <span className="note">{note}</span>}
