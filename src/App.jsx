@@ -707,11 +707,14 @@ export function Results({ answers, onAgain, onReport }) {
           </p>
         </div>
         <p className="gapline">{gapSentence(s)}</p>
+        <p className="low">
+          Both numbers should be low. Doubting everything only moves the miss to the second one.
+        </p>
         <div className="heap" ref={heap} aria-hidden="true" />
         <div className="dock">
           <div className="bars two">
             <button type="button" onClick={onAgain}>
-              Try again with different solutions
+              Try again
             </button>
             <button type="button" onClick={onReport}>
               How the solutions were checked
@@ -720,7 +723,6 @@ export function Results({ answers, onAgain, onReport }) {
         </div>
       </section>
       <section className="more">
-        <p>Both numbers should be low. Doubting everything only moves the miss to the second one.</p>
         <h2>Trusting and checking</h2>
         <p>
           In part two you pointed at the exact bad line in {s.part2.linesFound} of {s.part2.wrongShown}{' '}
