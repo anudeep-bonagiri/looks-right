@@ -481,6 +481,9 @@ function PartOne({ items, index, answers, onAnswer }) {
   return (
     <main className="scene one">
       <Top pitch={index === 0 ? 'on' : 'off'} right={`${index + 1} of ${items.length}`} />
+      <h1 className="lead" id="ask">
+        Could you have done this yourself?
+      </h1>
       <Log at={index} motion="shove" viewRef={viewRef}>
         {items.slice(0, index + 1).map((item, i) => (
           <Block
@@ -498,9 +501,6 @@ function PartOne({ items, index, answers, onAnswer }) {
         ))}
       </Log>
       <div className="dock rise">
-        <h1 className="ask" id="ask">
-          Could you have done this yourself?
-        </h1>
         <div className="bars three" role="group" aria-labelledby="ask">
           <button type="button" onClick={() => onAnswer('could')}>
             I could do this
