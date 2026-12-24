@@ -1,0 +1,24 @@
+{
+  "name": "looks-right",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "python3 scripts/check_items.py",
+    "test": "python3 -m pytest tests -q && vitest run",
+    "spike": "python3 spike/sympy_spike.py && node --env-file-if-exists=.env.local spike/supabase.mjs"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
