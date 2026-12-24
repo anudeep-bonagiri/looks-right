@@ -37,7 +37,7 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
 }
 .top {
   flex: none;
-  height: 44px;
+  height: 46px;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -45,7 +45,7 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
   font-size: 13px;
 }
 .count { margin-left: auto; padding-right: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
-.chip { height: 36px; padding: 0 8px; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; }
+.chip { height: 44px; min-width: 44px; padding: 0 8px; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; }
 .chip:active { transform: translateY(1px); }
 .switch i { width: 22px; height: 12px; border: 2px solid var(--ink); border-radius: 6px; position: relative; }
 .switch i::after { content: ''; position: absolute; left: 1px; top: 1px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); transition: transform 120ms ease-out; }
