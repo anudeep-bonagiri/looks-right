@@ -76,7 +76,7 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
 }
 .about h2 { font: 600 40px/1.05 var(--math); }
 .about p { max-width: 34em; }
-.about .chip { margin-top: 8px; padding: 0 18px; height: 48px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 15px; }
+.about .chip { margin-top: 4px; padding: 0 18px; height: 48px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 15px; }
 
 /* ---- the log: a tall column of solutions, one window high each */
 .view { flex: 1; min-height: 0; overflow: hidden; position: relative; }
@@ -233,9 +233,18 @@ button.line[aria-disabled='true'] { cursor: default; }
 .report .count { margin: 0; padding: 0; }
 .report h1 { font: 600 34px/1.08 var(--math); margin: 10px 0 6px; text-wrap: balance; }
 .report p { margin-top: 10px; }
-.report table { width: 100%; border-collapse: collapse; margin: 20px 0 28px; font-size: 14px; font-variant-numeric: tabular-nums; }
-.report th, .report td { text-align: left; padding: 7px 8px 7px 0; border-bottom: 1px solid var(--ink); }
-.report th { font-weight: 700; }
+.checked { margin: 22px 0 28px; }
+.checked > li { padding: 12px 0 14px; border-top: 1px solid var(--ink); }
+.checked h2 { font: 700 15px/1.3 var(--text); }
+.checked h2 small { font: 500 13px/1.3 var(--text); color: var(--ink2); margin-left: 4px; white-space: nowrap; }
+.checked ol li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; padding-top: 5px; }
+.checked .n { flex: none; width: 16px; font: 700 13px var(--text); color: var(--ink2); font-variant-numeric: tabular-nums; }
+.checked .math { font-size: 19px; }
+.checked .v { margin-left: auto; font-size: 13px; color: var(--ink2); }
+.checked .broken, .checked .broken .v { color: var(--red); }
+.checked .mend { margin-top: 6px; padding-left: 26px; font-size: 13px; }
+.checked .mend .math { font-size: 16px; }
+.over { position: fixed; inset: 0; z-index: 30; overflow: auto; background: var(--paper); overscroll-behavior: contain; }
 .report .bars { margin: auto -18px 0; position: sticky; bottom: 0; }
 
 /* ---- laptop: the same scene, bars side by side along the bottom edge */

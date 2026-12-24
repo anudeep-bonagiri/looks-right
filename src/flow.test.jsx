@@ -64,6 +64,29 @@ describe('the scene', () => {
     expect(screen.getByText('No login. No name. Nothing leaves this device.')).toBeTruthy()
   })
 
+  it('part one has no way to the check report. After the reveal the About panel has one', () => {
+    render(<App />)
+    click('About')
+    expect(screen.queryByRole('button', { name: 'How the solutions were checked' })).toBeNull()
+    click('Close')
+    for (let i = 0; i < 5; i++) click('I could have done this')
+    click('About')
+    click('How the solutions were checked')
+    expect(screen.getByText(/16 of 16 solutions pass/)).toBeTruthy()
+    click('Back')
+    expect(screen.getByText('End of part one')).toBeTruthy()
+    expect(document.querySelectorAll('.line.bad')).toHaveLength(2)
+  })
+
+  it('?report in the address opens the check report first', () => {
+    window.history.replaceState(null, '', '/?report')
+    render(<App />)
+    expect(screen.getByText(/16 of 16 solutions pass/)).toBeTruthy()
+    click('Take the check')
+    window.history.replaceState(null, '', '/')
+    expect(screen.getByText('1 of 5')).toBeTruthy()
+  })
+
   it('keys 1, 2 and 3 press the three bars', () => {
     render(<App />)
     for (const key of ['1', '2', '3', '1', '2']) fireEvent.keyDown(window, { key })

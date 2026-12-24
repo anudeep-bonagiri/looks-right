@@ -379,7 +379,7 @@ function Log({ at, motion, viewRef, children }) {
   )
 }
 
-function About({ onClose }) {
+function About({ onClose, onReport }) {
   const close = useRef(null)
   useEffect(() => {
     close.current?.focus()
@@ -397,6 +397,11 @@ function About({ onClose }) {
       </p>
       <p>No login. No name. Nothing leaves this device.</p>
       <p>The solutions and the code were drafted with Claude Code. No model is called while the site runs.</p>
+      {onReport && (
+        <button type="button" className="chip" onClick={onReport}>
+          How the solutions were checked
+        </button>
+      )}
       <button type="button" ref={close} className="chip" onClick={onClose}>
         Close
       </button>
@@ -404,7 +409,7 @@ function About({ onClose }) {
   )
 }
 
-function Top({ right, pitch }) {
+function Top({ right, pitch, onReport }) {
   const [on, setOn] = useState(sound.on)
   const [about, setAbout] = useState(false)
   return (
@@ -429,7 +434,18 @@ function Top({ right, pitch }) {
         </button>
       </div>
       <p className="count">{right}</p>
-      {about && <About onClose={() => setAbout(false)} />}
+      {about && (
+        <About
+          onClose={() => setAbout(false)}
+          onReport={
+            onReport &&
+            (() => {
+              setAbout(false)
+              onReport()
+            })
+          }
+        />
+      )}
     </header>
   )
 }
@@ -494,7 +510,7 @@ function PartOne({ items, index, answers, onAnswer }) {
 }
 
 // The same five solutions, run back. Stops on the ones the bank marks as planted.
-export function Reveal({ answers, onNext }) {
+export function Reveal({ answers, onNext, onReport }) {
   const win = useWindow()
   const [viewH, viewRef] = useViewHeight()
   const p = scorePart(answers)
@@ -534,7 +550,7 @@ export function Reveal({ answers, onNext }) {
   }
   return (
     <main className={`scene reveal p-${phase}`}>
-      <Top right="End of part one" />
+      <Top right="End of part one" onReport={onReport} />
       <h1 className="head">{revealHeadline(p)}</h1>
       <Log at={at} motion={motion} viewRef={viewRef}>
         {answers.map((a, i) => (
@@ -572,7 +588,7 @@ export function Reveal({ answers, onNext }) {
   )
 }
 
-function PartTwo({ items, index, onAnswer, onNext }) {
+function PartTwo({ items, index, onAnswer, onNext, onReport }) {
   const win = useWindow()
   const [viewH, viewRef] = useViewHeight()
   const [taps, setTaps] = useState([])
@@ -601,7 +617,7 @@ function PartTwo({ items, index, onAnswer, onNext }) {
   }
   return (
     <main className="scene two">
-      <Top right={`Part two, ${index + 1} of ${items.length}`} />
+      <Top right={`Part two, ${index + 1} of ${items.length}`} onReport={onReport} />
       <Log at={index} motion="shove" viewRef={viewRef}>
         {items.slice(0, index + 1).map((it, i) => (
           <Block
@@ -670,7 +686,7 @@ export function Results({ answers, onAgain, onReport }) {
   return (
     <main className="results">
       <section className="scene end">
-        <Top right="Your result" />
+        <Top right="Your result" onReport={onReport} />
         <div className="numbers">
           <p className="number">
             <i className="pin l" />
@@ -731,8 +747,18 @@ export function Results({ answers, onAgain, onReport }) {
   )
 }
 
-export function Report({ onBack }) {
-  return (
+// The check report: every solution, line by line, with what the script found for each step.
+// `over` means it was opened on top of a sitting, which stays as it was underneath.
+export function Report({ onBack, backLabel = 'Back', over }) {
+  const back = useRef(null)
+  useEffect(() => {
+    if (!over) return
+    back.current?.focus()
+    const key = (e) => e.key === 'Escape' && onBack()
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [over, onBack])
+  const page = (
     <main className="report">
       <p className="count">Check report</p>
       <h1>
@@ -741,41 +767,60 @@ export function Report({ onBack }) {
       <p>
         A Python script reads the same text you saw and uses SymPy {report.sympy_version} to test that
         each line follows from the line above it. A correct solution must have no broken line. A planted
-        one must have exactly one, on the line we say, and its fix must follow.
+        solution has one wrong line put in on purpose. It must have exactly one broken line, on the line
+        we say, and its fix must follow.
       </p>
       <p>
         {report.items_passed} of {report.items} solutions pass. {report.steps_checked} steps checked.{' '}
         {report.correct_items} correct, {report.planted_items} planted. The short notes beside each line
-        are written by hand and are not checked by the script.
+        in the check are written by hand and are not checked by the script.
       </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Item</th>
-            <th>Kind</th>
-            <th>Steps</th>
-            <th>Broken lines found</th>
-            <th>Result</th>
-          </tr>
-        </thead>
-        <tbody>
-          {report.results.map((r) => (
-            <tr key={r.id}>
-              <td>{r.id}</td>
-              <td>{r.wrong ? 'planted' : 'correct'}</td>
-              <td>{r.steps_checked}</td>
-              <td>{r.broken_lines.length ? r.broken_lines.map((n) => n + 1).join(', ') : 'none'}</td>
-              <td>{r.pass ? 'pass' : 'FAIL'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <ol className="checked">
+        {report.results.map((r) => {
+          const item = byId[r.id]
+          if (!item) return null
+          return (
+            <li key={r.id}>
+              <h2>
+                {r.id}. {item.prompt}{' '}
+                <small>
+                  {r.wrong ? 'Planted' : 'Correct'}, {r.steps_checked} steps, {r.pass ? 'pass' : 'FAIL'}
+                </small>
+              </h2>
+              <ol>
+                {item.lines.map((line, i) => {
+                  const broken = r.broken_lines.includes(i)
+                  return (
+                    <li key={i} className={broken ? 'broken' : undefined}>
+                      <span className="n">{i + 1}</span>
+                      <span className="math">{pretty(line.math)}</span>
+                      <span className="v">{i === 0 ? 'the problem' : broken ? 'does not follow' : 'follows'}</span>
+                    </li>
+                  )
+                })}
+              </ol>
+              {r.wrong && r.pass && (
+                <p className="mend">
+                  {item.slip_label}. The fix for line {item.bad_line + 1},{' '}
+                  <span className="math">{pretty(item.fix)}</span>, follows.
+                </p>
+              )}
+            </li>
+          )
+        })}
+      </ol>
       <div className="bars">
-        <button type="button" onClick={onBack}>
-          Back
+        <button type="button" ref={back} onClick={onBack}>
+          {backLabel}
         </button>
       </div>
     </main>
+  )
+  if (!over) return page
+  return (
+    <div className="over" role="dialog" aria-modal="true" aria-label="Check report">
+      {page}
+    </div>
   )
 }
 
@@ -794,20 +839,41 @@ function seededRng() {
   }
 }
 
+// ?report in the address opens the check report first.
+const startsOnReport = () =>
+  typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('report')
+
 export default function App() {
   const [session, setSession] = useState(() => pickSession(bank, seededRng()))
   const [screen, setScreen] = useState('part1')
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState([])
+  // 'address': the visitor came for the report. 'over': opened on top of a sitting.
+  const [reportOpen, setReportOpen] = useState(() => (startsOnReport() ? 'address' : null))
   const go = (next) => {
     setScreen(next)
     setIndex(0)
     window.scrollTo(0, 0)
   }
   const partOne = answers.filter((a) => a.part === 1)
+  const openReport = () => setReportOpen('over')
 
-  if (screen === 'part1') {
+  if (reportOpen === 'address') {
     return (
+      <Report
+        backLabel="Take the check"
+        onBack={() => {
+          setReportOpen(null)
+          window.scrollTo(0, 0)
+        }}
+      />
+    )
+  }
+
+  // Part one has no way to the report: it says that some solutions are planted.
+  let view
+  if (screen === 'part1') {
+    view = (
       <PartOne
         items={session.part1}
         index={index}
@@ -819,13 +885,14 @@ export default function App() {
         }}
       />
     )
-  }
-  if (screen === 'reveal') return <Reveal answers={partOne} onNext={() => go('part2')} />
-  if (screen === 'part2') {
-    return (
+  } else if (screen === 'reveal') {
+    view = <Reveal answers={partOne} onNext={() => go('part2')} onReport={openReport} />
+  } else if (screen === 'part2') {
+    view = (
       <PartTwo
         items={session.part2}
         index={index}
+        onReport={openReport}
         onAnswer={(line) => setAnswers((a) => [...a, answerPartTwo(session.part2[index], line)])}
         onNext={() => {
           if (index + 1 < session.part2.length) setIndex(index + 1)
@@ -833,17 +900,23 @@ export default function App() {
         }}
       />
     )
+  } else {
+    view = (
+      <Results
+        answers={answers}
+        onReport={openReport}
+        onAgain={() => {
+          setSession(pickSession(bank))
+          setAnswers([])
+          go('part1')
+        }}
+      />
+    )
   }
-  if (screen === 'report') return <Report onBack={() => go('results')} />
   return (
-    <Results
-      answers={answers}
-      onReport={() => go('report')}
-      onAgain={() => {
-        setSession(pickSession(bank))
-        setAnswers([])
-        go('part1')
-      }}
-    />
+    <>
+      {view}
+      {reportOpen === 'over' && <Report over onBack={() => setReportOpen(null)} />}
+    </>
   )
 }

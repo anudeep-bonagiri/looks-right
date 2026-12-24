@@ -51,4 +51,14 @@ describe('screens', () => {
     expect(page).toContain('16 of 16 solutions pass')
     expect(page).not.toContain('FAIL')
   })
+
+  it('the check report sets every line of every solution, with the broken line and its fix', () => {
+    const page = text(<Report />)
+    const steps = bank.reduce((n, i) => n + i.lines.length - 1, 0)
+    expect(steps).toBe(43)
+    expect(page.match(/does not follow/g)).toHaveLength(wrongs.length)
+    expect(page.match(/ follows /g).length).toBe(steps - wrongs.length + wrongs.length)
+    expect(page).toContain('2x + 6 \u2212 3x \u2212 6 = 5 does not follow')
+    expect(page).toContain('The fix for line 3, 2x + 6 \u2212 3x + 6 = 5 , follows.')
+  })
 })
