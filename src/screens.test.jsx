@@ -24,7 +24,9 @@ describe('screens', () => {
     const html = renderToStaticMarkup(<Reveal answers={answers} onNext={() => {}} />)
     expect(html).toContain('Two of those were wrong, and you said you understood both.')
     expect(html).toContain('Line 3: dropped minus sign')
-    expect(html).toMatch(/class="line bad".*2x \+ 6 \u2212 3x \u2212 6 = 5/)
+    // the bad line is set token by token so the wrong ones can fall out: compare its text, not its markup
+    const bad = html.match(/class="line bad[^"]*"[^>]*>(.*?)<\/div><\/li>/)[1]
+    expect(bad.replace(/<[^>]+>/g, '')).toContain('2x + 6 \u2212 3x \u2212 6 = 5')
     expect(html).toMatch(/class="fix".*2x \+ 6 \u2212 3x \+ 6 = 5/)
   })
 

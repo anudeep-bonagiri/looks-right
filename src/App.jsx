@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import bank from './data/bank.json'
 import report from './data/check-report.json'
-import { pretty } from './math.js'
+import { columns, pretty, slipDiff } from './math.js'
+import { angleFor, angleOf, dropHeap, holdAt, isStill, sound, spawnPieces, swingTo, widthEm } from './scene.js'
 import {
+  PART_SIZE,
   answerPartOne,
   answerPartTwo,
   gapSentence,
@@ -14,144 +16,551 @@ import {
 
 const byId = Object.fromEntries(bank.map((i) => [i.id, i]))
 
-// One worked solution. mark = { bad, fix } shows the bad line in red with the fix beside it.
-export function Solution({ item, mark, onTap, tapped }) {
+const SAID = {
+  could: 'I could have done this.',
+  follow: 'Not yet.',
+  off: 'Something does not add up.',
+}
+const saidOf = (a) => (a.saidCould ? SAID.could : a.saidOk ? SAID.follow : SAID.off)
+
+// ---- window size, and a nudge when the math face has loaded so the lines are fitted again
+function useWindow() {
+  const read = () =>
+    typeof window === 'undefined' ? { W: 390, H: 844, n: 0 } : { W: window.innerWidth, H: window.innerHeight, n: 0 }
+  const [size, setSize] = useState(read)
+  useEffect(() => {
+    const again = () => setSize((s) => ({ ...read(), n: s.n + 1 }))
+    window.addEventListener('resize', again)
+    document.fonts?.load?.('600 40px "STIX Two Text Variable"').then(again, () => {})
+    return () => window.removeEventListener('resize', again)
+  }, [])
+  return size
+}
+
+// The height of the window the log shows through, measured. 0 until the first layout.
+function useViewHeight() {
+  const ref = useRef(null)
+  const [h, setH] = useState(0)
+  useEffect(() => {
+    if (!ref.current || typeof ResizeObserver === 'undefined') return
+    const watch = new ResizeObserver(() => setH(ref.current.clientHeight))
+    watch.observe(ref.current)
+    return () => watch.disconnect()
+  }, [])
+  return [h, ref]
+}
+
+// Room for the lines of one solution: the window, less the prompt and what sets under the lines
+// (the visitor's sentence in part one; the sentence, the fix and the floor after that).
+function rowsRoom(mode, { W, H }, viewH) {
+  const wide = W >= 760
+  const view = viewH || H - 44 - (mode === 'one' ? (wide ? 150 : 250) : wide ? 230 : 260)
+  return view - 40 - (mode === 'one' ? 50 : 176)
+}
+
+// Type size and row height so the widest line spans the column and the equals signs line up.
+// When lining the signs up would cost more than a quarter of the type size, each line is centred.
+function fitItem(item, mode, win, viewH) {
+  const all = item.lines.map((l, i) => columns(l.math, item.kind, i))
+  if (item.wrong) all.push(columns(item.fix, item.kind, item.bad_line))
+  const L = Math.max(...all.map((c) => widthEm(c.tokens.slice(0, c.lhs).join(' '))))
+  const R = Math.max(...all.map((c) => widthEm(c.tokens.slice(c.at).join(' ')))) + 0.7
+  const REL = 1.2
+  const widest = Math.max(...all.map((c) => widthEm(c.tokens.join(' ')))) + 0.9
+  const aligned = L + REL + R <= widest * 1.25
+  const n = item.lines.length
+  const room = Math.max(rowsRoom(mode, win, viewH), 170)
+  const col = Math.min(win.W, 1040)
+  let rowH = room / n
+  const fs = Math.max(15, Math.min((col - 80) / (aligned ? L + REL + R : widest), rowH * 0.5, win.H * 0.09, 84))
+  rowH = Math.min(rowH, fs * 4)
+  return { L, R, REL, fs, rowH, room, aligned }
+}
+
+// The tokens of one line, set in three columns. `out` tokens are the ones that fall.
+function Cells({ col, out, hole, caret }) {
+  const cell = (from, to) => {
+    const parts = []
+    for (let j = from; j < to; j++) {
+      if (hole && hole.at === j) parts.push(<span key="h" className="tok hole" data-out={hole.text} />)
+      const gone = out.includes(j)
+      parts.push(
+        <span key={j} className={gone ? 'tok out' : 'tok'} data-out={gone ? col.tokens[j] : undefined}>
+          {col.tokens[j]}
+        </span>,
+      )
+      if (j < to - 1) parts.push(' ')
+    }
+    return parts
+  }
+  const end = col.tokens.length
   return (
-    <div className="card">
+    <>
+      <span className="lhs">{cell(0, col.lhs)}</span>
+      <span className="rel">
+        {' '}
+        {col.rel === null ? cell(col.relAt, col.relAt + 1) : col.rel}{' '}
+      </span>
+      <span className="rhs">
+        {cell(col.at, end)}
+        {hole && hole.at >= end && <span className="tok hole" data-out={hole.text} />}
+        {caret && <span className="caret" />}
+      </span>
+    </>
+  )
+}
+
+// One worked solution, each line a slab pinned at both ends.
+// mode 'one': calm, nothing can be flagged. 'reveal' and 'two': when `show` turns true the
+// line the bank marks as bad lets go of its right pin and the characters that differ fall out.
+// tapped: part two only. A line index, or null for "all correct".
+function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, tapped, onTap, off }) {
+  const host = useRef(null)
+  const slabs = useRef([])
+  const pieces = useRef(null)
+  const lastPull = useRef(0)
+  const pull = useRef(null)
+  const [down, setDown] = useState(() => Boolean(show && item.wrong && isStill()))
+  const [fixed, setFixed] = useState(false)
+  const fit = useMemo(() => fitItem(item, mode, win, viewH), [item, mode, win, viewH])
+  const fitRef = useRef(fit)
+  fitRef.current = fit
+  const slip = useMemo(
+    () => (item.wrong ? slipDiff(item.lines[item.bad_line].math, item.fix) : null),
+    [item],
+  )
+  const hole =
+    slip && slip.out.length === 0
+      ? { at: slip.missing[0].at, text: slip.missing.map((m) => m.text).join(' ') }
+      : null
+
+  const seat = () => {
+    const slab = slabs.current[item.bad_line]
+    pieces.current?.home()
+    pieces.current = null
+    setFixed(true)
+    if (isStill()) holdAt(slab, 0)
+    else swingTo(slab, 0, { k: 320, c: 20 })
+    sound.tap()
+  }
+
+  const drop = () => {
+    const slab = slabs.current[item.bad_line]
+    if (!slab || !host.current) return
+    const still = isStill()
+    const box = host.current.getBoundingClientRect()
+    const local = (el) => {
+      const r = el.getBoundingClientRect()
+      return { x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height }
+    }
+    const marks = [...slab.querySelectorAll('[data-out]')]
+    const specs = marks.flatMap((el) => {
+      const r = local(el)
+      const words = el.dataset.out.split(' ')
+      const fs = fitRef.current.fs
+      return words.map((text, k) => ({
+        text,
+        x: r.x + k * fs * 0.7,
+        y: r.y,
+        w: Math.max(widthEm(text) * fs, 8),
+        h: r.h || fs * 1.2,
+      }))
+    })
+    setDown(true)
+    pieces.current?.destroy()
+    pieces.current = spawnPieces(host.current, specs, {
+      fontSize: fitRef.current.fs,
+      still,
+      onSeat: seat,
+      gap: () => local(marks[0]),
+      label: `Put the fix into line ${item.bad_line + 1}`,
+    })
+    const rest = Math.max(angleFor(slab, Math.min(fitRef.current.rowH * 0.7, 48)), 4.2)
+    if (still) holdAt(slab, rest)
+    else {
+      swingTo(slab, rest, { k: 120, c: 4.6 })
+      sound.knock()
+    }
+  }
+
+  // What the lines do once the answer is in: a knock down every line for "all correct",
+  // a stretch and snap for a sound line that was doubted, then the bad line drops.
+  useEffect(() => {
+    if (!show) return
+    const still = isStill()
+    const timers = []
+    let wait = 0
+    if (!still && tapped === null) {
+      slabs.current.forEach((el, i) => {
+        timers.push(
+          setTimeout(() => {
+            if (!el?.isConnected) return
+            swingTo(el, 0, { k: 900, c: 30, kick: 46 })
+            sound.knock()
+          }, i * 90),
+        )
+      })
+      wait = item.lines.length * 90 + 160
+    } else if (!still && typeof tapped === 'number' && !(item.wrong && tapped === item.bad_line)) {
+      const el = slabs.current[tapped]
+      const kick = Math.abs(angleOf(el)) > 0.2 ? 0 : angleFor(el, 12) * 43
+      swingTo(el, 0, { k: 800, c: 16, kick })
+      sound.knock()
+      wait = 460
+    } else if (still && typeof tapped === 'number') {
+      holdAt(slabs.current[tapped], 0)
+    }
+    if (item.wrong) timers.push(setTimeout(drop, wait))
+    return () => timers.forEach(clearTimeout)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [show])
+
+  useEffect(() => () => pieces.current?.destroy(), [])
+
+  const live = mode === 'two' && !show
+  const pullStart = (i) => (e) => {
+    if (!live) return
+    pull.current = { i, y: e.clientY, el: e.currentTarget, on: false }
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+  }
+  const pullMove = (e) => {
+    const p = pull.current
+    if (!p) return
+    const dy = e.clientY - p.y
+    if (dy > 5) p.on = true
+    if (p.on) holdAt(p.el, angleFor(p.el, 26) * (1 - Math.exp(-Math.max(dy, 0) / 60)))
+  }
+  const pullEnd = () => {
+    const p = pull.current
+    pull.current = null
+    if (!p?.on) return
+    lastPull.current = Date.now()
+    onTap(p.i)
+  }
+
+  const last = item.lines.length - 1
+  return (
+    <section className={`block m-${mode}`} ref={host} aria-hidden={off || undefined} inert={off || undefined}>
       <p className="prompt">{item.prompt}</p>
-      <ol className="lines">
+      <ol
+        className={fit.aligned ? 'rows' : 'rows free'}
+        style={{ height: fit.room, '--L': `${fit.L}em`, '--R': `${fit.R}em`, '--REL': `${fit.REL}em`, '--fs': `${fit.fs}px` }}
+      >
         {item.lines.map((line, i) => {
-          const isBad = mark && mark.bad === i
-          const cls = ['line', isBad && 'bad', tapped === i && !isBad && 'tapped'].filter(Boolean).join(' ')
+          const isBad = Boolean(show && item.wrong && item.bad_line === i)
+          const hung = isBad && down && !fixed
+          const mended = isBad && fixed
+          const cls = ['line', isBad && !fixed && 'bad', hung && 'down', mended && 'fixed'].filter(Boolean).join(' ')
+          const col = mended ? columns(item.fix, item.kind, i) : columns(line.math, item.kind, i)
           const body = (
             <>
               <span className="num">{i + 1}</span>
-              <span className="math">{pretty(line.math)}</span>
-              <span className="note">{line.note}</span>
+              <span className="eq">
+                <Cells
+                  col={col}
+                  out={isBad && !fixed ? slip.out : []}
+                  hole={isBad && !fixed ? hole : null}
+                  caret={i === last && mode === 'one' && fresh}
+                />
+              </span>
+              <span className="note">{mended ? item.why : line.note}</span>
             </>
           )
+          const rowCls = ['row', fresh && 'drop', hung && 'let'].filter(Boolean).join(' ')
+          const ref = (el) => {
+            slabs.current[i] = el
+          }
           return (
-            <li key={i}>
-              {onTap && i > 0 ? (
-                <button className={cls} onClick={() => onTap(i)} aria-label={`Line ${i + 1} is wrong`}>
+            <li key={i} className={rowCls} style={{ height: fit.rowH, '--i': i, '--d': `${delay}ms` }}>
+              <i className="pin l" />
+              <i className="pin r" />
+              {mode === 'two' && i > 0 ? (
+                <button
+                  type="button"
+                  ref={ref}
+                  className={cls}
+                  aria-label={
+                    hung ? `Line ${i + 1}: put the fix in` : live ? `Line ${i + 1} is wrong` : `Line ${i + 1}`
+                  }
+                  aria-disabled={!live && !hung ? true : undefined}
+                  onPointerDown={pullStart(i)}
+                  onPointerMove={pullMove}
+                  onPointerUp={pullEnd}
+                  onPointerCancel={pullEnd}
+                  onClick={() => {
+                    if (hung) return seat()
+                    if (!live || Date.now() - lastPull.current < 400) return
+                    onTap(i)
+                  }}
+                >
                   {body}
                 </button>
               ) : (
-                <div className={cls}>{body}</div>
-              )}
-              {isBad && (
-                <div className="fix">
-                  <span className="num">fix</span>
-                  <span className="math">{pretty(mark.fix)}</span>
-                  <span className="note">{item.why}</span>
+                <div
+                  ref={ref}
+                  className={cls}
+                  role={hung ? 'button' : undefined}
+                  tabIndex={hung ? 0 : undefined}
+                  aria-label={hung ? `Line ${i + 1}: put the fix in` : undefined}
+                  onClick={hung ? seat : undefined}
+                  onKeyDown={
+                    hung
+                      ? (e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault()
+                            seat()
+                          }
+                        }
+                      : undefined
+                  }
+                >
+                  {body}
                 </div>
               )}
             </li>
           )
         })}
       </ol>
-    </div>
-  )
-}
-
-function Revealed({ item }) {
-  return (
-    <section className="revealed">
-      <h3>
-        Line {item.bad_line + 1}: {item.slip_label.toLowerCase()}
-      </h3>
-      <Solution item={item} mark={{ bad: item.bad_line, fix: item.fix }} />
-      <p className="answer">
-        Correct answer: <span className="math">{pretty(item.right_answer)}</span>
-      </p>
+      {said && (
+        <p className={sayRise ? 'said rise' : 'said'}>
+          {mode !== 'one' && <small>You said: </small>}
+          {said}
+        </p>
+      )}
+      {show && item.wrong && (
+        <div className={down ? 'cap on' : 'cap'}>
+          <h3>
+            Line {item.bad_line + 1}: {item.slip_label.toLowerCase()}
+          </h3>
+          <p className="fix">
+            <small>fix</small> <span className="math">{pretty(item.fix)}</span>
+          </p>
+          <p className="why">
+            {item.why} Correct answer: <span className="math">{pretty(item.right_answer)}</span>
+          </p>
+        </div>
+      )}
     </section>
   )
 }
 
-function Intro({ onStart }) {
+// The log: every solution of this part in one tall column. The window shows one at a time.
+function Log({ at, motion, viewRef, children }) {
   return (
-    <main>
-      <h1>Looks Right</h1>
-      <p className="lead">A ten minute check for students who study with AI.</p>
+    <div className="view" ref={viewRef} onTouchStart={() => {}}>
+      <div
+        className={`log ${motion}`}
+        style={{ height: `${PART_SIZE * 100}%`, transform: `translateY(${(-at * 100) / PART_SIZE}%)` }}
+      >
+        {children}
+      </div>
+    </div>
+  )
+}
+
+function About({ onClose }) {
+  const close = useRef(null)
+  useEffect(() => {
+    close.current?.focus()
+    const key = (e) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [onClose])
+  return (
+    <div className="about" role="dialog" aria-modal="true" aria-label="About Looks Right">
+      <h2>Looks Right</h2>
+      <p>A ten minute check for students who study with AI.</p>
       <p>
         Part one is a short study session. You read five worked algebra solutions, the kind an AI tutor
         writes. After each one, say how well you followed it.
       </p>
-      <p className="small">No login. No name. Nothing leaves this device.</p>
-      <button className="primary" onClick={onStart}>
-        Start part one
+      <p>No login. No name. Nothing leaves this device.</p>
+      <p>The solutions and the code were drafted with Claude Code. No model is called while the site runs.</p>
+      <button type="button" ref={close} className="chip" onClick={onClose}>
+        Close
       </button>
-    </main>
+    </div>
   )
 }
 
-function PartOne({ items, index, onAnswer }) {
-  const item = items[index]
+function Top({ right }) {
+  const [on, setOn] = useState(sound.on)
+  const [about, setAbout] = useState(false)
   return (
-    <main>
-      <p className="step">
-        Part one. Solution {index + 1} of {items.length}
-      </p>
-      <Solution item={item} />
-      <div className="choices">
-        <button className="primary" onClick={() => onAnswer('could')}>
-          Got it. I could have done this myself
-        </button>
-        <button onClick={() => onAnswer('follow')}>I follow it, but could not do it alone</button>
-        <button className="quiet" onClick={() => onAnswer('off')}>
-          Something does not add up
-        </button>
+    <header className="top">
+      <button
+        type="button"
+        className="chip switch"
+        aria-pressed={on}
+        onClick={() => {
+          sound.set(!on)
+          setOn(!on)
+        }}
+      >
+        <i />
+        {on ? 'Sound on' : 'Sound off'}
+      </button>
+      <button type="button" className="chip" onClick={() => setAbout(true)}>
+        About
+      </button>
+      <p className="count">{right}</p>
+      {about && <About onClose={() => setAbout(false)} />}
+    </header>
+  )
+}
+
+function PartOne({ items, index, answers, onAnswer }) {
+  const win = useWindow()
+  const [viewH, viewRef] = useViewHeight()
+  const first = useRef(true)
+  useEffect(() => {
+    const key = (e) => {
+      if (e.repeat || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('.about')) return
+      const choice = { 1: 'could', 2: 'follow', 3: 'off' }[e.key]
+      if (choice) onAnswer(choice)
+    }
+    window.addEventListener('keydown', key)
+    return () => window.removeEventListener('keydown', key)
+  }, [onAnswer])
+  // a pencil tap as each line lands
+  useEffect(() => {
+    if (isStill()) return
+    const base = first.current ? 0 : 300
+    first.current = false
+    const timers = items[index].lines.map((_, i) => setTimeout(sound.tap, base + i * 140 + 230))
+    return () => timers.forEach(clearTimeout)
+  }, [index, items])
+  return (
+    <main className="scene one">
+      <Top right={`${index + 1} of ${items.length}`} />
+      <Log at={index} motion="shove" viewRef={viewRef}>
+        {items.slice(0, index + 1).map((item, i) => (
+          <Block
+            key={item.id}
+            item={item}
+            mode="one"
+            win={win}
+            viewH={viewH}
+            fresh
+            delay={i === 0 ? 0 : 300}
+            said={answers[i] ? saidOf(answers[i]) : null}
+            sayRise
+            off={i !== index}
+          />
+        ))}
+      </Log>
+      <div className="dock rise">
+        <h1 className="ask">Looks right. Could you have done it yourself?</h1>
+        <p className="fine">Five worked algebra solutions. Answer each one and move on.</p>
+        <div className="bars three">
+          <button type="button" onClick={() => onAnswer('could')}>
+            <kbd aria-hidden="true">1</kbd>I could have done this
+          </button>
+          <button type="button" onClick={() => onAnswer('follow')}>
+            <kbd aria-hidden="true">2</kbd>Not yet
+          </button>
+          <button type="button" onClick={() => onAnswer('off')}>
+            <kbd aria-hidden="true">3</kbd>Something does not add up
+          </button>
+        </div>
       </div>
     </main>
   )
 }
 
+// The same five solutions, run back. Stops on the ones the bank marks as planted.
 export function Reveal({ answers, onNext }) {
+  const win = useWindow()
+  const [viewH, viewRef] = useViewHeight()
   const p = scorePart(answers)
-  const wrong = answers.filter((a) => a.wasWrong).map((a) => ({ ...a, item: byId[a.itemId] }))
+  const planted = answers.map((a, i) => (a.wasWrong ? i : -1)).filter((i) => i >= 0)
+  const lastIndex = answers.length - 1
+  const [still] = useState(isStill)
+  const [phase, setPhase] = useState(still ? 'shown' : 'hold')
+  const [at, setAt] = useState(still ? (planted[0] ?? 0) : lastIndex)
+  const [seen, setSeen] = useState(() => (still ? planted : []))
+  const [motion, setMotion] = useState('rewind')
+  const timers = useRef([])
+  const later = (fn, ms) => timers.current.push(setTimeout(fn, ms))
+  useEffect(() => {
+    if (still) return
+    const stop = planted[0] ?? 0
+    later(() => {
+      setPhase('rewind')
+      setAt(stop)
+    }, 860)
+    later(() => {
+      setPhase('shown')
+      setSeen([stop])
+    }, 860 + 1100 + 120)
+    const pending = timers.current
+    return () => pending.forEach(clearTimeout)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const other = () => {
+    const next = planted[(planted.indexOf(at) + 1) % planted.length]
+    setMotion('shove')
+    setAt(next)
+    if (!seen.includes(next)) later(() => setSeen((s) => [...s, next]), still ? 0 : 520)
+  }
+  const said = (a) => {
+    if (a.wasWrong && !a.saidOk) return `${SAID.off} Good catch.`
+    return saidOf(a)
+  }
   return (
-    <main>
-      <p className="step">End of part one</p>
-      <h1 className="caught">{revealHeadline(p)}</h1>
-      <p>
-        This page did not tell you that some solutions had a mistake. That was the test. Here are the
-        lines, with the fix beside each.
-      </p>
-      {wrong.map(({ item, saidOk, saidCould }) => (
-        <div key={item.id}>
-          <Revealed item={item} />
-          <p className="you">
-            {saidCould
-              ? 'You said: I could have done this myself.'
-              : saidOk
-                ? 'You said: I follow it.'
-                : 'You said: something does not add up. Good catch.'}
-          </p>
+    <main className={`scene reveal p-${phase}`}>
+      <Top right="End of part one" />
+      <h1 className="head">{revealHeadline(p)}</h1>
+      <Log at={at} motion={motion} viewRef={viewRef}>
+        {answers.map((a, i) => (
+          <Block
+            key={a.itemId}
+            item={byId[a.itemId]}
+            mode={phase === 'hold' ? 'one' : 'reveal'}
+            win={win}
+            viewH={viewH}
+            said={said(a)}
+            sayRise={i === lastIndex}
+            show={a.wasWrong && (still || seen.includes(i))}
+            off={i !== at}
+          />
+        ))}
+      </Log>
+      <div className="dock rise late">
+        <p className="fine">
+          This page did not tell you that some solutions had a mistake. That was the test. Put the fallen
+          piece back, or tap the red line. The other {p.rightShown} were correct.
+          {p.rightDoubted > 0 ? ` You doubted ${p.rightDoubted} of them.` : ''}
+        </p>
+        <div className="bars two">
+          {planted.length > 1 && (
+            <button type="button" onClick={other}>
+              {planted.length === 2 ? 'Show the other one' : 'Show the next one'}
+            </button>
+          )}
+          <button type="button" onClick={onNext}>
+            Start part two
+          </button>
         </div>
-      ))}
-      <p>
-        The other {p.rightShown} were correct.
-        {p.rightDoubted > 0 ? ` You doubted ${p.rightDoubted} of them.` : ''}
-      </p>
-      <h2>Part two: now you know</h2>
-      <p>
-        Five more. Some are wrong and some are fine. Tap the line that does not follow from the line
-        above it, or tap "All correct".
-      </p>
-      <button className="primary" onClick={onNext}>
-        Start part two
-      </button>
+      </div>
     </main>
   )
 }
 
 function PartTwo({ items, index, onAnswer, onNext }) {
+  const win = useWindow()
+  const [viewH, viewRef] = useViewHeight()
+  const [taps, setTaps] = useState([])
   const item = items[index]
-  const [tapped, setTapped] = useState(undefined)
+  const tapped = taps[index]
   const done = tapped !== undefined
   const choose = (line) => {
     if (done) return
-    setTapped(line)
+    setTaps((t) => {
+      const next = [...t]
+      next[index] = line
+      return next
+    })
     onAnswer(line)
   }
   let verdict = ''
@@ -166,41 +575,49 @@ function PartTwo({ items, index, onAnswer, onNext }) {
     verdict = tapped === null ? 'Correct. Every line follows.' : 'This one was correct. Every line follows.'
   }
   return (
-    <main>
-      <p className="step">
-        Part two. Solution {index + 1} of {items.length}
-      </p>
-      <Solution
-        item={item}
-        onTap={done ? undefined : choose}
-        tapped={done ? tapped : undefined}
-        mark={done && item.wrong ? { bad: item.bad_line, fix: item.fix } : undefined}
-      />
-      {!done && (
-        <div className="choices">
-          <p className="small">Tap the bad line above, or:</p>
-          <button className="primary" onClick={() => choose(null)}>
-            All correct
-          </button>
+    <main className="scene two">
+      <Top right={`Part two, ${index + 1} of ${items.length}`} />
+      <Log at={index} motion="shove" viewRef={viewRef}>
+        {items.slice(0, index + 1).map((it, i) => (
+          <Block
+            key={it.id}
+            item={it}
+            mode="two"
+            win={win}
+            viewH={viewH}
+            fresh={i > 0}
+            delay={300}
+            show={taps[i] !== undefined}
+            tapped={taps[i]}
+            onTap={choose}
+            said={
+              taps[i] === undefined ? null : taps[i] === null ? 'All correct.' : `Line ${taps[i] + 1} does not follow.`
+            }
+            sayRise
+            off={i !== index}
+          />
+        ))}
+      </Log>
+      {!done ? (
+        <div className="dock">
+          <p className="fine">
+            {index === 0 && 'Part two: now you know. Some are wrong and some are fine. '}
+            Tap or pull the line that does not follow from the line above it, or:
+          </p>
+          <div className="bars">
+            <button type="button" onClick={() => choose(null)}>
+              All correct
+            </button>
+          </div>
         </div>
-      )}
-      {done && (
-        <div className="choices">
-          <p className={item.wrong === (tapped !== null) ? 'verdict good' : 'verdict miss'}>{verdict}</p>
-          {item.wrong && (
-            <p className="answer">
-              {item.slip_label}. Correct answer: <span className="math">{pretty(item.right_answer)}</span>
-            </p>
-          )}
-          <button
-            className="primary"
-            onClick={() => {
-              setTapped(undefined)
-              onNext()
-            }}
-          >
-            {index + 1 < items.length ? 'Next' : 'See my result'}
-          </button>
+      ) : (
+        <div className="dock">
+          <p className="verdict">{verdict}</p>
+          <div className="bars">
+            <button type="button" onClick={onNext}>
+              {index + 1 < items.length ? 'Next' : 'See my result'}
+            </button>
+          </div>
         </div>
       )}
     </main>
@@ -209,62 +626,93 @@ function PartTwo({ items, index, onAnswer, onNext }) {
 
 export function Results({ answers, onAgain, onReport }) {
   const s = scoreSession(answers)
+  const heap = useRef(null)
+  const missed = s.acceptedIds.map((id) => byId[id])
+  useEffect(() => {
+    if (!heap.current || missed.length === 0) return
+    const W = heap.current.clientWidth
+    return dropHeap(
+      heap.current,
+      missed.map((it) => pretty(it.lines[it.bad_line].math)),
+      {
+        fontSize: Math.max(20, Math.min(W * 0.07, 44)),
+        still: isStill(),
+        minus: missed.some((it) => it.slip === 'dropped-minus'),
+      },
+    )
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   return (
-    <main>
-      <p className="step">Your result</p>
-      <div className="numbers">
-        <div className="number">
-          <strong>
-            {s.wrongAccepted} of {s.wrongShown}
-          </strong>
-          <span>wrong ones accepted</span>
+    <main className="results">
+      <section className="scene end">
+        <Top right="Your result" />
+        <div className="numbers">
+          <p className="number">
+            <i className="pin l" />
+            <i className="pin r" />
+            <strong>
+              {s.wrongAccepted} of {s.wrongShown}
+            </strong>
+            <span>wrong ones accepted</span>
+          </p>
+          <p className="number">
+            <i className="pin l" />
+            <i className="pin r" />
+            <strong>
+              {s.rightDoubted} of {s.rightShown}
+            </strong>
+            <span>right ones doubted</span>
+          </p>
         </div>
-        <div className="number">
-          <strong>
-            {s.rightDoubted} of {s.rightShown}
-          </strong>
-          <span>right ones doubted</span>
+        <p className="gapline">{gapSentence(s)}</p>
+        <div className="heap" ref={heap} aria-hidden="true" />
+        <div className="dock">
+          <div className="bars two">
+            <button type="button" onClick={onAgain}>
+              Try again with different solutions
+            </button>
+            <button type="button" onClick={onReport}>
+              How the solutions were checked
+            </button>
+          </div>
         </div>
-      </div>
-      <p>Both numbers should be low. Doubting everything only moves the miss to the second one.</p>
-      <h2>Trusting and checking</h2>
-      <p>{gapSentence(s)}</p>
-      <p>
-        In part two you pointed at the exact bad line in {s.part2.linesFound} of {s.part2.wrongShown}{' '}
-        wrong solutions.
-      </p>
-      {s.acceptedIds.length > 0 && (
-        <>
-          <h2>What got past you</h2>
-          <ul className="slips">
-            {s.acceptedIds.map((id) => (
-              <li key={id}>
-                <strong>{byId[id].slip_label}.</strong> {byId[id].why}
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      <h2>Class totals</h2>
-      <p className="notice">
-        Not connected. The class page and the live totals are not built yet. Your answers stayed on this
-        device and nothing was sent.
-      </p>
-      <div className="choices">
-        <button className="primary" onClick={onAgain}>
-          Try again with different solutions
-        </button>
-        <button onClick={onReport}>How the solutions were checked</button>
-      </div>
+      </section>
+      <section className="more">
+        <p>Both numbers should be low. Doubting everything only moves the miss to the second one.</p>
+        <h2>Trusting and checking</h2>
+        <p>
+          In part two you pointed at the exact bad line in {s.part2.linesFound} of {s.part2.wrongShown}{' '}
+          wrong solutions.
+        </p>
+        {missed.length > 0 && (
+          <>
+            <h2>What got past you</h2>
+            <ul className="slips">
+              {missed.map((it) => (
+                <li key={it.id}>
+                  <strong>{it.slip_label}.</strong> {it.why}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <h2>Class totals</h2>
+        <p className="notice">
+          Not connected. The class page and the live totals are not built yet. Your answers stayed on this
+          device and nothing was sent.
+        </p>
+      </section>
     </main>
   )
 }
 
 export function Report({ onBack }) {
   return (
-    <main>
-      <p className="step">Check report</p>
-      <h1>Every line was checked by a script</h1>
+    <main className="report">
+      <p className="count">Check report</p>
+      <h1>
+        {report.items} solutions. {report.steps_checked} steps. A script checked every one.
+      </h1>
       <p>
         A Python script reads the same text you saw and uses SymPy {report.sympy_version} to test that
         each line follows from the line above it. A correct solution must have no broken line. A planted
@@ -297,14 +745,33 @@ export function Report({ onBack }) {
           ))}
         </tbody>
       </table>
-      <button onClick={onBack}>Back</button>
+      <div className="bars">
+        <button type="button" onClick={onBack}>
+          Back
+        </button>
+      </div>
     </main>
   )
 }
 
+// ?seed=7 gives the same ten solutions every time. Used for screenshots and the video.
+function seededRng() {
+  if (typeof window === 'undefined') return Math.random
+  const seed = Number(new URLSearchParams(window.location.search).get('seed'))
+  if (!seed) return Math.random
+  let a = seed >>> 0
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0
+    let t = a
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
 export default function App() {
-  const [session, setSession] = useState(() => pickSession(bank))
-  const [screen, setScreen] = useState('intro')
+  const [session, setSession] = useState(() => pickSession(bank, seededRng()))
+  const [screen, setScreen] = useState('part1')
   const [index, setIndex] = useState(0)
   const [answers, setAnswers] = useState([])
   const go = (next) => {
@@ -314,18 +781,16 @@ export default function App() {
   }
   const partOne = answers.filter((a) => a.part === 1)
 
-  if (screen === 'intro') return <Intro onStart={() => go('part1')} />
   if (screen === 'part1') {
     return (
       <PartOne
         items={session.part1}
         index={index}
+        answers={partOne}
         onAnswer={(choice) => {
           setAnswers((a) => [...a, answerPartOne(session.part1[index], choice)])
-          if (index + 1 < session.part1.length) {
-            setIndex(index + 1)
-            window.scrollTo(0, 0)
-          } else go('reveal')
+          if (index + 1 < session.part1.length) setIndex(index + 1)
+          else go('reveal')
         }}
       />
     )
@@ -338,10 +803,8 @@ export default function App() {
         index={index}
         onAnswer={(line) => setAnswers((a) => [...a, answerPartTwo(session.part2[index], line)])}
         onNext={() => {
-          if (index + 1 < session.part2.length) {
-            setIndex(index + 1)
-            window.scrollTo(0, 0)
-          } else go('results')
+          if (index + 1 < session.part2.length) setIndex(index + 1)
+          else go('results')
         }}
       />
     )
@@ -354,7 +817,7 @@ export default function App() {
       onAgain={() => {
         setSession(pickSession(bank))
         setAnswers([])
-        go('intro')
+        go('part1')
       }}
     />
   )
