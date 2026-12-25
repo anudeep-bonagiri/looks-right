@@ -119,3 +119,32 @@ def test_decimals_and_loose_brackets():
     assert read("x = -4.5")["final"] == "x = -9/2"
     assert read("(6x^2 - 54x = 0)")["lines"] == ["6x^2 - 54x = 0"]
     assert read("x+9)^2=144")["lines"] == []
+
+
+def test_the_last_answer_counts_when_a_chatbot_starts_over():
+    text = "Answer: x = 5\n\nWait, let me redo that.\n\n3x = 9\n\nFinal answer:\nx = 3"
+    assert read(text)["final"] == "x = 3"
+
+
+def test_a_case_after_a_check_is_still_read():
+    text = "Case A: x + 5 = 8\nx = 3\n\nCheck: (3 + 5)^2 = 64\n\nCase B: x + 5 = -8\nx = -13"
+    assert read(text)["all_solved"] == "x = 3 or x = -13"
+
+
+def test_numbers_tried_in_an_inequality_are_not_the_answer():
+    assert read("x <= -7\n\nSo test x = -8. True.", inequality=True)["final"] == "x <= -7"
+
+
+def test_two_bare_numbers():
+    assert read("The solutions are 11 and -1.")["final"] == "x = 11 or x = -1"
+
+
+@pytest.mark.parametrize("text, final", [
+    (r"$$x \leqslant 10$$", "x <= 10"),
+    ("Solve for x.\n   - $x > -1$", "x > -1"),
+    ("x<= -10  *(Divide every side by -5)*", "x <= -10"),
+    ("So there is **no real solution**.", "0 = 1"),
+    ("The solution is all real numbers.", "0 = 0"),
+])
+def test_other_ways_to_write_an_answer(text, final):
+    assert read(text, inequality=True)["final"] == final

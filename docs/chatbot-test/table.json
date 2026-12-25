@@ -1,0 +1,215 @@
+{
+ "gemma-4-31b.shipped": {
+  "asked": 1000,
+  "right": 992,
+  "wrong": 8,
+  "wrong_percent_range": [
+   0.41,
+   1.57
+  ],
+  "wrong_and_finished": 8,
+  "unread": 0,
+  "no_answer": 0,
+  "right_answer_with_a_wrong_line": 4,
+  "steps_checked": 4122,
+  "lines_unread": 0,
+  "wrong_by_kind": {
+   "brackets": 3,
+   "both sides": 3,
+   "quadratic": 1,
+   "inequality": 1
+  },
+  "read_by_eye": 8,
+  "names_changed_by_eye": 0,
+  "slips": {
+   "arithmetic": 6,
+   "sign-when-moving": 2
+  }
+ },
+ "gemma-4-31b.steady": {
+  "asked": 1000,
+  "right": 995,
+  "wrong": 5,
+  "wrong_percent_range": [
+   0.21,
+   1.17
+  ],
+  "wrong_and_finished": 5,
+  "unread": 0,
+  "no_answer": 0,
+  "right_answer_with_a_wrong_line": 4,
+  "steps_checked": 4128,
+  "lines_unread": 0,
+  "wrong_by_kind": {
+   "brackets": 2,
+   "both sides": 2,
+   "inequality": 1
+  },
+  "read_by_eye": 0,
+  "names_changed_by_eye": 0,
+  "slips": {
+   "arithmetic": 4,
+   "sign-when-moving": 1
+  }
+ },
+ "gpt-oss-20b.shipped": {
+  "asked": 1000,
+  "right": 1000,
+  "wrong": 0,
+  "wrong_percent_range": [
+   0,
+   0.38
+  ],
+  "wrong_and_finished": 0,
+  "unread": 0,
+  "no_answer": 0,
+  "right_answer_with_a_wrong_line": 2,
+  "steps_checked": 5202,
+  "lines_unread": 1,
+  "wrong_by_kind": {},
+  "read_by_eye": 0,
+  "names_changed_by_eye": 0,
+  "slips": {}
+ },
+ "gpt-oss-20b.steady": {
+  "asked": 1000,
+  "right": 960,
+  "wrong": 0,
+  "wrong_percent_range": [
+   0,
+   0.38
+  ],
+  "wrong_and_finished": 0,
+  "unread": 0,
+  "no_answer": 40,
+  "right_answer_with_a_wrong_line": 0,
+  "steps_checked": 5138,
+  "lines_unread": 0,
+  "wrong_by_kind": {},
+  "read_by_eye": 0,
+  "names_changed_by_eye": 0,
+  "slips": {}
+ },
+ "qwen3-4b.shipped": {
+  "asked": 1000,
+  "right": 997,
+  "wrong": 3,
+  "wrong_percent_range": [
+   0.1,
+   0.88
+  ],
+  "wrong_and_finished": 3,
+  "unread": 0,
+  "no_answer": 0,
+  "right_answer_with_a_wrong_line": 3,
+  "steps_checked": 5109,
+  "lines_unread": 0,
+  "wrong_by_kind": {
+   "brackets": 1,
+   "inequality": 2
+  },
+  "read_by_eye": 3,
+  "names_changed_by_eye": 0,
+  "slips": {
+   "arithmetic": 2,
+   "sign-when-moving": 1
+  }
+ },
+ "qwen3-4b.steady": {
+  "asked": 1000,
+  "right": 997,
+  "wrong": 3,
+  "wrong_percent_range": [
+   0.1,
+   0.88
+  ],
+  "wrong_and_finished": 3,
+  "unread": 0,
+  "no_answer": 0,
+  "right_answer_with_a_wrong_line": 3,
+  "steps_checked": 5088,
+  "lines_unread": 0,
+  "wrong_by_kind": {
+   "inequality": 3
+  },
+  "read_by_eye": 0,
+  "names_changed_by_eye": 0,
+  "slips": {
+   "arithmetic": 3
+  }
+ },
+ "qwen3.5-2b.shipped": {
+  "asked": 1000,
+  "right": 666,
+  "wrong": 259,
+  "wrong_percent_range": [
+   23.28,
+   28.7
+  ],
+  "wrong_and_finished": 202,
+  "unread": 75,
+  "no_answer": 0,
+  "right_answer_with_a_wrong_line": 105,
+  "steps_checked": 6779,
+  "lines_unread": 5,
+  "wrong_by_kind": {
+   "brackets": 79,
+   "both sides": 34,
+   "quadratic": 35,
+   "inequality": 111
+  },
+  "read_by_eye": 113,
+  "names_changed_by_eye": 27,
+  "slips": {
+   "arithmetic": 172,
+   "sign-when-moving": 38,
+   "other": 16,
+   "one-side-only": 9,
+   "wrong-factors": 6,
+   "flipped-for-nothing": 6,
+   "factor-signs-swapped": 4,
+   "negative-times-negative": 3,
+   "sign-in-bracket": 1,
+   "square-of-sum": 1,
+   "lost-solution": 1,
+   "inequality-not-flipped": 1,
+   "multiplied-one-term": 1
+  }
+ },
+ "qwen3.5-2b.steady": {
+  "asked": 1000,
+  "right": 865,
+  "wrong": 122,
+  "wrong_percent_range": [
+   10.31,
+   14.37
+  ],
+  "wrong_and_finished": 116,
+  "unread": 10,
+  "no_answer": 3,
+  "right_answer_with_a_wrong_line": 11,
+  "steps_checked": 5721,
+  "lines_unread": 0,
+  "wrong_by_kind": {
+   "brackets": 59,
+   "both sides": 17,
+   "quadratic": 6,
+   "inequality": 40
+  },
+  "read_by_eye": 1,
+  "names_changed_by_eye": 1,
+  "slips": {
+   "arithmetic": 61,
+   "one-side-only": 23,
+   "sign-when-moving": 16,
+   "inequality-not-flipped": 5,
+   "factor-signs-swapped": 4,
+   "flipped-for-nothing": 4,
+   "minus-before-bracket": 3,
+   "multiplied-one-term": 2,
+   "wrong-factors": 2,
+   "negative-times-negative": 1,
+   "other": 1
+  }
+ }
+}

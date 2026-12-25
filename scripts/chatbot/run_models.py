@@ -19,10 +19,10 @@ MODELS = [
     ("qwen3.5-2b", "Qwen/Qwen3.5-2B", 11, dict(temperature=1.0, top_p=1.0, top_k=20, presence_penalty=2.0)),  # from its model card
     ("qwen3-4b", "Qwen/Qwen3-4B-Instruct-2507", 15, None),
     ("gpt-oss-20b", "openai/gpt-oss-20b", 21, None),
-    ("gemma-4-31b", "google/gemma-4-31B-it-qat-w4a16-ct", 28, None),  # Google's own 4-bit copy: the full one does not fit
+    ("gemma-4-31b", "google/gemma-4-31B-it-qat-w4a16-ct", 31, None),  # Google's own 4-bit copy: the full one does not fit
 ]
 MAX_TOKENS = 8192
-KV_BYTES = 5 * 1024 ** 3  # room for the text being written, set by hand because other jobs share the card
+KV_GB = 5  # room for the text being written, set by hand because other jobs share the card. The largest model needs twice that
 
 
 def ask(name, problems_path, out_dir):
@@ -30,7 +30,7 @@ def ask(name, problems_path, out_dir):
 
     repo, card = next((m[1], m[3]) for m in MODELS if m[0] == name)
     rows = [json.loads(line) for line in open(problems_path)]
-    llm = LLM(repo, gpu_memory_utilization=0.25, kv_cache_memory_bytes=KV_BYTES, max_model_len=10240, enforce_eager=True, seed=1, limit_mm_per_prompt={"image": 0} if "gemma" in name or "3.5" in name else None)
+    llm = LLM(repo, gpu_memory_utilization=0.25, kv_cache_memory_bytes=KV_GB * (2 if "gemma" in name else 1) * 1024 ** 3, max_model_len=10240, enforce_eager=True, seed=1, limit_mm_per_prompt={"image": 0} if "gemma" in name or "3.5" in name else None)
     shipped = SamplingParams(**card) if card else llm.get_default_sampling_params()
     steady = SamplingParams(temperature=0)
     chats = [[{"role": "user", "content": r["prompt"]}] for r in rows]

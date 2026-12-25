@@ -1,0 +1,402 @@
+{
+ "qwen3.5-2b.shipped": {
+  "p0001": {
+   "slip": "arithmetic"
+  },
+  "p0062": {
+   "slip": "arithmetic"
+  },
+  "p0066": {
+   "slip": "arithmetic"
+  },
+  "p0100": {
+   "slip": "arithmetic"
+  },
+  "p0107": {
+   "slip": "arithmetic"
+  },
+  "p0115": {
+   "slip": "arithmetic"
+  },
+  "p0118": {
+   "slip": "arithmetic",
+   "finished": false
+  },
+  "p0152": {
+   "slip": "sign-when-moving"
+  },
+  "p0169": {
+   "slip": "arithmetic"
+  },
+  "p0190": {
+   "slip": "arithmetic"
+  },
+  "p0247": {
+   "slip": "sign-when-moving"
+  },
+  "p0301": {
+   "slip": "arithmetic"
+  },
+  "p0316": {
+   "slip": "arithmetic"
+  },
+  "p0384": {
+   "slip": "arithmetic"
+  },
+  "p0405": {
+   "slip": "arithmetic"
+  },
+  "p0439": {
+   "slip": "arithmetic",
+   "finished": false
+  },
+  "p0536": {
+   "slip": "factor-signs-swapped",
+   "finished": false
+  },
+  "p0658": {
+   "slip": "arithmetic"
+  },
+  "p0754": {
+   "slip": "arithmetic"
+  },
+  "p0755": {
+   "slip": "flipped-for-nothing"
+  },
+  "p0767": {
+   "slip": "arithmetic"
+  },
+  "p0778": {
+   "slip": "sign-when-moving"
+  },
+  "p0784": {
+   "slip": "inequality-not-flipped"
+  },
+  "p0815": {
+   "slip": "arithmetic"
+  },
+  "p0816": {
+   "slip": "arithmetic"
+  },
+  "p0842": {
+   "slip": "sign-when-moving"
+  },
+  "p0849": {
+   "slip": "arithmetic"
+  },
+  "p0864": {
+   "slip": "flipped-for-nothing"
+  },
+  "p0867": {
+   "slip": "sign-when-moving"
+  },
+  "p0967": {
+   "slip": "arithmetic"
+  },
+  "p0012": {
+   "slip": "arithmetic"
+  },
+  "p0039": {
+   "slip": "arithmetic"
+  },
+  "p0063": {
+   "slip": "arithmetic"
+  },
+  "p0076": {
+   "slip": "sign-in-bracket"
+  },
+  "p0078": {
+   "slip": "arithmetic"
+  },
+  "p0080": {
+   "slip": "arithmetic"
+  },
+  "p0102": {
+   "slip": "arithmetic",
+   "finished": false
+  },
+  "p0141": {
+   "slip": "one-side-only"
+  },
+  "p0313": {
+   "slip": "arithmetic"
+  },
+  "p0493": {
+   "slip": "arithmetic"
+  },
+  "p0573": {
+   "slip": "factor-signs-swapped"
+  },
+  "p0590": {
+   "slip": "wrong-factors"
+  },
+  "p0603": {
+   "slip": "arithmetic"
+  },
+  "p0629": {
+   "slip": "sign-when-moving"
+  },
+  "p0635": {
+   "slip": "sign-when-moving"
+  },
+  "p0673": {
+   "slip": "other",
+   "finished": false
+  },
+  "p0761": {
+   "slip": "other"
+  },
+  "p0794": {
+   "slip": "sign-when-moving"
+  },
+  "p0810": {
+   "slip": "other",
+   "finished": false
+  },
+  "p0811": {
+   "slip": "arithmetic"
+  },
+  "p0835": {
+   "slip": "other"
+  },
+  "p0837": {
+   "slip": "sign-when-moving"
+  },
+  "p0839": {
+   "slip": "arithmetic"
+  },
+  "p0897": {
+   "slip": "sign-when-moving"
+  },
+  "p0951": {
+   "slip": "other"
+  },
+  "p0952": {
+   "slip": "other"
+  },
+  "p0959": {
+   "slip": "arithmetic"
+  },
+  "p0963": {
+   "slip": "arithmetic"
+  },
+  "p0984": {
+   "slip": "arithmetic"
+  },
+  "p0997": {
+   "slip": "arithmetic"
+  },
+  "p0010": {
+   "slip": "arithmetic"
+  },
+  "p0014": {
+   "slip": "negative-times-negative"
+  },
+  "p0035": {
+   "slip": "negative-times-negative"
+  },
+  "p0050": {
+   "slip": "negative-times-negative"
+  },
+  "p0068": {
+   "slip": "arithmetic"
+  },
+  "p0094": {
+   "slip": "arithmetic"
+  },
+  "p0111": {
+   "slip": "arithmetic"
+  },
+  "p0112": {
+   "slip": "arithmetic"
+  },
+  "p0113": {
+   "slip": "arithmetic"
+  },
+  "p0119": {
+   "slip": "arithmetic"
+  },
+  "p0120": {
+   "slip": "arithmetic"
+  },
+  "p0124": {
+   "slip": "one-side-only"
+  },
+  "p0125": {
+   "slip": "arithmetic"
+  },
+  "p0126": {
+   "slip": "arithmetic"
+  },
+  "p0135": {
+   "slip": "arithmetic"
+  },
+  "p0140": {
+   "slip": "arithmetic"
+  },
+  "p0142": {
+   "slip": "arithmetic"
+  },
+  "p0145": {
+   "slip": "arithmetic"
+  },
+  "p0154": {
+   "slip": "sign-when-moving"
+  },
+  "p0167": {
+   "slip": "one-side-only"
+  },
+  "p0174": {
+   "slip": "one-side-only"
+  },
+  "p0175": {
+   "slip": "one-side-only"
+  },
+  "p0178": {
+   "slip": "arithmetic"
+  },
+  "p0183": {
+   "slip": "arithmetic"
+  },
+  "p0197": {
+   "slip": "arithmetic"
+  },
+  "p0204": {
+   "slip": "arithmetic"
+  },
+  "p0208": {
+   "slip": "arithmetic"
+  },
+  "p0209": {
+   "slip": "square-of-sum"
+  },
+  "p0212": {
+   "slip": "arithmetic"
+  },
+  "p0214": {
+   "slip": "arithmetic"
+  },
+  "p0223": {
+   "slip": "arithmetic"
+  },
+  "p0544": {
+   "slip": "factor-signs-swapped"
+  },
+  "p0594": {
+   "slip": "factor-signs-swapped"
+  },
+  "p0625": {
+   "slip": "lost-solution"
+  },
+  "p0626": {
+   "slip": "arithmetic"
+  },
+  "p0631": {
+   "slip": "sign-when-moving"
+  },
+  "p0634": {
+   "slip": "arithmetic"
+  },
+  "p0655": {
+   "slip": "sign-when-moving"
+  },
+  "p0664": {
+   "slip": "other"
+  },
+  "p0667": {
+   "slip": "arithmetic"
+  },
+  "p0668": {
+   "slip": "sign-when-moving"
+  },
+  "p0674": {
+   "slip": "arithmetic"
+  },
+  "p0675": {
+   "slip": "arithmetic"
+  },
+  "p0676": {
+   "slip": "arithmetic"
+  },
+  "p0677": {
+   "slip": "sign-when-moving"
+  },
+  "p0679": {
+   "slip": "sign-when-moving"
+  },
+  "p0682": {
+   "slip": "arithmetic"
+  },
+  "p0683": {
+   "slip": "other"
+  },
+  "p0684": {
+   "slip": "sign-when-moving"
+  },
+  "p0692": {
+   "slip": "sign-when-moving"
+  },
+  "p0694": {
+   "slip": "sign-when-moving"
+  },
+  "p0716": {
+   "slip": "arithmetic"
+  },
+  "p0993": {
+   "slip": "multiplied-one-term"
+  }
+ },
+ "gpt-oss-20b.shipped": {
+  "p0299": {
+   "broke_but_right": false
+  },
+  "p0475": {
+   "broke_but_right": false
+  },
+  "p0957": {
+   "broke_but_right": false
+  }
+ },
+ "qwen3-4b.shipped": {
+  "p0065": {
+   "slip": "sign-when-moving"
+  },
+  "p0907": {
+   "slip": "arithmetic"
+  },
+  "p0941": {
+   "slip": "arithmetic"
+  }
+ },
+ "qwen3.5-2b.steady": {
+  "p0952": {
+   "slip": "one-side-only"
+  }
+ },
+ "gemma-4-31b.shipped": {
+  "p0105": {
+   "slip": "arithmetic"
+  },
+  "p0129": {
+   "slip": "arithmetic"
+  },
+  "p0148": {
+   "slip": "arithmetic"
+  },
+  "p0254": {
+   "slip": "arithmetic"
+  },
+  "p0313": {
+   "slip": "sign-when-moving"
+  },
+  "p0315": {
+   "slip": "arithmetic"
+  },
+  "p0611": {
+   "slip": "arithmetic"
+  },
+  "p0932": {
+   "slip": "sign-when-moving"
+  }
+ }
+}

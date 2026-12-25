@@ -78,6 +78,8 @@ BOX_OPEN, BOX_CLOSE = "\u27e6", "\u27e7"
 def plain(text):
     """LaTeX, Markdown and Unicode maths to the plain text the checker reads."""
     text = re.sub(r"<br\s*/?>|</?(?:p|div|sub|sup|b|i|strong|em|span)\b[^>]*>", "\n", text.replace("\r", ""))
+    text = re.sub(r"(?m)^\s*[-*+\u2022]\s+(?=[$\\]|\*\*|[A-Za-z]{2})", "", text)  # bullets, so that "- $x > 1$" is not minus x
+    text = re.sub(r"\\\\(?=(?:lt|gt|le|ge)\b)", r"\\", text)
     text = re.sub(r"\\\\(?:\[\d+\w+\])?", "\n", text)
     text = re.sub(r"\\begin\{[^}]*\}(?:\{[^}]*\})?|\\end\{[^}]*\}", "\n", text)
     text = _command(text, "boxed", 1, lambda a: BOX_OPEN + a + BOX_CLOSE)
@@ -94,7 +96,7 @@ def plain(text):
     text = re.sub(r"\u221a\s*(\d+)", r" sqrt(\1)", text)
     text = text.replace("\u221a", " sqrt")
     swaps = {
-        r"\leq": "<=", r"\le": "<=", r"\geq": ">=", r"\ge": ">=", r"\lt": "<", r"\gt": ">", r"\neq": " unequal ", r"\ne": " unequal ",
+        r"\leqslant": "<=", r"\geqslant": ">=", r"\leq": "<=", r"\le": "<=", r"\geq": ">=", r"\ge": ">=", r"\lt": "<", r"\gt": ">", r"\neq": " unequal ", r"\ne": " unequal ",
         r"\cdot": "*", r"\times": "*", r"\div": "/", r"\pm": "\u00b1", r"\mp": "\u00b1",
         r"\Rightarrow": "\n", r"\Longrightarrow": "\n", r"\implies": "\n", r"\rightarrow": "\n", r"\to": "\n", r"\iff": "\n",
         r"\Leftrightarrow": "\n", r"\therefore": "\n", r"\longrightarrow": "\n", r"\lor": " or ", r"\vee": " or ", r"\land": " and ",
@@ -104,6 +106,8 @@ def plain(text):
     for a in sorted(swaps, key=len, reverse=True):
         b = swaps[a]
         text = re.sub(re.escape(a) + (r"(?![A-Za-z])" if a[-1].isalpha() else ""), lambda _: b, text)
+    text = re.sub(r"\\[hv]space\*?\{[^}]*\}", " ", text)
+    text = re.sub(r"\\([<>])", r"\1", text).replace(r"\mid", " | ").replace("\u2044", "/")
     text = re.sub(r"\\[,;:! ]", " ", text)
     text = re.sub(r"\\[\(\)\[\]]", " ", text).replace("$", " ")
     text = re.sub(r"\\[A-Za-z]+", " ", text)
@@ -167,7 +171,7 @@ def statements(line):
     # x = 3 or -4, x = 3, -4, x = 3 and -4, also inside a set
     line = re.sub(r"(?<![\w)])x\s*=\s*\(?\s*(-?\d+(?:/\d+)?)\s*(?:,\s*(?:or|and)?|\bor\b|\band\b)\s*(-?\d+(?:/\d+)?)\)?(?![\w*/^(]|\s*[*/+\-(x]|\s*=)", r"x = \1 or x = \2", line)
     line = re.sub(r"(?<![\w])x\s+in\s+\(\s*(-?\d+)\s*,\s*(-?\d+)\s*\)", r"x = \1 or x = \2", line)
-    line = re.sub(r"(?<=\d)\s*(?:,\s*(?:or|and)?|\bor\b|\band\b|\|)\s*(?=x\s*=)", " or ", line)
+    line = re.sub(r"(\bx\s*=\s*-?\s*\d+(?:/\d+)?)\s*(?:,\s*(?:or|and)?|\bor\b|\band\b|\|)\s*(?=x\s*=)", r"\1 or ", line)
     line = re.sub(r"(?<=[\d)])\s+(?=x\s*=\s*-?\(?\d)", " or ", line)
     # words other than x become breaks, and "or" between two statements joins them
     line = line.replace("sqrt", ROOT)  # a root that is not a whole number: the line stays unread
@@ -184,7 +188,7 @@ def statements(line):
 
 
 def _chain(part):
-    part = re.sub(r"^[\s,)]+|[\s,(]+$", "", part)  # a bracket at the edge belongs to the words beside it
+    part = re.sub(r"^[\s,)*]+|[\s,(*]+$", "", part)  # a bracket or star at the edge belongs to the words beside it
     if "\u00b1" in part:
         plus, minus = _chain(part.replace("\u00b1", "+")), _chain(part.replace("\u00b1", "-"))
         return ["%s or %s" % (a, b) for a, b in zip(plus, minus)] if plus and len(plus) == len(minus) else []
@@ -240,26 +244,35 @@ def settled(s):
     return " or ".join(out)
 
 
-def read(text):
-    """{"lines": [...], "final": ... or None, "mixed": bool, "doubt": bool}
-    lines   every equation or inequality with an x, in order, up to where checking starts
-    final   the last answer given: in a box, after a word such as "answer", or the last line with x alone"""
+NONE = re.compile(r"\bno (?:real )?solutions?\b|\bno (?:real )?values? (?:of|for|that)\b|solution set is empty|empty set", re.I)
+EVERY = re.compile(r"\b(?:all real numbers|any real number)\b(?=\W*$)|\ball real numbers are solutions|\binfinitely many solutions\b", re.I)
+BARE = re.compile(r"\b(?:answers?|solutions?|roots?|values? (?:of|for) x)\b[^0-9\n=<>]{0,30}?\b(?:are|is|:)\s*((?:x\s*)?-?\d+(?:/\d+)?)\s*(?:,|,?\s*\band\b|,?\s*\bor\b)\s*(-?\d+(?:/\d+)?)\s*[.\s]*$", re.I)
+RESUME = re.compile(r"^(?:case|step|solve|solving|next|equation|factor|correct\w*|method|part|second|first|\d+[.)]\s)", re.I)
+
+
+def read(text, inequality=False):
+    """{"lines": [...], "final": ..., "all_solved": ..., "last_two": ..., "source": ..., "doubt": bool}
+    lines   every equation or inequality with an x, in order, without the parts that check the answer
+    final   the last answer given: in a box, after a word such as "answer", or the last line with x alone
+    A chatbot that starts over may give several answers. The last one counts, as it would for a student."""
     text = text or ""
-    doubt = bool(DOUBT.search(text))
-    body = plain(text)
     lines, solved, boxed, said = [], [], [], []
+    after = 0  # answers worked out after the last one that was announced
     checking = False
     hot = 0  # lines left in which an answer is expected
-    for raw in body.split("\n"):
+    fresh = False  # an answer is announced and none has come yet
+    for raw in plain(text).split("\n"):
         line = raw.strip()
         if not line:
             continue
         head = re.sub(r"^[#>*\-\s]+(?=[A-Za-z0-9])", "", line)
+        if checking and (line.startswith("#") or re.fullmatch(r"[-*_ ]{3,}", line) or RESUME.search(head)):
+            checking = False
         if solved and CHECKING.search(head):  # "plug in the values" before there is an answer is a step, not a check
             checking = True
         answering = bool(ANSWERING.search(head))
         if answering:
-            hot = 3
+            hot, fresh = 3, True
         elif hot:
             hot -= 1
         in_box = re.findall(r"\u27e6(.*?)\u27e7", line)
@@ -273,22 +286,33 @@ def read(text):
         clean = re.sub(r"^\s*(?:step\s*)?\d+\s*[.):]\s+(?=\S)", "", re.sub(r"^[*\-\s#>]+(?=(?:step|\d+\.\s)|[A-Za-z]{2})", "", line, flags=re.I), flags=re.I)
         clean = re.sub(r"^[*\u2022]\s+", "", clean)
         got = [s for s in statements(clean) if "x" in s]
-        span = from_interval(line)
-        if span and not got:
-            got = [span]
+        if not got and from_interval(line):
+            got = [from_interval(line)]
+        if not got and BARE.search(line):
+            got = ["x = %s or x = %s" % tuple(n.replace("x", "").strip() for n in BARE.search(line).groups())]
+        # "no solution" is an answer too
+        whole = "0 = 1" if NONE.search(line) else "0 = 0" if EVERY.search(line) else None
+        if whole and not got and not re.search(r"\bif\b|\bmay\b|\bmight\b|\bwhether\b", line):
+            said, solved, after, fresh = [whole], solved + [whole], 0, False
         for s in got:
+            done = settled(s)
+            if done and inequality and re.match(r"x = ", done):  # x = 0 beside an inequality is a number being tried
+                continue
             if not checking and s not in lines[-1:]:
                 lines.append(s)
-            if settled(s):
-                if not checking:
-                    solved.append(settled(s))
-                if hot:
-                    said.append(settled(s))
-    pick = boxed or said or solved[-1:]
-    # two answers often come on two lines, one each
-    whole = _join(pick)
-    everything = _join(solved)
-    return {"lines": lines, "final": whole, "all_solved": everything, "source": "box" if boxed else "said" if said else "last" if solved else None, "doubt": doubt}
+            if not done:
+                continue
+            if not checking:
+                solved.append(done)
+                after += 1
+            if hot:
+                if fresh:
+                    said, fresh = [], False
+                said.append(done)
+                after = 0
+    pick = boxed or (said if not after else None) or solved[-1:]
+    return {"lines": lines, "final": _join(pick[-1:] if inequality else pick), "all_solved": _join(solved), "last_two": _join(solved[-2:]),
+            "source": "box" if boxed else "said" if said and not after else "last" if solved else None, "doubt": bool(DOUBT.search(text))}
 
 
 def _join(parts):

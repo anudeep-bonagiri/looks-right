@@ -15,6 +15,23 @@ The learner: a student in a first algebra course who does the homework with a ch
 
 So a warning may not be enough, and "trust it less" is the wrong target. The skill is telling a right solution from a wrong one, and it needs two numbers: wrong ones accepted and right ones doubted.
 
+## Do chatbots really make these mistakes?
+
+I put the wrong lines on the page on purpose, so I checked. I gave four open chatbots 1,000 new problems of the kinds on the page, one plain message each: "Solve 2(x+3)-3(x-2)=5. Show each step on its own line." SymPy graded every answer. The plan was committed before the first run.
+
+| Chatbot | Wrong answers, out of 1,000 | Wrong, and looks finished |
+|---|---|---|
+| Qwen3.5-2B | **259** | 202 |
+| Qwen3-4B | **3** | 3 |
+| gpt-oss-20b | **0** | 0 |
+| Gemma 4 31B | **8** | 8 |
+
+- **It depends on the chatbot.** The smallest gets one in four wrong, or one in eight with randomness switched off. The other three almost never slip on problems this short.
+- **When a good one slips, it still looks finished.** That's true of all 11 wrong answers from the larger three. Gemma's 10 − (5x − 5) = 70 goes to 10 − 5x + 5 = 70, 15 − 5x = 70, −5x = 60, x = −12. It should be −11.
+- **The planted mistakes are real, but they aren't the usual ones.** They're 11 of the 259. The slip in the picture above does happen: Qwen3.5-2B turned 9(x + 1) − 8(x − 2) = 20 into 9x + 9 − 8x − 16 = 20. "Divided only one term" never came up. Most often it just gets a number wrong.
+
+I didn't test ChatGPT or any paid chatbot, and harder problems may go differently. The counts, the plan and every answer are in [docs/CHATBOT_TEST.md](docs/CHATBOT_TEST.md).
+
 ## What came before
 
 Wrong worked examples are a known way to teach algebra. I did not invent that.
@@ -79,6 +96,7 @@ npm install
 npm run dev      # the app, on the address it prints
 npm run check    # check all 16 solutions and the paper sheet with SymPy, and rewrite the report
 npm run plan     # what a test with 24 to 100 students can show, about 25 seconds
+npm run chatbots # grade the 8,000 chatbot answers again, about 20 seconds
 npm test         # Python tests, then tests for the sums, the scoring and the screens
 ```
 
