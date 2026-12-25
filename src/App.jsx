@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import bank from './data/bank.json'
 import report from './data/check-report.json'
 import sheet from './data/sheet.json'
+import chatbots from '../docs/chatbot-test/table.json'
 import { putBack, putFixBack, sentence, substitute, tryLabel } from './check.js'
 import { columns, glue, pretty, slipDiff, spoken } from './math.js'
 import { angleFor, angleOf, dropHeap, holdAt, isStill, sound, spawnPieces, swingTo, widthEm } from './scene.js'
@@ -444,6 +445,9 @@ function Log({ at, motion, viewRef, children }) {
   )
 }
 
+// The chatbot test, smallest model first. The numbers come from the file the test writes.
+const wrongOf = ['qwen3.5-2b', 'qwen3-4b', 'gpt-oss-20b', 'gemma-4-31b'].map((m) => chatbots[`${m}.shipped`].wrong)
+
 function About({ onClose, onReport }) {
   const close = useRef(null)
   useEffect(() => {
@@ -465,6 +469,10 @@ function About({ onClose, onReport }) {
       {onReport ? (
         <>
           <p>Part one never said that some solutions had a mistake. That was the test.</p>
+          <p>
+            I gave four open chatbots 1,000 problems like these. The smallest got {wrongOf[0]} wrong. The others got{' '}
+            {wrongOf[1]}, {wrongOf[2]} and {wrongOf[3]}.
+          </p>
           <button type="button" className="quiet" onClick={onReport}>
             How the solutions were checked
           </button>
