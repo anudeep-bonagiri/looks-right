@@ -110,12 +110,18 @@ export function swingTo(el, to, { k = 120, c = 4.6, kick = 0, done } = {}) {
 // How far a line of this width has to turn for its free end to move by `px`.
 export const angleFor = (el, px) => (Math.atan(px / Math.max(el.offsetWidth, 1)) * 180) / Math.PI
 
-// ---- the characters that fell out. host is the block they belong to: its bottom edge is the floor.
+// ---- the characters that fell out. host is the block they belong to. The floor is its bottom edge, or the
+// top of the button bar when a short window has the bar standing over the block.
 // specs: [{ text, x, y, w, h }] in host coordinates. gap() gives the hole they came from.
 export function spawnPieces(host, specs, { fontSize, still, onSeat, gap, label }) {
   const W = () => host.clientWidth
   // a piece lies at a small angle, so its low end needs room or the bottom edge cuts it off
-  const floor = (p) => host.clientHeight - p.h - 3 - Math.abs(Math.sin((p.lie * Math.PI) / 180)) * (p.w / 2)
+  const bar = host.closest('.scene')?.querySelector('.dock')
+  const ground = () => {
+    const box = host.getBoundingClientRect()
+    return Math.min(host.clientHeight, bar ? bar.getBoundingClientRect().top - box.top : Infinity)
+  }
+  const floor = (p) => ground() - p.h - 3 - Math.abs(Math.sin((p.lie * Math.PI) / 180)) * (p.w / 2)
   let gone = false
   let stop = null
   const pieces = specs.map((s, i) => {
@@ -243,23 +249,28 @@ export function spawnPieces(host, specs, { fontSize, still, onSeat, gap, label }
     })
   }
 
+  const settle = () => {
+    for (const p of pieces) {
+      if (!p.rest || p.held) continue
+      p.x = Math.max(6, Math.min(p.x, W() - p.w - 6))
+      p.y = floor(p)
+      draw(p)
+    }
+  }
+  // the bar stays put while the page moves under it, and what lies on the bar stays with it
+  window.addEventListener('scroll', settle, { passive: true })
+
   return {
     unlock() {
       for (const p of pieces) p.el.inert = false
     },
-    settle() {
-      for (const p of pieces) {
-        if (!p.rest || p.held) continue
-        p.x = Math.max(6, Math.min(p.x, W() - p.w - 6))
-        p.y = floor(p)
-        draw(p)
-      }
-    },
+    settle,
     // fly back into the hole, then go
     home() {
       const g = gap()
       gone = true
       stop?.()
+      window.removeEventListener('scroll', settle)
       for (const p of pieces) {
         p.el.style.transition = still ? 'none' : 'transform 180ms cubic-bezier(.3,.9,.4,1), opacity 180ms 60ms'
         p.el.style.transform = `translate(${g.x}px, ${g.y}px)`
@@ -270,6 +281,7 @@ export function spawnPieces(host, specs, { fontSize, still, onSeat, gap, label }
     destroy() {
       gone = true
       stop?.()
+      window.removeEventListener('scroll', settle)
       for (const p of pieces) p.el.remove()
     },
   }

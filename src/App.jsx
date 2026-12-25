@@ -194,6 +194,14 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
     sound.tap()
   }, [step, item])
 
+  // on a window too short for the whole scene, the name of the slip and what the check found are brought
+  // above the button, with room for what fell
+  const found = useRef(null)
+  const toView = () => found.current?.scrollIntoView?.({ block: 'nearest', behavior: isStill() ? 'auto' : 'smooth' })
+  useEffect(() => {
+    if (step > 0 && !off) toView()
+  }, [step, off])
+
   const drop = () => {
     const slab = slabs.current[item.bad_line]
     if (!slab || !host.current) return
@@ -225,6 +233,7 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
       label: `Put the fix into line ${item.bad_line + 1}`,
     })
     if (stepRef.current === 1) pieces.current.unlock()
+    toView()
     const rest = Math.max(angleFor(slab, Math.min(fitRef.current.rowH * 0.7, 48)), 4.2)
     if (still) holdAt(slab, rest)
     else {
@@ -232,12 +241,6 @@ function Block({ item, mode, win, viewH, fresh, delay = 0, said, sayRise, show, 
       sound.knock()
     }
   }
-
-  // on a window too short for the whole scene, what the check found is brought above the button
-  const found = useRef(null)
-  useEffect(() => {
-    if (step > 0 && !off) found.current?.scrollIntoView?.({ block: 'nearest', behavior: isStill() ? 'auto' : 'smooth' })
-  }, [step, off])
 
   // What the lines do once the answer is in: a knock down every line for "all correct",
   // a stretch and snap for a sound line that was doubted, then the bad line drops.
