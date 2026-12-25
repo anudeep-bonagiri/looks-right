@@ -1,0 +1,1000 @@
+{"kind": "brackets", "shape": "two_brackets", "problem": "8(x - 1) - 3(x - 4) = -11", "answer": "x = -3", "id": "p0001", "prompt": "Solve 8(x-1)-3(x-4)=-11. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "4(x + 2) - 3(x + 9) = -23", "answer": "x = -4", "id": "p0002", "prompt": "Solve 4(x+2)-3(x+9)=-23. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "2(x + 5) - 8(x + 4) = 38", "answer": "x = -10", "id": "p0003", "prompt": "Solve 2(x+5)-8(x+4)=38. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x - 3) - 9(x + 5) = -90", "answer": "x = 12", "id": "p0004", "prompt": "Solve 7(x-3)-9(x+5)=-90. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "2(x + 5) - 4(x - 2) = 6", "answer": "x = 6", "id": "p0005", "prompt": "Solve 2(x+5)-4(x-2)=6. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "6(x + 8) - 9(x + 7) = -6", "answer": "x = -3", "id": "p0006", "prompt": "Solve 6(x+8)-9(x+7)=-6. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "4(x + 6) - 2(x - 7) = 16", "answer": "x = -11", "id": "p0007", "prompt": "Solve 4(x+6)-2(x-7)=16. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x - 2) - 6(x + 7) = -65", "answer": "x = -9", "id": "p0008", "prompt": "Solve 7(x-2)-6(x+7)=-65. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x - 5) - 6(x + 2) = -44", "answer": "x = 3", "id": "p0009", "prompt": "Solve 7(x-5)-6(x+2)=-44. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "6(x - 1) - 2(x + 5) = 4", "answer": "x = 5", "id": "p0010", "prompt": "Solve 6(x-1)-2(x+5)=4. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x + 4) - 5(x - 1) = 55", "answer": "x = 11", "id": "p0011", "prompt": "Solve 7(x+4)-5(x-1)=55. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "5(x + 9) - 4(x + 9) = 19", "answer": "x = 10", "id": "p0012", "prompt": "Solve 5(x+9)-4(x+9)=19. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "2(x - 1) - 8(x - 6) = -2", "answer": "x = 8", "id": "p0013", "prompt": "Solve 2(x-1)-8(x-6)=-2. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "4(x + 6) - 8(x - 6) = 100", "answer": "x = -7", "id": "p0014", "prompt": "Solve 4(x+6)-8(x-6)=100. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "4(x - 6) - 3(x - 5) = -12", "answer": "x = -3", "id": "p0015", "prompt": "Solve 4(x-6)-3(x-5)=-12. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "3(x + 5) - 5(x - 6) = 33", "answer": "x = 6", "id": "p0016", "prompt": "Solve 3(x+5)-5(x-6)=33. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "2(x + 1) - 7(x + 1) = 5", "answer": "x = -2", "id": "p0017", "prompt": "Solve 2(x+1)-7(x+1)=5. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "8(x + 8) - 5(x + 9) = -17", "answer": "x = -12", "id": "p0018", "prompt": "Solve 8(x+8)-5(x+9)=-17. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "5(x + 3) - 9(x + 1) = -10", "answer": "x = 4", "id": "p0019", "prompt": "Solve 5(x+3)-9(x+1)=-10. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x - 2) - 8(x + 3) = -50", "answer": "x = 12", "id": "p0020", "prompt": "Solve 7(x-2)-8(x+3)=-50. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "8(x + 9) - 5(x + 5) = 59", "answer": "x = 4", "id": "p0021", "prompt": "Solve 8(x+9)-5(x+5)=59. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x - 4) - 3(x + 3) = -69", "answer": "x = -8", "id": "p0022", "prompt": "Solve 7(x-4)-3(x+3)=-69. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x - 3) - 6(x - 7) = 11", "answer": "x = -10", "id": "p0023", "prompt": "Solve 7(x-3)-6(x-7)=11. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "2(x + 2) - 8(x + 5) = 36", "answer": "x = -12", "id": "p0024", "prompt": "Solve 2(x+2)-8(x+5)=36. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "8(x - 5) - 2(x - 2) = -72", "answer": "x = -6", "id": "p0025", "prompt": "Solve 8(x-5)-2(x-2)=-72. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "9(x + 1) - 5(x + 6) = -37", "answer": "x = -4", "id": "p0026", "prompt": "Solve 9(x+1)-5(x+6)=-37. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x - 6) - 3(x - 9) = -7", "answer": "x = 2", "id": "p0027", "prompt": "Solve 7(x-6)-3(x-9)=-7. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "9(x - 1) - 2(x + 3) = -50", "answer": "x = -5", "id": "p0028", "prompt": "Solve 9(x-1)-2(x+3)=-50. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "3(x + 1) - 2(x + 3) = -2", "answer": "x = 1", "id": "p0029", "prompt": "Solve 3(x+1)-2(x+3)=-2. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x + 3) - 8(x + 6) = -38", "answer": "x = 11", "id": "p0030", "prompt": "Solve 7(x+3)-8(x+6)=-38. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "4(x - 3) - 6(x + 9) = -44", "answer": "x = -11", "id": "p0031", "prompt": "Solve 4(x-3)-6(x+9)=-44. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "8(x + 3) - 5(x - 6) = 33", "answer": "x = -7", "id": "p0032", "prompt": "Solve 8(x+3)-5(x-6)=33. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "4(x + 4) - 3(x + 3) = -1", "answer": "x = -8", "id": "p0033", "prompt": "Solve 4(x+4)-3(x+3)=-1. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "6(x + 6) - 4(x + 6) = -6", "answer": "x = -9", "id": "p0034", "prompt": "Solve 6(x+6)-4(x+6)=-6. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "9(x + 1) - 8(x - 2) = 20", "answer": "x = -5", "id": "p0035", "prompt": "Solve 9(x+1)-8(x-2)=20. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "8(x - 7) - 6(x - 3) = -40", "answer": "x = -1", "id": "p0036", "prompt": "Solve 8(x-7)-6(x-3)=-40. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "8(x + 8) - 5(x + 1) = 29", "answer": "x = -10", "id": "p0037", "prompt": "Solve 8(x+8)-5(x+1)=29. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "8(x + 3) - 3(x + 7) = 58", "answer": "x = 11", "id": "p0038", "prompt": "Solve 8(x+3)-3(x+7)=58. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "6(x - 6) - 9(x + 4) = -81", "answer": "x = 3", "id": "p0039", "prompt": "Solve 6(x-6)-9(x+4)=-81. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "9(x + 3) - 2(x - 2) = 73", "answer": "x = 6", "id": "p0040", "prompt": "Solve 9(x+3)-2(x-2)=73. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "3(x - 1) - 4(x + 5) = -11", "answer": "x = -12", "id": "p0041", "prompt": "Solve 3(x-1)-4(x+5)=-11. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x + 3) - 6(x + 4) = -4", "answer": "x = -1", "id": "p0042", "prompt": "Solve 7(x+3)-6(x+4)=-4. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "2(x + 7) - 3(x + 1) = 18", "answer": "x = -7", "id": "p0043", "prompt": "Solve 2(x+7)-3(x+1)=18. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "9(x - 9) - 3(x - 9) = -48", "answer": "x = 1", "id": "p0044", "prompt": "Solve 9(x-9)-3(x-9)=-48. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x + 5) - 4(x + 3) = 17", "answer": "x = -2", "id": "p0045", "prompt": "Solve 7(x+5)-4(x+3)=17. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "4(x - 7) - 7(x - 2) = -38", "answer": "x = 8", "id": "p0046", "prompt": "Solve 4(x-7)-7(x-2)=-38. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x - 4) - 6(x - 3) = -2", "answer": "x = 8", "id": "p0047", "prompt": "Solve 7(x-4)-6(x-3)=-2. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x - 4) - 8(x - 5) = 9", "answer": "x = 3", "id": "p0048", "prompt": "Solve 7(x-4)-8(x-5)=9. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "5(x - 8) - 7(x - 8) = 22", "answer": "x = -3", "id": "p0049", "prompt": "Solve 5(x-8)-7(x-8)=22. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "4(x - 1) - 9(x - 6) = 75", "answer": "x = -5", "id": "p0050", "prompt": "Solve 4(x-1)-9(x-6)=75. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "6(x - 2) - 9(x - 8) = 45", "answer": "x = 5", "id": "p0051", "prompt": "Solve 6(x-2)-9(x-8)=45. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "3(x + 4) - 4(x - 9) = 59", "answer": "x = -11", "id": "p0052", "prompt": "Solve 3(x+4)-4(x-9)=59. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "2(x + 4) - 3(x - 9) = 43", "answer": "x = -8", "id": "p0053", "prompt": "Solve 2(x+4)-3(x-9)=43. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "5(x + 4) - 9(x - 1) = 5", "answer": "x = 6", "id": "p0054", "prompt": "Solve 5(x+4)-9(x-1)=5. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "4(x + 8) - 3(x + 4) = 32", "answer": "x = 12", "id": "p0055", "prompt": "Solve 4(x+8)-3(x+4)=32. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "5(x + 5) - 3(x + 3) = -8", "answer": "x = -12", "id": "p0056", "prompt": "Solve 5(x+5)-3(x+3)=-8. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "2(x + 2) - 4(x - 9) = 50", "answer": "x = -5", "id": "p0057", "prompt": "Solve 2(x+2)-4(x-9)=50. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "7(x - 7) - 3(x - 4) = -5", "answer": "x = 8", "id": "p0058", "prompt": "Solve 7(x-7)-3(x-4)=-5. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "8(x - 5) - 3(x - 5) = -85", "answer": "x = -12", "id": "p0059", "prompt": "Solve 8(x-5)-3(x-5)=-85. Show each step on its own line."}
+{"kind": "brackets", "shape": "two_brackets", "problem": "5(x + 6) - 6(x - 9) = 75", "answer": "x = 9", "id": "p0060", "prompt": "Solve 5(x+6)-6(x-9)=75. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "4 - 4(x + 3) = -24", "answer": "x = 4", "id": "p0061", "prompt": "Solve 4-4(x+3)=-24. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "20 - 2(x - 4) = 40", "answer": "x = -6", "id": "p0062", "prompt": "Solve 20-2(x-4)=40. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "16 - 8(x + 6) = 0", "answer": "x = -4", "id": "p0063", "prompt": "Solve 16-8(x+6)=0. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "15 - 8(x + 7) = 47", "answer": "x = -11", "id": "p0064", "prompt": "Solve 15-8(x+7)=47. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "1 - 6(x - 2) = 19", "answer": "x = -1", "id": "p0065", "prompt": "Solve 1-6(x-2)=19. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "19 - 4(x + 4) = -5", "answer": "x = 2", "id": "p0066", "prompt": "Solve 19-4(x+4)=-5. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "7 - 8(x + 2) = 87", "answer": "x = -12", "id": "p0067", "prompt": "Solve 7-8(x+2)=87. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "2 - 3(x - 1) = 11", "answer": "x = -2", "id": "p0068", "prompt": "Solve 2-3(x-1)=11. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "17 - 4(x - 7) = 29", "answer": "x = 4", "id": "p0069", "prompt": "Solve 17-4(x-7)=29. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "4 - 4(x + 6) = -64", "answer": "x = 11", "id": "p0070", "prompt": "Solve 4-4(x+6)=-64. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "18 - 8(x - 7) = 10", "answer": "x = 8", "id": "p0071", "prompt": "Solve 18-8(x-7)=10. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "16 - 8(x + 3) = -96", "answer": "x = 11", "id": "p0072", "prompt": "Solve 16-8(x+3)=-96. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "15 - 4(x + 8) = -1", "answer": "x = -4", "id": "p0073", "prompt": "Solve 15-4(x+8)=-1. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "5 - 2(x - 4) = -11", "answer": "x = 12", "id": "p0074", "prompt": "Solve 5-2(x-4)=-11. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "11 - 6(x + 3) = 17", "answer": "x = -4", "id": "p0075", "prompt": "Solve 11-6(x+3)=17. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "13 - 4(x + 2) = -7", "answer": "x = 3", "id": "p0076", "prompt": "Solve 13-4(x+2)=-7. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "7 - 4(x + 8) = -41", "answer": "x = 4", "id": "p0077", "prompt": "Solve 7-4(x+8)=-41. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "20 - 7(x + 1) = 69", "answer": "x = -8", "id": "p0078", "prompt": "Solve 20-7(x+1)=69. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "17 - 2(x - 2) = 1", "answer": "x = 10", "id": "p0079", "prompt": "Solve 17-2(x-2)=1. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "11 - 2(x - 3) = 25", "answer": "x = -4", "id": "p0080", "prompt": "Solve 11-2(x-3)=25. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "7 - 5(x - 9) = 62", "answer": "x = -2", "id": "p0081", "prompt": "Solve 7-5(x-9)=62. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "8 - 6(x + 2) = -10", "answer": "x = 1", "id": "p0082", "prompt": "Solve 8-6(x+2)=-10. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "3 - 6(x + 8) = -39", "answer": "x = -1", "id": "p0083", "prompt": "Solve 3-6(x+8)=-39. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "5 - 5(x - 5) = -15", "answer": "x = 9", "id": "p0084", "prompt": "Solve 5-5(x-5)=-15. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "15 - 4(x + 4) = -33", "answer": "x = 8", "id": "p0085", "prompt": "Solve 15-4(x+4)=-33. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "15 - 8(x + 8) = -121", "answer": "x = 9", "id": "p0086", "prompt": "Solve 15-8(x+8)=-121. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "17 - 9(x + 7) = -19", "answer": "x = -3", "id": "p0087", "prompt": "Solve 17-9(x+7)=-19. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "4 - 7(x + 2) = 39", "answer": "x = -7", "id": "p0088", "prompt": "Solve 4-7(x+2)=39. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "13 - 7(x + 5) = -8", "answer": "x = -2", "id": "p0089", "prompt": "Solve 13-7(x+5)=-8. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "4 - 8(x + 8) = -28", "answer": "x = -4", "id": "p0090", "prompt": "Solve 4-8(x+8)=-28. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "12 - 9(x - 4) = 57", "answer": "x = -1", "id": "p0091", "prompt": "Solve 12-9(x-4)=57. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "3 - 7(x - 4) = 87", "answer": "x = -8", "id": "p0092", "prompt": "Solve 3-7(x-4)=87. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "2 - 3(x + 5) = -49", "answer": "x = 12", "id": "p0093", "prompt": "Solve 2-3(x+5)=-49. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "12 - 6(x - 6) = 36", "answer": "x = 2", "id": "p0094", "prompt": "Solve 12-6(x-6)=36. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "19 - 7(x - 3) = -2", "answer": "x = 6", "id": "p0095", "prompt": "Solve 19-7(x-3)=-2. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "1 - 7(x + 2) = 1", "answer": "x = -2", "id": "p0096", "prompt": "Solve 1-7(x+2)=1. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "4 - 2(x + 8) = -20", "answer": "x = 4", "id": "p0097", "prompt": "Solve 4-2(x+8)=-20. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "2 - 6(x - 4) = 20", "answer": "x = 1", "id": "p0098", "prompt": "Solve 2-6(x-4)=20. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "13 - 8(x - 1) = 77", "answer": "x = -7", "id": "p0099", "prompt": "Solve 13-8(x-1)=77. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "1 - 5(x + 9) = -69", "answer": "x = 5", "id": "p0100", "prompt": "Solve 1-5(x+9)=-69. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "17 - 5(x + 1) = 47", "answer": "x = -7", "id": "p0101", "prompt": "Solve 17-5(x+1)=47. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "14 - 3(x + 6) = -28", "answer": "x = 8", "id": "p0102", "prompt": "Solve 14-3(x+6)=-28. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "10 - 6(x + 4) = -86", "answer": "x = 12", "id": "p0103", "prompt": "Solve 10-6(x+4)=-86. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "1 - 4(x - 9) = 81", "answer": "x = -11", "id": "p0104", "prompt": "Solve 1-4(x-9)=81. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "8 - 3(x + 2) = 35", "answer": "x = -11", "id": "p0105", "prompt": "Solve 8-3(x+2)=35. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "1 - 4(x + 7) = -31", "answer": "x = 1", "id": "p0106", "prompt": "Solve 1-4(x+7)=-31. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "17 - 9(x + 5) = -109", "answer": "x = 9", "id": "p0107", "prompt": "Solve 17-9(x+5)=-109. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "7 - 3(x + 5) = 25", "answer": "x = -11", "id": "p0108", "prompt": "Solve 7-3(x+5)=25. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "12 - 6(x + 7) = -78", "answer": "x = 8", "id": "p0109", "prompt": "Solve 12-6(x+7)=-78. Show each step on its own line."}
+{"kind": "brackets", "shape": "number_minus_bracket", "problem": "2 - 5(x + 8) = -98", "answer": "x = 12", "id": "p0110", "prompt": "Solve 2-5(x+8)=-98. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "1 - (x + 1) = 5", "answer": "x = -5", "id": "p0111", "prompt": "Solve 1-(x+1)=5. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "1 - (5x + 6) = 15", "answer": "x = -4", "id": "p0112", "prompt": "Solve 1-(5x+6)=15. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "18 - (5x - 4) = 62", "answer": "x = -8", "id": "p0113", "prompt": "Solve 18-(5x-4)=62. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "8 - (5x - 6) = 19", "answer": "x = -1", "id": "p0114", "prompt": "Solve 8-(5x-6)=19. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "2 - (x + 7) = -12", "answer": "x = 7", "id": "p0115", "prompt": "Solve 2-(x+7)=-12. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "14 - (4x + 9) = -31", "answer": "x = 9", "id": "p0116", "prompt": "Solve 14-(4x+9)=-31. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "18 - (3x - 5) = 14", "answer": "x = 3", "id": "p0117", "prompt": "Solve 18-(3x-5)=14. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "16 - (x - 8) = 31", "answer": "x = -7", "id": "p0118", "prompt": "Solve 16-(x-8)=31. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "13 - (4x - 5) = 66", "answer": "x = -12", "id": "p0119", "prompt": "Solve 13-(4x-5)=66. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "18 - (4x - 6) = 28", "answer": "x = -1", "id": "p0120", "prompt": "Solve 18-(4x-6)=28. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "3 - (4x - 5) = -32", "answer": "x = 10", "id": "p0121", "prompt": "Solve 3-(4x-5)=-32. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "3 - (4x + 6) = -51", "answer": "x = 12", "id": "p0122", "prompt": "Solve 3-(4x+6)=-51. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "2 - (5x + 3) = 34", "answer": "x = -7", "id": "p0123", "prompt": "Solve 2-(5x+3)=34. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "6 - (3x + 1) = 41", "answer": "x = -12", "id": "p0124", "prompt": "Solve 6-(3x+1)=41. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "16 - (x + 1) = 9", "answer": "x = 6", "id": "p0125", "prompt": "Solve 16-(x+1)=9. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "7 - (4x + 1) = -22", "answer": "x = 7", "id": "p0126", "prompt": "Solve 7-(4x+1)=-22. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "6 - (5x - 7) = -12", "answer": "x = 5", "id": "p0127", "prompt": "Solve 6-(5x-7)=-12. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "18 - (5x + 1) = 47", "answer": "x = -6", "id": "p0128", "prompt": "Solve 18-(5x+1)=47. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "14 - (3x - 4) = 51", "answer": "x = -11", "id": "p0129", "prompt": "Solve 14-(3x-4)=51. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "8 - (4x + 8) = 40", "answer": "x = -10", "id": "p0130", "prompt": "Solve 8-(4x+8)=40. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "6 - (2x - 5) = 21", "answer": "x = -5", "id": "p0131", "prompt": "Solve 6-(2x-5)=21. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "1 - (2x + 4) = -15", "answer": "x = 6", "id": "p0132", "prompt": "Solve 1-(2x+4)=-15. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "3 - (3x - 5) = 35", "answer": "x = -9", "id": "p0133", "prompt": "Solve 3-(3x-5)=35. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "9 - (3x - 4) = -23", "answer": "x = 12", "id": "p0134", "prompt": "Solve 9-(3x-4)=-23. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "18 - (5x + 9) = -51", "answer": "x = 12", "id": "p0135", "prompt": "Solve 18-(5x+9)=-51. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "6 - (x + 5) = -4", "answer": "x = 5", "id": "p0136", "prompt": "Solve 6-(x+5)=-4. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "8 - (2x + 6) = 0", "answer": "x = 1", "id": "p0137", "prompt": "Solve 8-(2x+6)=0. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "5 - (5x - 2) = 32", "answer": "x = -5", "id": "p0138", "prompt": "Solve 5-(5x-2)=32. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "5 - (3x + 1) = -17", "answer": "x = 7", "id": "p0139", "prompt": "Solve 5-(3x+1)=-17. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "13 - (2x + 2) = 27", "answer": "x = -8", "id": "p0140", "prompt": "Solve 13-(2x+2)=27. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "13 - (3x - 9) = 25", "answer": "x = -1", "id": "p0141", "prompt": "Solve 13-(3x-9)=25. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "16 - (4x - 2) = 30", "answer": "x = -3", "id": "p0142", "prompt": "Solve 16-(4x-2)=30. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "12 - (5x + 7) = 50", "answer": "x = -9", "id": "p0143", "prompt": "Solve 12-(5x+7)=50. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "2 - (x + 2) = -9", "answer": "x = 9", "id": "p0144", "prompt": "Solve 2-(x+2)=-9. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "16 - (5x - 2) = -22", "answer": "x = 8", "id": "p0145", "prompt": "Solve 16-(5x-2)=-22. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "14 - (2x + 2) = -6", "answer": "x = 9", "id": "p0146", "prompt": "Solve 14-(2x+2)=-6. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "4 - (x - 4) = 9", "answer": "x = -1", "id": "p0147", "prompt": "Solve 4-(x-4)=9. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "10 - (5x - 5) = 70", "answer": "x = -11", "id": "p0148", "prompt": "Solve 10-(5x-5)=70. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "2 - (4x + 4) = 18", "answer": "x = -5", "id": "p0149", "prompt": "Solve 2-(4x+4)=18. Show each step on its own line."}
+{"kind": "brackets", "shape": "minus_bracket", "problem": "1 - (5x - 5) = -29", "answer": "x = 7", "id": "p0150", "prompt": "Solve 1-(5x-5)=-29. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(20x - 4)/4 = x + 35", "answer": "x = 9", "id": "p0151", "prompt": "Solve (20x-4)/4=x+35. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(9x - 24)/3 = x - 10", "answer": "x = -1", "id": "p0152", "prompt": "Solve (9x-24)/3=x-10. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(12x - 27)/3 = x - 42", "answer": "x = -11", "id": "p0153", "prompt": "Solve (12x-27)/3=x-42. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(20x - 12)/4 = x - 19", "answer": "x = -4", "id": "p0154", "prompt": "Solve (20x-12)/4=x-19. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(15x + 45)/5 = x + 5", "answer": "x = -2", "id": "p0155", "prompt": "Solve (15x+45)/5=x+5. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(12x - 12)/6 = x + 1", "answer": "x = 3", "id": "p0156", "prompt": "Solve (12x-12)/6=x+1. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(18x + 12)/3 = x + 54", "answer": "x = 10", "id": "p0157", "prompt": "Solve (18x+12)/3=x+54. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(18x + 6)/3 = x + 22", "answer": "x = 4", "id": "p0158", "prompt": "Solve (18x+6)/3=x+22. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(30x + 48)/6 = x - 12", "answer": "x = -5", "id": "p0159", "prompt": "Solve (30x+48)/6=x-12. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(16x - 28)/4 = x + 20", "answer": "x = 9", "id": "p0160", "prompt": "Solve (16x-28)/4=x+20. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(18x - 24)/3 = x + 12", "answer": "x = 4", "id": "p0161", "prompt": "Solve (18x-24)/3=x+12. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(15x - 40)/5 = x + 4", "answer": "x = 6", "id": "p0162", "prompt": "Solve (15x-40)/5=x+4. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(18x - 30)/6 = x - 21", "answer": "x = -8", "id": "p0163", "prompt": "Solve (18x-30)/6=x-21. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(12x + 12)/4 = x + 19", "answer": "x = 8", "id": "p0164", "prompt": "Solve (12x+12)/4=x+19. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(36x + 48)/6 = x + 23", "answer": "x = 3", "id": "p0165", "prompt": "Solve (36x+48)/6=x+23. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(8x + 12)/4 = x + 12", "answer": "x = 9", "id": "p0166", "prompt": "Solve (8x+12)/4=x+12. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(24x - 16)/4 = x + 16", "answer": "x = 4", "id": "p0167", "prompt": "Solve (24x-16)/4=x+16. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(30x - 54)/6 = x - 49", "answer": "x = -10", "id": "p0168", "prompt": "Solve (30x-54)/6=x-49. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(6x + 10)/2 = x + 7", "answer": "x = 1", "id": "p0169", "prompt": "Solve (6x+10)/2=x+7. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(20x - 36)/4 = x - 1", "answer": "x = 2", "id": "p0170", "prompt": "Solve (20x-36)/4=x-1. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(24x - 24)/6 = x + 23", "answer": "x = 9", "id": "p0171", "prompt": "Solve (24x-24)/6=x+23. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(9x + 27)/3 = x + 13", "answer": "x = 2", "id": "p0172", "prompt": "Solve (9x+27)/3=x+13. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(36x + 6)/6 = x - 59", "answer": "x = -12", "id": "p0173", "prompt": "Solve (36x+6)/6=x-59. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(12x - 24)/4 = x - 26", "answer": "x = -10", "id": "p0174", "prompt": "Solve (12x-24)/4=x-26. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(20x - 5)/5 = x - 10", "answer": "x = -3", "id": "p0175", "prompt": "Solve (20x-5)/5=x-10. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(4x + 18)/2 = x + 16", "answer": "x = 7", "id": "p0176", "prompt": "Solve (4x+18)/2=x+16. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(12x - 24)/4 = x - 14", "answer": "x = -4", "id": "p0177", "prompt": "Solve (12x-24)/4=x-14. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(12x - 12)/6 = x - 11", "answer": "x = -9", "id": "p0178", "prompt": "Solve (12x-12)/6=x-11. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(20x + 40)/5 = x - 1", "answer": "x = -3", "id": "p0179", "prompt": "Solve (20x+40)/5=x-1. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(24x + 42)/6 = x - 14", "answer": "x = -7", "id": "p0180", "prompt": "Solve (24x+42)/6=x-14. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(15x - 5)/5 = x - 25", "answer": "x = -12", "id": "p0181", "prompt": "Solve (15x-5)/5=x-25. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(18x - 15)/3 = x + 20", "answer": "x = 5", "id": "p0182", "prompt": "Solve (18x-15)/3=x+20. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(12x + 21)/3 = x - 5", "answer": "x = -4", "id": "p0183", "prompt": "Solve (12x+21)/3=x-5. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(15x - 25)/5 = x + 5", "answer": "x = 5", "id": "p0184", "prompt": "Solve (15x-25)/5=x+5. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(18x - 24)/3 = x - 58", "answer": "x = -10", "id": "p0185", "prompt": "Solve (18x-24)/3=x-58. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(12x + 36)/6 = x - 5", "answer": "x = -11", "id": "p0186", "prompt": "Solve (12x+36)/6=x-5. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(15x + 9)/3 = x + 27", "answer": "x = 6", "id": "p0187", "prompt": "Solve (15x+9)/3=x+27. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(25x - 45)/5 = x - 41", "answer": "x = -8", "id": "p0188", "prompt": "Solve (25x-45)/5=x-41. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(8x + 2)/2 = x + 28", "answer": "x = 9", "id": "p0189", "prompt": "Solve (8x+2)/2=x+28. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(8x - 8)/2 = x + 8", "answer": "x = 4", "id": "p0190", "prompt": "Solve (8x-8)/2=x+8. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(6x + 8)/2 = x + 12", "answer": "x = 4", "id": "p0191", "prompt": "Solve (6x+8)/2=x+12. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(9x + 27)/3 = x + 31", "answer": "x = 11", "id": "p0192", "prompt": "Solve (9x+27)/3=x+31. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(36x - 54)/6 = x + 51", "answer": "x = 12", "id": "p0193", "prompt": "Solve (36x-54)/6=x+51. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(12x + 16)/4 = x + 20", "answer": "x = 8", "id": "p0194", "prompt": "Solve (12x+16)/4=x+20. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(20x + 16)/4 = x + 48", "answer": "x = 11", "id": "p0195", "prompt": "Solve (20x+16)/4=x+48. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(15x + 30)/5 = x + 10", "answer": "x = 2", "id": "p0196", "prompt": "Solve (15x+30)/5=x+10. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(10x - 8)/2 = x - 36", "answer": "x = -8", "id": "p0197", "prompt": "Solve (10x-8)/2=x-36. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(6x - 10)/2 = x - 17", "answer": "x = -6", "id": "p0198", "prompt": "Solve (6x-10)/2=x-17. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(36x - 24)/6 = x + 6", "answer": "x = 2", "id": "p0199", "prompt": "Solve (36x-24)/6=x+6. Show each step on its own line."}
+{"kind": "brackets", "shape": "bracket_over_number", "problem": "(12x - 9)/3 = x + 15", "answer": "x = 6", "id": "p0200", "prompt": "Solve (12x-9)/3=x+15. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 5)^2 - x^2 = -85", "answer": "x = 11", "id": "p0201", "prompt": "Solve (x-5)^2-x^2=-85. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 7)^2 - x^2 = 119", "answer": "x = -5", "id": "p0202", "prompt": "Solve (x-7)^2-x^2=119. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 9)^2 - x^2 = 297", "answer": "x = -12", "id": "p0203", "prompt": "Solve (x-9)^2-x^2=297. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 7)^2 - x^2 = 133", "answer": "x = -6", "id": "p0204", "prompt": "Solve (x-7)^2-x^2=133. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 5)^2 - x^2 = 65", "answer": "x = 4", "id": "p0205", "prompt": "Solve (x+5)^2-x^2=65. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 4)^2 - x^2 = 96", "answer": "x = 10", "id": "p0206", "prompt": "Solve (x+4)^2-x^2=96. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 2)^2 - x^2 = 20", "answer": "x = 4", "id": "p0207", "prompt": "Solve (x+2)^2-x^2=20. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 3)^2 - x^2 = -51", "answer": "x = -10", "id": "p0208", "prompt": "Solve (x+3)^2-x^2=-51. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 7)^2 - x^2 = 217", "answer": "x = -12", "id": "p0209", "prompt": "Solve (x-7)^2-x^2=217. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 5)^2 - x^2 = 55", "answer": "x = 3", "id": "p0210", "prompt": "Solve (x+5)^2-x^2=55. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 2)^2 - x^2 = 12", "answer": "x = 2", "id": "p0211", "prompt": "Solve (x+2)^2-x^2=12. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 9)^2 - x^2 = -81", "answer": "x = 9", "id": "p0212", "prompt": "Solve (x-9)^2-x^2=-81. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 4)^2 - x^2 = 64", "answer": "x = 6", "id": "p0213", "prompt": "Solve (x+4)^2-x^2=64. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 8)^2 - x^2 = 224", "answer": "x = -10", "id": "p0214", "prompt": "Solve (x-8)^2-x^2=224. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 7)^2 - x^2 = 161", "answer": "x = 8", "id": "p0215", "prompt": "Solve (x+7)^2-x^2=161. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 8)^2 - x^2 = -32", "answer": "x = -6", "id": "p0216", "prompt": "Solve (x+8)^2-x^2=-32. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 7)^2 - x^2 = -63", "answer": "x = 8", "id": "p0217", "prompt": "Solve (x-7)^2-x^2=-63. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 5)^2 - x^2 = 135", "answer": "x = 11", "id": "p0218", "prompt": "Solve (x+5)^2-x^2=135. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 5)^2 - x^2 = 145", "answer": "x = -12", "id": "p0219", "prompt": "Solve (x-5)^2-x^2=145. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 5)^2 - x^2 = -75", "answer": "x = 10", "id": "p0220", "prompt": "Solve (x-5)^2-x^2=-75. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 5)^2 - x^2 = -15", "answer": "x = 4", "id": "p0221", "prompt": "Solve (x-5)^2-x^2=-15. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 1)^2 - x^2 = 5", "answer": "x = -2", "id": "p0222", "prompt": "Solve (x-1)^2-x^2=5. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 1)^2 - x^2 = -3", "answer": "x = -2", "id": "p0223", "prompt": "Solve (x+1)^2-x^2=-3. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 9)^2 - x^2 = 99", "answer": "x = -1", "id": "p0224", "prompt": "Solve (x-9)^2-x^2=99. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 4)^2 - x^2 = -32", "answer": "x = -6", "id": "p0225", "prompt": "Solve (x+4)^2-x^2=-32. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 6)^2 - x^2 = -36", "answer": "x = -6", "id": "p0226", "prompt": "Solve (x+6)^2-x^2=-36. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 9)^2 - x^2 = 261", "answer": "x = -10", "id": "p0227", "prompt": "Solve (x-9)^2-x^2=261. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 3)^2 - x^2 = -9", "answer": "x = 3", "id": "p0228", "prompt": "Solve (x-3)^2-x^2=-9. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 7)^2 - x^2 = 91", "answer": "x = -3", "id": "p0229", "prompt": "Solve (x-7)^2-x^2=91. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 6)^2 - x^2 = 12", "answer": "x = -2", "id": "p0230", "prompt": "Solve (x+6)^2-x^2=12. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 4)^2 - x^2 = 56", "answer": "x = -5", "id": "p0231", "prompt": "Solve (x-4)^2-x^2=56. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 6)^2 - x^2 = 72", "answer": "x = 3", "id": "p0232", "prompt": "Solve (x+6)^2-x^2=72. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 2)^2 - x^2 = 28", "answer": "x = 6", "id": "p0233", "prompt": "Solve (x+2)^2-x^2=28. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 7)^2 - x^2 = 35", "answer": "x = -1", "id": "p0234", "prompt": "Solve (x+7)^2-x^2=35. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 7)^2 - x^2 = 7", "answer": "x = -3", "id": "p0235", "prompt": "Solve (x+7)^2-x^2=7. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 7)^2 - x^2 = -49", "answer": "x = 7", "id": "p0236", "prompt": "Solve (x-7)^2-x^2=-49. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 1)^2 - x^2 = -21", "answer": "x = -11", "id": "p0237", "prompt": "Solve (x+1)^2-x^2=-21. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 9)^2 - x^2 = 189", "answer": "x = -6", "id": "p0238", "prompt": "Solve (x-9)^2-x^2=189. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 3)^2 - x^2 = 51", "answer": "x = -7", "id": "p0239", "prompt": "Solve (x-3)^2-x^2=51. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 6)^2 - x^2 = 96", "answer": "x = 5", "id": "p0240", "prompt": "Solve (x+6)^2-x^2=96. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 3)^2 - x^2 = 45", "answer": "x = -6", "id": "p0241", "prompt": "Solve (x-3)^2-x^2=45. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 9)^2 - x^2 = 9", "answer": "x = 4", "id": "p0242", "prompt": "Solve (x-9)^2-x^2=9. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 3)^2 - x^2 = 39", "answer": "x = 5", "id": "p0243", "prompt": "Solve (x+3)^2-x^2=39. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 6)^2 - x^2 = 84", "answer": "x = -4", "id": "p0244", "prompt": "Solve (x-6)^2-x^2=84. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 9)^2 - x^2 = 135", "answer": "x = 3", "id": "p0245", "prompt": "Solve (x+9)^2-x^2=135. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 4)^2 - x^2 = 32", "answer": "x = 2", "id": "p0246", "prompt": "Solve (x+4)^2-x^2=32. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 9)^2 - x^2 = 135", "answer": "x = -3", "id": "p0247", "prompt": "Solve (x-9)^2-x^2=135. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x + 4)^2 - x^2 = -72", "answer": "x = -11", "id": "p0248", "prompt": "Solve (x+4)^2-x^2=-72. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 9)^2 - x^2 = -99", "answer": "x = 10", "id": "p0249", "prompt": "Solve (x-9)^2-x^2=-99. Show each step on its own line."}
+{"kind": "brackets", "shape": "square_minus_square", "problem": "(x - 1)^2 - x^2 = -3", "answer": "x = 2", "id": "p0250", "prompt": "Solve (x-1)^2-x^2=-3. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x + 10 = 4x + 12", "answer": "x = 2", "id": "p0251", "prompt": "Solve 5x+10=4x+12. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x + 5 = 6x + 14", "answer": "x = -9", "id": "p0252", "prompt": "Solve 5x+5=6x+14. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x - 9 = 7x - 15", "answer": "x = 6", "id": "p0253", "prompt": "Solve 6x-9=7x-15. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x + 3 = 6x + 51", "answer": "x = -12", "id": "p0254", "prompt": "Solve 2x+3=6x+51. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x - 8 = 2x - 4", "answer": "x = 4", "id": "p0255", "prompt": "Solve 3x-8=2x-4. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x + 12 = 4x + 22", "answer": "x = 5", "id": "p0256", "prompt": "Solve 6x+12=4x+22. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "4x + 5 = 8x + 45", "answer": "x = -10", "id": "p0257", "prompt": "Solve 4x+5=8x+45. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x - 7 = 8x - 17", "answer": "x = 2", "id": "p0258", "prompt": "Solve 3x-7=8x-17. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x - 4 = 2x - 40", "answer": "x = -12", "id": "p0259", "prompt": "Solve 5x-4=2x-40. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x - 9 = 5x + 13", "answer": "x = 11", "id": "p0260", "prompt": "Solve 7x-9=5x+13. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x + 1 = 2x + 49", "answer": "x = 12", "id": "p0261", "prompt": "Solve 6x+1=2x+49. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x - 2 = 7x + 9", "answer": "x = 11", "id": "p0262", "prompt": "Solve 8x-2=7x+9. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x + 1 = 8x + 13", "answer": "x = -2", "id": "p0263", "prompt": "Solve 2x+1=8x+13. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x + 10 = 2x + 11", "answer": "x = 1", "id": "p0264", "prompt": "Solve 3x+10=2x+11. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x - 6 = 6x + 6", "answer": "x = 4", "id": "p0265", "prompt": "Solve 9x-6=6x+6. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x + 9 = 8x - 3", "answer": "x = 12", "id": "p0266", "prompt": "Solve 7x+9=8x-3. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x + 6 = 3x - 48", "answer": "x = -9", "id": "p0267", "prompt": "Solve 9x+6=3x-48. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x - 8 = 2x - 50", "answer": "x = -7", "id": "p0268", "prompt": "Solve 8x-8=2x-50. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x + 3 = 9x - 17", "answer": "x = 5", "id": "p0269", "prompt": "Solve 5x+3=9x-17. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x + 7 = 2x + 12", "answer": "x = 1", "id": "p0270", "prompt": "Solve 7x+7=2x+12. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x - 11 = 5x - 23", "answer": "x = -6", "id": "p0271", "prompt": "Solve 7x-11=5x-23. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x - 4 = 4x - 34", "answer": "x = -10", "id": "p0272", "prompt": "Solve 7x-4=4x-34. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x + 6 = 6x + 12", "answer": "x = 3", "id": "p0273", "prompt": "Solve 8x+6=6x+12. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x + 6 = 2x - 18", "answer": "x = -6", "id": "p0274", "prompt": "Solve 6x+6=2x-18. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x - 9 = 3x - 45", "answer": "x = -6", "id": "p0275", "prompt": "Solve 9x-9=3x-45. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x - 4 = 4x - 14", "answer": "x = -10", "id": "p0276", "prompt": "Solve 5x-4=4x-14. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x + 10 = 4x + 37", "answer": "x = 9", "id": "p0277", "prompt": "Solve 7x+10=4x+37. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x + 9 = 8x + 4", "answer": "x = 1", "id": "p0278", "prompt": "Solve 3x+9=8x+4. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "4x - 12 = 8x - 48", "answer": "x = 9", "id": "p0279", "prompt": "Solve 4x-12=8x-48. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x + 2 = 6x + 14", "answer": "x = 6", "id": "p0280", "prompt": "Solve 8x+2=6x+14. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x + 12 = 3x - 20", "answer": "x = -8", "id": "p0281", "prompt": "Solve 7x+12=3x-20. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x + 8 = 4x - 40", "answer": "x = -12", "id": "p0282", "prompt": "Solve 8x+8=4x-40. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x + 7 = 7x + 16", "answer": "x = 9", "id": "p0283", "prompt": "Solve 8x+7=7x+16. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x - 12 = 6x + 8", "answer": "x = 10", "id": "p0284", "prompt": "Solve 8x-12=6x+8. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x - 5 = 7x + 3", "answer": "x = -8", "id": "p0285", "prompt": "Solve 6x-5=7x+3. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x + 5 = 4x - 10", "answer": "x = -5", "id": "p0286", "prompt": "Solve 7x+5=4x-10. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x - 11 = 2x - 46", "answer": "x = -7", "id": "p0287", "prompt": "Solve 7x-11=2x-46. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x + 2 = 3x + 22", "answer": "x = 4", "id": "p0288", "prompt": "Solve 8x+2=3x+22. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x - 8 = 7x + 2", "answer": "x = 10", "id": "p0289", "prompt": "Solve 8x-8=7x+2. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x + 8 = 4x + 14", "answer": "x = 6", "id": "p0290", "prompt": "Solve 5x+8=4x+14. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x - 5 = 4x - 15", "answer": "x = -2", "id": "p0291", "prompt": "Solve 9x-5=4x-15. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x - 3 = 4x + 9", "answer": "x = 3", "id": "p0292", "prompt": "Solve 8x-3=4x+9. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "4x + 10 = 6x + 2", "answer": "x = 4", "id": "p0293", "prompt": "Solve 4x+10=6x+2. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x + 2 = 9x - 22", "answer": "x = 4", "id": "p0294", "prompt": "Solve 3x+2=9x-22. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x + 10 = 8x + 14", "answer": "x = -4", "id": "p0295", "prompt": "Solve 7x+10=8x+14. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x + 3 = 9x + 9", "answer": "x = -1", "id": "p0296", "prompt": "Solve 3x+3=9x+9. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x + 7 = 5x + 2", "answer": "x = -5", "id": "p0297", "prompt": "Solve 6x+7=5x+2. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x + 8 = 8x + 24", "answer": "x = -8", "id": "p0298", "prompt": "Solve 6x+8=8x+24. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x + 9 = 4x + 21", "answer": "x = 6", "id": "p0299", "prompt": "Solve 6x+9=4x+21. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x + 9 = 7x - 2", "answer": "x = 11", "id": "p0300", "prompt": "Solve 6x+9=7x-2. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x + 8 = 9x + 15", "answer": "x = -7", "id": "p0301", "prompt": "Solve 8x+8=9x+15. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x + 1 = 6x + 2", "answer": "x = 1", "id": "p0302", "prompt": "Solve 7x+1=6x+2. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x + 3 = 8x + 11", "answer": "x = -8", "id": "p0303", "prompt": "Solve 7x+3=8x+11. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x + 11 = 8x + 31", "answer": "x = -10", "id": "p0304", "prompt": "Solve 6x+11=8x+31. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x + 9 = 9x + 14", "answer": "x = -5", "id": "p0305", "prompt": "Solve 8x+9=9x+14. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x - 6 = 8x - 11", "answer": "x = 1", "id": "p0306", "prompt": "Solve 3x-6=8x-11. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x + 7 = 5x + 19", "answer": "x = -6", "id": "p0307", "prompt": "Solve 3x+7=5x+19. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x - 5 = 4x + 15", "answer": "x = 5", "id": "p0308", "prompt": "Solve 8x-5=4x+15. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x + 6 = 7x - 10", "answer": "x = -8", "id": "p0309", "prompt": "Solve 9x+6=7x-10. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x - 10 = 7x - 6", "answer": "x = 4", "id": "p0310", "prompt": "Solve 8x-10=7x-6. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x + 9 = 5x + 45", "answer": "x = 9", "id": "p0311", "prompt": "Solve 9x+9=5x+45. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x - 1 = 5x - 17", "answer": "x = -8", "id": "p0312", "prompt": "Solve 7x-1=5x-17. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x - 4 = 6x - 25", "answer": "x = 7", "id": "p0313", "prompt": "Solve 3x-4=6x-25. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x + 2 = 8x + 52", "answer": "x = -10", "id": "p0314", "prompt": "Solve 3x+2=8x+52. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x - 2 = 5x + 7", "answer": "x = -3", "id": "p0315", "prompt": "Solve 2x-2=5x+7. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x - 3 = 2x + 67", "answer": "x = 10", "id": "p0316", "prompt": "Solve 9x-3=2x+67. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x - 8 = 5x - 13", "answer": "x = -5", "id": "p0317", "prompt": "Solve 6x-8=5x-13. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "4x + 7 = 9x + 42", "answer": "x = -7", "id": "p0318", "prompt": "Solve 4x+7=9x+42. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x - 2 = 9x - 34", "answer": "x = 8", "id": "p0319", "prompt": "Solve 5x-2=9x-34. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x - 5 = 5x - 15", "answer": "x = 5", "id": "p0320", "prompt": "Solve 3x-5=5x-15. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x - 11 = 2x - 14", "answer": "x = -1", "id": "p0321", "prompt": "Solve 5x-11=2x-14. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x - 8 = 8x + 10", "answer": "x = -6", "id": "p0322", "prompt": "Solve 5x-8=8x+10. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x - 10 = 7x - 20", "answer": "x = -10", "id": "p0323", "prompt": "Solve 8x-10=7x-20. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x - 7 = 3x + 23", "answer": "x = 10", "id": "p0324", "prompt": "Solve 6x-7=3x+23. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x + 4 = 4x + 19", "answer": "x = 5", "id": "p0325", "prompt": "Solve 7x+4=4x+19. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x + 5 = 8x + 1", "answer": "x = -4", "id": "p0326", "prompt": "Solve 9x+5=8x+1. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x - 12 = 7x - 5", "answer": "x = -7", "id": "p0327", "prompt": "Solve 6x-12=7x-5. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x + 2 = 6x + 6", "answer": "x = -4", "id": "p0328", "prompt": "Solve 5x+2=6x+6. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x - 3 = 7x - 15", "answer": "x = -6", "id": "p0329", "prompt": "Solve 9x-3=7x-15. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "4x - 11 = 3x - 21", "answer": "x = -10", "id": "p0330", "prompt": "Solve 4x-11=3x-21. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x - 8 = 5x + 28", "answer": "x = 9", "id": "p0331", "prompt": "Solve 9x-8=5x+28. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x - 4 = 8x - 34", "answer": "x = 6", "id": "p0332", "prompt": "Solve 3x-4=8x-34. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x + 10 = 9x + 31", "answer": "x = -7", "id": "p0333", "prompt": "Solve 6x+10=9x+31. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x - 10 = 9x - 38", "answer": "x = 4", "id": "p0334", "prompt": "Solve 2x-10=9x-38. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x - 2 = 6x + 20", "answer": "x = 11", "id": "p0335", "prompt": "Solve 8x-2=6x+20. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "4x + 9 = 5x + 1", "answer": "x = 8", "id": "p0336", "prompt": "Solve 4x+9=5x+1. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x + 1 = 3x - 14", "answer": "x = -3", "id": "p0337", "prompt": "Solve 8x+1=3x-14. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x + 6 = 6x - 12", "answer": "x = 6", "id": "p0338", "prompt": "Solve 3x+6=6x-12. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x + 8 = 5x + 30", "answer": "x = -11", "id": "p0339", "prompt": "Solve 3x+8=5x+30. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x + 4 = 3x - 2", "answer": "x = 6", "id": "p0340", "prompt": "Solve 2x+4=3x-2. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x + 7 = 4x + 18", "answer": "x = 11", "id": "p0341", "prompt": "Solve 5x+7=4x+18. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x - 6 = 8x - 8", "answer": "x = 1", "id": "p0342", "prompt": "Solve 6x-6=8x-8. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x + 1 = 4x - 7", "answer": "x = 8", "id": "p0343", "prompt": "Solve 3x+1=4x-7. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x - 1 = 9x + 1", "answer": "x = -2", "id": "p0344", "prompt": "Solve 8x-1=9x+1. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x + 9 = 3x + 63", "answer": "x = 9", "id": "p0345", "prompt": "Solve 9x+9=3x+63. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x - 1 = 3x + 1", "answer": "x = -2", "id": "p0346", "prompt": "Solve 2x-1=3x+1. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "4x - 3 = 6x - 27", "answer": "x = 12", "id": "p0347", "prompt": "Solve 4x-3=6x-27. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x - 12 = 7x - 34", "answer": "x = -11", "id": "p0348", "prompt": "Solve 9x-12=7x-34. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x + 12 = 8x + 27", "answer": "x = -3", "id": "p0349", "prompt": "Solve 3x+12=8x+27. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x + 7 = 9x + 70", "answer": "x = -9", "id": "p0350", "prompt": "Solve 2x+7=9x+70. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x + 10 = 2x + 3", "answer": "x = -7", "id": "p0351", "prompt": "Solve 3x+10=2x+3. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "4x + 8 = 9x + 53", "answer": "x = -9", "id": "p0352", "prompt": "Solve 4x+8=9x+53. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x + 3 = 7x - 5", "answer": "x = -8", "id": "p0353", "prompt": "Solve 8x+3=7x-5. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x - 8 = 9x + 28", "answer": "x = -9", "id": "p0354", "prompt": "Solve 5x-8=9x+28. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x + 6 = 4x - 10", "answer": "x = -4", "id": "p0355", "prompt": "Solve 8x+6=4x-10. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x + 5 = 6x - 11", "answer": "x = 4", "id": "p0356", "prompt": "Solve 2x+5=6x-11. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x - 5 = 3x + 4", "answer": "x = -9", "id": "p0357", "prompt": "Solve 2x-5=3x+4. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x - 1 = 6x - 29", "answer": "x = 7", "id": "p0358", "prompt": "Solve 2x-1=6x-29. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x - 5 = 4x - 13", "answer": "x = -2", "id": "p0359", "prompt": "Solve 8x-5=4x-13. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x + 3 = 7x + 23", "answer": "x = -10", "id": "p0360", "prompt": "Solve 5x+3=7x+23. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "7x + 6 = 6x + 5", "answer": "x = -1", "id": "p0361", "prompt": "Solve 7x+6=6x+5. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x - 1 = 7x - 4", "answer": "x = 3", "id": "p0362", "prompt": "Solve 6x-1=7x-4. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x + 8 = 9x + 7", "answer": "x = 1", "id": "p0363", "prompt": "Solve 8x+8=9x+7. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "5x - 11 = 9x + 9", "answer": "x = -5", "id": "p0364", "prompt": "Solve 5x-11=9x+9. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x - 11 = 3x - 23", "answer": "x = -2", "id": "p0365", "prompt": "Solve 9x-11=3x-23. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "8x - 2 = 3x + 58", "answer": "x = 12", "id": "p0366", "prompt": "Solve 8x-2=3x+58. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x - 11 = 7x - 21", "answer": "x = 2", "id": "p0367", "prompt": "Solve 2x-11=7x-21. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x - 2 = 4x - 16", "answer": "x = -7", "id": "p0368", "prompt": "Solve 6x-2=4x-16. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x - 12 = 3x - 8", "answer": "x = -4", "id": "p0369", "prompt": "Solve 2x-12=3x-8. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x - 3 = 3x + 3", "answer": "x = 1", "id": "p0370", "prompt": "Solve 9x-3=3x+3. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "6x + 1 = 8x - 19", "answer": "x = 10", "id": "p0371", "prompt": "Solve 6x+1=8x-19. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "9x + 4 = 7x - 4", "answer": "x = -4", "id": "p0372", "prompt": "Solve 9x+4=7x-4. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x + 4 = 4x - 4", "answer": "x = 4", "id": "p0373", "prompt": "Solve 2x+4=4x-4. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "3x - 11 = 8x + 44", "answer": "x = -11", "id": "p0374", "prompt": "Solve 3x-11=8x+44. Show each step on its own line."}
+{"kind": "both sides", "shape": "both_sides", "problem": "2x - 3 = 8x + 57", "answer": "x = -10", "id": "p0375", "prompt": "Solve 2x-3=8x+57. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "5(x - 6) = 3x - 48", "answer": "x = -9", "id": "p0376", "prompt": "Solve 5(x-6)=3x-48. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x + 4) = 5x + 20", "answer": "x = -4", "id": "p0377", "prompt": "Solve 4(x+4)=5x+20. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x - 6) = 9x - 15", "answer": "x = -7", "id": "p0378", "prompt": "Solve 6(x-6)=9x-15. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x + 7) = 7x + 22", "answer": "x = 2", "id": "p0379", "prompt": "Solve 4(x+7)=7x+22. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "5(x + 3) = 8x - 9", "answer": "x = 8", "id": "p0380", "prompt": "Solve 5(x+3)=8x-9. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x - 8) = 7x - 88", "answer": "x = -8", "id": "p0381", "prompt": "Solve 9(x-8)=7x-88. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x + 2) = 2x + 4", "answer": "x = -2", "id": "p0382", "prompt": "Solve 7(x+2)=2x+4. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x - 6) = 9x + 30", "answer": "x = -8", "id": "p0383", "prompt": "Solve 3(x-6)=9x+30. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x + 5) = 3x + 11", "answer": "x = -1", "id": "p0384", "prompt": "Solve 2(x+5)=3x+11. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x - 9) = 6x - 42", "answer": "x = 3", "id": "p0385", "prompt": "Solve 4(x-9)=6x-42. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x - 7) = 5x - 33", "answer": "x = 9", "id": "p0386", "prompt": "Solve 6(x-7)=5x-33. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x + 4) = 7x + 23", "answer": "x = 1", "id": "p0387", "prompt": "Solve 6(x+4)=7x+23. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x + 7) = 5x + 44", "answer": "x = -10", "id": "p0388", "prompt": "Solve 2(x+7)=5x+44. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x - 1) = 5x + 10", "answer": "x = -4", "id": "p0389", "prompt": "Solve 2(x-1)=5x+10. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x + 1) = 9x + 69", "answer": "x = -11", "id": "p0390", "prompt": "Solve 3(x+1)=9x+69. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x + 4) = 5x + 20", "answer": "x = -4", "id": "p0391", "prompt": "Solve 7(x+4)=5x+20. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "8(x + 7) = 5x + 44", "answer": "x = -4", "id": "p0392", "prompt": "Solve 8(x+7)=5x+44. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "5(x + 3) = 9x + 7", "answer": "x = 2", "id": "p0393", "prompt": "Solve 5(x+3)=9x+7. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "8(x + 9) = 2x + 84", "answer": "x = 2", "id": "p0394", "prompt": "Solve 8(x+9)=2x+84. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x + 4) = 4x + 22", "answer": "x = -7", "id": "p0395", "prompt": "Solve 2(x+4)=4x+22. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x + 5) = 4x + 20", "answer": "x = -5", "id": "p0396", "prompt": "Solve 3(x+5)=4x+20. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x + 5) = 5x - 3", "answer": "x = 9", "id": "p0397", "prompt": "Solve 3(x+5)=5x-3. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x + 9) = 4x + 136", "answer": "x = 11", "id": "p0398", "prompt": "Solve 9(x+9)=4x+136. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "8(x + 2) = 3x + 61", "answer": "x = 9", "id": "p0399", "prompt": "Solve 8(x+2)=3x+61. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x - 7) = 6x + 6", "answer": "x = -5", "id": "p0400", "prompt": "Solve 2(x-7)=6x+6. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x - 3) = 8x + 1", "answer": "x = -2", "id": "p0401", "prompt": "Solve 3(x-3)=8x+1. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x + 2) = 7x + 42", "answer": "x = -9", "id": "p0402", "prompt": "Solve 3(x+2)=7x+42. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "5(x - 7) = 8x - 59", "answer": "x = 8", "id": "p0403", "prompt": "Solve 5(x-7)=8x-59. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x - 4) = 6x + 18", "answer": "x = -10", "id": "p0404", "prompt": "Solve 3(x-4)=6x+18. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x - 3) = 4x - 26", "answer": "x = 10", "id": "p0405", "prompt": "Solve 2(x-3)=4x-26. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x - 6) = 4x - 63", "answer": "x = -7", "id": "p0406", "prompt": "Solve 7(x-6)=4x-63. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x + 9) = 6x + 24", "answer": "x = 6", "id": "p0407", "prompt": "Solve 4(x+9)=6x+24. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x - 6) = 9x + 31", "answer": "x = -11", "id": "p0408", "prompt": "Solve 4(x-6)=9x+31. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x - 5) = 9x - 75", "answer": "x = 11", "id": "p0409", "prompt": "Solve 4(x-5)=9x-75. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x - 9) = 2x - 26", "answer": "x = 1", "id": "p0410", "prompt": "Solve 3(x-9)=2x-26. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x + 2) = 8x + 21", "answer": "x = 3", "id": "p0411", "prompt": "Solve 9(x+2)=8x+21. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "5(x + 6) = 3x + 36", "answer": "x = 3", "id": "p0412", "prompt": "Solve 5(x+6)=3x+36. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x - 4) = 8x - 47", "answer": "x = -11", "id": "p0413", "prompt": "Solve 9(x-4)=8x-47. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "5(x + 5) = 6x + 33", "answer": "x = -8", "id": "p0414", "prompt": "Solve 5(x+5)=6x+33. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x + 4) = 7x + 18", "answer": "x = -9", "id": "p0415", "prompt": "Solve 9(x+4)=7x+18. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x - 5) = 3x - 48", "answer": "x = -6", "id": "p0416", "prompt": "Solve 6(x-5)=3x-48. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x + 4) = 6x + 32", "answer": "x = -6", "id": "p0417", "prompt": "Solve 2(x+4)=6x+32. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x + 1) = 5x + 11", "answer": "x = -7", "id": "p0418", "prompt": "Solve 4(x+1)=5x+11. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x - 1) = 2x - 12", "answer": "x = -4", "id": "p0419", "prompt": "Solve 4(x-1)=2x-12. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x - 1) = 8x - 44", "answer": "x = 7", "id": "p0420", "prompt": "Solve 2(x-1)=8x-44. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x - 1) = 8x - 3", "answer": "x = 6", "id": "p0421", "prompt": "Solve 9(x-1)=8x-3. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x - 4) = 8x - 44", "answer": "x = 7", "id": "p0422", "prompt": "Solve 4(x-4)=8x-44. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x + 9) = 3x + 59", "answer": "x = -1", "id": "p0423", "prompt": "Solve 7(x+9)=3x+59. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "8(x - 8) = 9x - 73", "answer": "x = 9", "id": "p0424", "prompt": "Solve 8(x-8)=9x-73. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "8(x + 1) = 4x - 8", "answer": "x = -4", "id": "p0425", "prompt": "Solve 8(x+1)=4x-8. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x + 1) = 8x + 56", "answer": "x = -9", "id": "p0426", "prompt": "Solve 2(x+1)=8x+56. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "8(x - 6) = 9x - 45", "answer": "x = -3", "id": "p0427", "prompt": "Solve 8(x-6)=9x-45. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x + 3) = 6x + 45", "answer": "x = -12", "id": "p0428", "prompt": "Solve 3(x+3)=6x+45. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x - 2) = 5x - 10", "answer": "x = 2", "id": "p0429", "prompt": "Solve 6(x-2)=5x-10. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x + 4) = 7x + 46", "answer": "x = -10", "id": "p0430", "prompt": "Solve 4(x+4)=7x+46. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x + 8) = 3x + 35", "answer": "x = 3", "id": "p0431", "prompt": "Solve 4(x+8)=3x+35. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x + 1) = 9x - 21", "answer": "x = 5", "id": "p0432", "prompt": "Solve 4(x+1)=9x-21. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x + 4) = 2x + 48", "answer": "x = 4", "id": "p0433", "prompt": "Solve 7(x+4)=2x+48. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x - 8) = 6x - 54", "answer": "x = 10", "id": "p0434", "prompt": "Solve 3(x-8)=6x-54. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "5(x + 6) = 7x + 40", "answer": "x = -5", "id": "p0435", "prompt": "Solve 5(x+6)=7x+40. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x + 6) = 8x + 51", "answer": "x = -3", "id": "p0436", "prompt": "Solve 9(x+6)=8x+51. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x - 7) = 6x - 51", "answer": "x = -2", "id": "p0437", "prompt": "Solve 7(x-7)=6x-51. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x + 4) = 6x + 38", "answer": "x = 10", "id": "p0438", "prompt": "Solve 7(x+4)=6x+38. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x + 3) = 2x - 29", "answer": "x = -10", "id": "p0439", "prompt": "Solve 7(x+3)=2x-29. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x - 3) = 5x - 17", "answer": "x = 2", "id": "p0440", "prompt": "Solve 7(x-3)=5x-17. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x - 9) = 5x + 9", "answer": "x = -9", "id": "p0441", "prompt": "Solve 2(x-9)=5x+9. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x + 7) = 4x + 34", "answer": "x = -10", "id": "p0442", "prompt": "Solve 2(x+7)=4x+34. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x - 8) = 2x - 22", "answer": "x = 2", "id": "p0443", "prompt": "Solve 3(x-8)=2x-22. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x + 4) = 4x - 19", "answer": "x = -11", "id": "p0444", "prompt": "Solve 9(x+4)=4x-19. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "5(x + 6) = 9x + 54", "answer": "x = -6", "id": "p0445", "prompt": "Solve 5(x+6)=9x+54. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x + 1) = 9x - 6", "answer": "x = 2", "id": "p0446", "prompt": "Solve 4(x+1)=9x-6. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x - 5) = 2x - 54", "answer": "x = -6", "id": "p0447", "prompt": "Solve 6(x-5)=2x-54. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x - 5) = 2x - 34", "answer": "x = -1", "id": "p0448", "prompt": "Solve 6(x-5)=2x-34. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x + 7) = 8x + 11", "answer": "x = 2", "id": "p0449", "prompt": "Solve 3(x+7)=8x+11. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x + 1) = 9x - 9", "answer": "x = 8", "id": "p0450", "prompt": "Solve 7(x+1)=9x-9. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x + 5) = 8x + 23", "answer": "x = 12", "id": "p0451", "prompt": "Solve 7(x+5)=8x+23. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x - 3) = 8x - 60", "answer": "x = 12", "id": "p0452", "prompt": "Solve 4(x-3)=8x-60. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x - 2) = 3x - 11", "answer": "x = 7", "id": "p0453", "prompt": "Solve 2(x-2)=3x-11. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x + 9) = 9x + 42", "answer": "x = 4", "id": "p0454", "prompt": "Solve 6(x+9)=9x+42. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x - 2) = 7x - 10", "answer": "x = -2", "id": "p0455", "prompt": "Solve 6(x-2)=7x-10. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "8(x - 6) = 3x - 8", "answer": "x = 8", "id": "p0456", "prompt": "Solve 8(x-6)=3x-8. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x + 6) = 6x + 24", "answer": "x = -2", "id": "p0457", "prompt": "Solve 3(x+6)=6x+24. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x - 1) = 4x - 24", "answer": "x = 11", "id": "p0458", "prompt": "Solve 2(x-1)=4x-24. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "8(x + 5) = 9x + 29", "answer": "x = 11", "id": "p0459", "prompt": "Solve 8(x+5)=9x+29. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x + 2) = 7x - 38", "answer": "x = 11", "id": "p0460", "prompt": "Solve 3(x+2)=7x-38. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x - 9) = 2x - 95", "answer": "x = -2", "id": "p0461", "prompt": "Solve 9(x-9)=2x-95. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x + 4) = 4x + 37", "answer": "x = 3", "id": "p0462", "prompt": "Solve 7(x+4)=4x+37. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x + 9) = 8x + 71", "answer": "x = -10", "id": "p0463", "prompt": "Solve 9(x+9)=8x+71. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "8(x + 4) = 2x + 68", "answer": "x = 6", "id": "p0464", "prompt": "Solve 8(x+4)=2x+68. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x - 7) = 3x - 27", "answer": "x = 6", "id": "p0465", "prompt": "Solve 9(x-7)=3x-27. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x + 1) = 6x - 38", "answer": "x = 10", "id": "p0466", "prompt": "Solve 2(x+1)=6x-38. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x + 2) = 4x - 3", "answer": "x = 9", "id": "p0467", "prompt": "Solve 3(x+2)=4x-3. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x - 1) = 2x - 18", "answer": "x = -3", "id": "p0468", "prompt": "Solve 6(x-1)=2x-18. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x - 8) = 2x - 21", "answer": "x = 7", "id": "p0469", "prompt": "Solve 7(x-8)=2x-21. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x - 5) = 2x - 52", "answer": "x = -1", "id": "p0470", "prompt": "Solve 9(x-5)=2x-52. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "8(x + 5) = 3x + 80", "answer": "x = 8", "id": "p0471", "prompt": "Solve 8(x+5)=3x+80. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x + 6) = 8x + 63", "answer": "x = 9", "id": "p0472", "prompt": "Solve 9(x+6)=8x+63. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x - 6) = 9x - 6", "answer": "x = -10", "id": "p0473", "prompt": "Solve 6(x-6)=9x-6. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x - 8) = 9x - 72", "answer": "x = 8", "id": "p0474", "prompt": "Solve 2(x-8)=9x-72. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x + 4) = 9x + 27", "answer": "x = -1", "id": "p0475", "prompt": "Solve 6(x+4)=9x+27. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "5(x + 9) = 4x + 33", "answer": "x = -12", "id": "p0476", "prompt": "Solve 5(x+9)=4x+33. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "5(x + 9) = 3x + 61", "answer": "x = 8", "id": "p0477", "prompt": "Solve 5(x+9)=3x+61. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x - 9) = 5x - 41", "answer": "x = 11", "id": "p0478", "prompt": "Solve 7(x-9)=5x-41. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x - 6) = 5x - 27", "answer": "x = 5", "id": "p0479", "prompt": "Solve 2(x-6)=5x-27. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x + 6) = 7x + 54", "answer": "x = -9", "id": "p0480", "prompt": "Solve 3(x+6)=7x+54. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x + 3) = 9x + 34", "answer": "x = -4", "id": "p0481", "prompt": "Solve 2(x+3)=9x+34. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x + 1) = 7x + 23", "answer": "x = 7", "id": "p0482", "prompt": "Solve 9(x+1)=7x+23. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x + 5) = 9x + 33", "answer": "x = -1", "id": "p0483", "prompt": "Solve 6(x+5)=9x+33. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x - 1) = 4x - 31", "answer": "x = -8", "id": "p0484", "prompt": "Solve 7(x-1)=4x-31. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x + 8) = 2x + 24", "answer": "x = -4", "id": "p0485", "prompt": "Solve 4(x+8)=2x+24. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x + 7) = 2x + 46", "answer": "x = 9", "id": "p0486", "prompt": "Solve 4(x+7)=2x+46. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x + 6) = 2x + 96", "answer": "x = 6", "id": "p0487", "prompt": "Solve 9(x+6)=2x+96. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x - 7) = 5x - 99", "answer": "x = -9", "id": "p0488", "prompt": "Solve 9(x-7)=5x-99. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "5(x + 4) = 8x - 10", "answer": "x = 10", "id": "p0489", "prompt": "Solve 5(x+4)=8x-10. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x - 2) = 2x - 19", "answer": "x = -1", "id": "p0490", "prompt": "Solve 7(x-2)=2x-19. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "6(x + 1) = 2x - 38", "answer": "x = -11", "id": "p0491", "prompt": "Solve 6(x+1)=2x-38. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "8(x + 8) = 6x + 70", "answer": "x = 3", "id": "p0492", "prompt": "Solve 8(x+8)=6x+70. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "7(x - 1) = 9x - 17", "answer": "x = 5", "id": "p0493", "prompt": "Solve 7(x-1)=9x-17. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "8(x - 1) = 7x - 16", "answer": "x = -8", "id": "p0494", "prompt": "Solve 8(x-1)=7x-16. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x + 6) = 3x + 30", "answer": "x = -4", "id": "p0495", "prompt": "Solve 9(x+6)=3x+30. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x + 4) = 3x + 12", "answer": "x = -4", "id": "p0496", "prompt": "Solve 9(x+4)=3x+12. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "9(x + 2) = 5x - 10", "answer": "x = -7", "id": "p0497", "prompt": "Solve 9(x+2)=5x-10. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "2(x + 1) = 6x - 6", "answer": "x = 2", "id": "p0498", "prompt": "Solve 2(x+1)=6x-6. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "3(x - 3) = 5x - 21", "answer": "x = 6", "id": "p0499", "prompt": "Solve 3(x-3)=5x-21. Show each step on its own line."}
+{"kind": "both sides", "shape": "bracket_both_sides", "problem": "4(x + 7) = 2x + 30", "answer": "x = 1", "id": "p0500", "prompt": "Solve 4(x+7)=2x+30. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 9x + 20 = 0", "answer": "x = -4 or x = -5", "id": "p0501", "prompt": "Solve x^2+9x+20=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 3x - 10 = 0", "answer": "x = 2 or x = -5", "id": "p0502", "prompt": "Solve x^2+3x-10=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 11x + 28 = 0", "answer": "x = -7 or x = -4", "id": "p0503", "prompt": "Solve x^2+11x+28=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + x - 20 = 0", "answer": "x = -5 or x = 4", "id": "p0504", "prompt": "Solve x^2+x-20=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 7x + 10 = 0", "answer": "x = 2 or x = 5", "id": "p0505", "prompt": "Solve x^2-7x+10=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 10x + 21 = 0", "answer": "x = -3 or x = -7", "id": "p0506", "prompt": "Solve x^2+10x+21=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - x - 6 = 0", "answer": "x = 3 or x = -2", "id": "p0507", "prompt": "Solve x^2-x-6=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 3x - 28 = 0", "answer": "x = 7 or x = -4", "id": "p0508", "prompt": "Solve x^2-3x-28=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 13x + 42 = 0", "answer": "x = 6 or x = 7", "id": "p0509", "prompt": "Solve x^2-13x+42=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - x - 72 = 0", "answer": "x = -8 or x = 9", "id": "p0510", "prompt": "Solve x^2-x-72=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 11x + 30 = 0", "answer": "x = 5 or x = 6", "id": "p0511", "prompt": "Solve x^2-11x+30=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 4x - 32 = 0", "answer": "x = 8 or x = -4", "id": "p0512", "prompt": "Solve x^2-4x-32=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 3x + 2 = 0", "answer": "x = -1 or x = -2", "id": "p0513", "prompt": "Solve x^2+3x+2=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + x - 72 = 0", "answer": "x = 8 or x = -9", "id": "p0514", "prompt": "Solve x^2+x-72=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 12x + 27 = 0", "answer": "x = 9 or x = 3", "id": "p0515", "prompt": "Solve x^2-12x+27=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 2x - 15 = 0", "answer": "x = -3 or x = 5", "id": "p0516", "prompt": "Solve x^2-2x-15=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + x - 6 = 0", "answer": "x = 2 or x = -3", "id": "p0517", "prompt": "Solve x^2+x-6=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 2x - 8 = 0", "answer": "x = 2 or x = -4", "id": "p0518", "prompt": "Solve x^2+2x-8=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 12x + 32 = 0", "answer": "x = -8 or x = -4", "id": "p0519", "prompt": "Solve x^2+12x+32=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 7x - 18 = 0", "answer": "x = 9 or x = -2", "id": "p0520", "prompt": "Solve x^2-7x-18=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + x - 42 = 0", "answer": "x = 6 or x = -7", "id": "p0521", "prompt": "Solve x^2+x-42=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 5x - 36 = 0", "answer": "x = 9 or x = -4", "id": "p0522", "prompt": "Solve x^2-5x-36=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 4x + 3 = 0", "answer": "x = -1 or x = -3", "id": "p0523", "prompt": "Solve x^2+4x+3=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 3x - 18 = 0", "answer": "x = 6 or x = -3", "id": "p0524", "prompt": "Solve x^2-3x-18=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 7x + 12 = 0", "answer": "x = -4 or x = -3", "id": "p0525", "prompt": "Solve x^2+7x+12=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 6x + 8 = 0", "answer": "x = -2 or x = -4", "id": "p0526", "prompt": "Solve x^2+6x+8=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 4x - 45 = 0", "answer": "x = -5 or x = 9", "id": "p0527", "prompt": "Solve x^2-4x-45=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 13x + 42 = 0", "answer": "x = -6 or x = -7", "id": "p0528", "prompt": "Solve x^2+13x+42=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 8x + 15 = 0", "answer": "x = 5 or x = 3", "id": "p0529", "prompt": "Solve x^2-8x+15=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 2x - 24 = 0", "answer": "x = -4 or x = 6", "id": "p0530", "prompt": "Solve x^2-2x-24=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 5x - 6 = 0", "answer": "x = -6 or x = 1", "id": "p0531", "prompt": "Solve x^2+5x-6=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 5x - 14 = 0", "answer": "x = 7 or x = -2", "id": "p0532", "prompt": "Solve x^2-5x-14=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 4x - 12 = 0", "answer": "x = -6 or x = 2", "id": "p0533", "prompt": "Solve x^2+4x-12=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 9x + 14 = 0", "answer": "x = 2 or x = 7", "id": "p0534", "prompt": "Solve x^2-9x+14=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 13x + 36 = 0", "answer": "x = -9 or x = -4", "id": "p0535", "prompt": "Solve x^2+13x+36=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 3x - 28 = 0", "answer": "x = 4 or x = -7", "id": "p0536", "prompt": "Solve x^2+3x-28=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - x - 30 = 0", "answer": "x = -5 or x = 6", "id": "p0537", "prompt": "Solve x^2-x-30=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 3x - 40 = 0", "answer": "x = -8 or x = 5", "id": "p0538", "prompt": "Solve x^2+3x-40=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 5x + 4 = 0", "answer": "x = -4 or x = -1", "id": "p0539", "prompt": "Solve x^2+5x+4=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 8x - 9 = 0", "answer": "x = -9 or x = 1", "id": "p0540", "prompt": "Solve x^2+8x-9=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - x - 56 = 0", "answer": "x = -7 or x = 8", "id": "p0541", "prompt": "Solve x^2-x-56=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 15x + 56 = 0", "answer": "x = 7 or x = 8", "id": "p0542", "prompt": "Solve x^2-15x+56=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 2x - 8 = 0", "answer": "x = -2 or x = 4", "id": "p0543", "prompt": "Solve x^2-2x-8=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - x - 2 = 0", "answer": "x = -1 or x = 2", "id": "p0544", "prompt": "Solve x^2-x-2=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 4x - 5 = 0", "answer": "x = -1 or x = 5", "id": "p0545", "prompt": "Solve x^2-4x-5=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 5x + 4 = 0", "answer": "x = 4 or x = 1", "id": "p0546", "prompt": "Solve x^2-5x+4=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + x - 2 = 0", "answer": "x = -2 or x = 1", "id": "p0547", "prompt": "Solve x^2+x-2=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 9x + 20 = 0", "answer": "x = 5 or x = 4", "id": "p0548", "prompt": "Solve x^2-9x+20=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 14x + 48 = 0", "answer": "x = 6 or x = 8", "id": "p0549", "prompt": "Solve x^2-14x+48=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 13x + 40 = 0", "answer": "x = 5 or x = 8", "id": "p0550", "prompt": "Solve x^2-13x+40=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 4x - 32 = 0", "answer": "x = 4 or x = -8", "id": "p0551", "prompt": "Solve x^2+4x-32=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 4x + 3 = 0", "answer": "x = 1 or x = 3", "id": "p0552", "prompt": "Solve x^2-4x+3=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 8x + 7 = 0", "answer": "x = 7 or x = 1", "id": "p0553", "prompt": "Solve x^2-8x+7=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 14x + 45 = 0", "answer": "x = 9 or x = 5", "id": "p0554", "prompt": "Solve x^2-14x+45=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 7x + 10 = 0", "answer": "x = -5 or x = -2", "id": "p0555", "prompt": "Solve x^2+7x+10=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 14x + 45 = 0", "answer": "x = -9 or x = -5", "id": "p0556", "prompt": "Solve x^2+14x+45=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 7x + 6 = 0", "answer": "x = -1 or x = -6", "id": "p0557", "prompt": "Solve x^2+7x+6=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 12x + 35 = 0", "answer": "x = -7 or x = -5", "id": "p0558", "prompt": "Solve x^2+12x+35=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 4x - 12 = 0", "answer": "x = 6 or x = -2", "id": "p0559", "prompt": "Solve x^2-4x-12=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 2x - 48 = 0", "answer": "x = -8 or x = 6", "id": "p0560", "prompt": "Solve x^2+2x-48=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 2x - 3 = 0", "answer": "x = -3 or x = 1", "id": "p0561", "prompt": "Solve x^2+2x-3=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 9x + 8 = 0", "answer": "x = -8 or x = -1", "id": "p0562", "prompt": "Solve x^2+9x+8=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 11x + 18 = 0", "answer": "x = 2 or x = 9", "id": "p0563", "prompt": "Solve x^2-11x+18=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 5x + 6 = 0", "answer": "x = -3 or x = -2", "id": "p0564", "prompt": "Solve x^2+5x+6=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 6x - 7 = 0", "answer": "x = -1 or x = 7", "id": "p0565", "prompt": "Solve x^2-6x-7=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 15x + 54 = 0", "answer": "x = -6 or x = -9", "id": "p0566", "prompt": "Solve x^2+15x+54=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 11x + 30 = 0", "answer": "x = -6 or x = -5", "id": "p0567", "prompt": "Solve x^2+11x+30=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 13x + 40 = 0", "answer": "x = -5 or x = -8", "id": "p0568", "prompt": "Solve x^2+13x+40=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 8x + 15 = 0", "answer": "x = -5 or x = -3", "id": "p0569", "prompt": "Solve x^2+8x+15=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 6x - 27 = 0", "answer": "x = -3 or x = 9", "id": "p0570", "prompt": "Solve x^2-6x-27=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 16x + 63 = 0", "answer": "x = 7 or x = 9", "id": "p0571", "prompt": "Solve x^2-16x+63=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 4x - 45 = 0", "answer": "x = -9 or x = 5", "id": "p0572", "prompt": "Solve x^2+4x-45=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 2x - 35 = 0", "answer": "x = -5 or x = 7", "id": "p0573", "prompt": "Solve x^2-2x-35=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 10x + 16 = 0", "answer": "x = 8 or x = 2", "id": "p0574", "prompt": "Solve x^2-10x+16=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 6x - 27 = 0", "answer": "x = 3 or x = -9", "id": "p0575", "prompt": "Solve x^2+6x-27=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 2x - 63 = 0", "answer": "x = -9 or x = 7", "id": "p0576", "prompt": "Solve x^2+2x-63=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 6x - 7 = 0", "answer": "x = 1 or x = -7", "id": "p0577", "prompt": "Solve x^2+6x-7=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 10x + 24 = 0", "answer": "x = 6 or x = 4", "id": "p0578", "prompt": "Solve x^2-10x+24=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 11x + 24 = 0", "answer": "x = -3 or x = -8", "id": "p0579", "prompt": "Solve x^2+11x+24=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 10x + 21 = 0", "answer": "x = 3 or x = 7", "id": "p0580", "prompt": "Solve x^2-10x+21=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - x - 20 = 0", "answer": "x = -4 or x = 5", "id": "p0581", "prompt": "Solve x^2-x-20=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 7x - 18 = 0", "answer": "x = -9 or x = 2", "id": "p0582", "prompt": "Solve x^2+7x-18=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 10x + 9 = 0", "answer": "x = 1 or x = 9", "id": "p0583", "prompt": "Solve x^2-10x+9=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 17x + 72 = 0", "answer": "x = -9 or x = -8", "id": "p0584", "prompt": "Solve x^2+17x+72=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 5x - 14 = 0", "answer": "x = 2 or x = -7", "id": "p0585", "prompt": "Solve x^2+5x-14=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 5x - 24 = 0", "answer": "x = 3 or x = -8", "id": "p0586", "prompt": "Solve x^2+5x-24=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 6x + 8 = 0", "answer": "x = 2 or x = 4", "id": "p0587", "prompt": "Solve x^2-6x+8=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 3x - 4 = 0", "answer": "x = -1 or x = 4", "id": "p0588", "prompt": "Solve x^2-3x-4=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + x - 30 = 0", "answer": "x = 5 or x = -6", "id": "p0589", "prompt": "Solve x^2+x-30=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 10x + 16 = 0", "answer": "x = -8 or x = -2", "id": "p0590", "prompt": "Solve x^2+10x+16=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 5x - 6 = 0", "answer": "x = -1 or x = 6", "id": "p0591", "prompt": "Solve x^2-5x-6=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 2x - 24 = 0", "answer": "x = -6 or x = 4", "id": "p0592", "prompt": "Solve x^2+2x-24=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 2x - 3 = 0", "answer": "x = -1 or x = 3", "id": "p0593", "prompt": "Solve x^2-2x-3=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + x - 12 = 0", "answer": "x = 3 or x = -4", "id": "p0594", "prompt": "Solve x^2+x-12=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 13x + 36 = 0", "answer": "x = 9 or x = 4", "id": "p0595", "prompt": "Solve x^2-13x+36=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 3x - 40 = 0", "answer": "x = 8 or x = -5", "id": "p0596", "prompt": "Solve x^2-3x-40=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 14x + 48 = 0", "answer": "x = -6 or x = -8", "id": "p0597", "prompt": "Solve x^2+14x+48=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 12x + 27 = 0", "answer": "x = -3 or x = -9", "id": "p0598", "prompt": "Solve x^2+12x+27=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 - 7x + 12 = 0", "answer": "x = 3 or x = 4", "id": "p0599", "prompt": "Solve x^2-7x+12=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "factoring", "problem": "x^2 + 2x - 35 = 0", "answer": "x = -7 or x = 5", "id": "p0600", "prompt": "Solve x^2+2x-35=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "2x^2 - x = 17x", "answer": "x = 0 or x = 9", "id": "p0601", "prompt": "Solve 2x^2-x=17x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "6x^2 + 7x = 19x", "answer": "x = 0 or x = 2", "id": "p0602", "prompt": "Solve 6x^2+7x=19x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "2x^2 - 6x = -2x", "answer": "x = 0 or x = 2", "id": "p0603", "prompt": "Solve 2x^2-6x=-2x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "2x^2 - 8x = -14x", "answer": "x = 0 or x = -3", "id": "p0604", "prompt": "Solve 2x^2-8x=-14x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "3x^2 - x = 26x", "answer": "x = 0 or x = 9", "id": "p0605", "prompt": "Solve 3x^2-x=26x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "3x^2 - 9x = 6x", "answer": "x = 0 or x = 5", "id": "p0606", "prompt": "Solve 3x^2-9x=6x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "3x^2 + 6x = 24x", "answer": "x = 0 or x = 6", "id": "p0607", "prompt": "Solve 3x^2+6x=24x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "4x^2 - 9x = -29x", "answer": "x = 0 or x = -5", "id": "p0608", "prompt": "Solve 4x^2-9x=-29x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "5x^2 - 6x = -31x", "answer": "x = 0 or x = -5", "id": "p0609", "prompt": "Solve 5x^2-6x=-31x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "5x^2 + 2x = -23x", "answer": "x = 0 or x = -5", "id": "p0610", "prompt": "Solve 5x^2+2x=-23x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "4x^2 + 3x = -33x", "answer": "x = 0 or x = -9", "id": "p0611", "prompt": "Solve 4x^2+3x=-33x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "3x^2 - 6x = -30x", "answer": "x = 0 or x = -8", "id": "p0612", "prompt": "Solve 3x^2-6x=-30x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "3x^2 + 2x = -16x", "answer": "x = 0 or x = -6", "id": "p0613", "prompt": "Solve 3x^2+2x=-16x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "6x^2 - 9x = -57x", "answer": "x = 0 or x = -8", "id": "p0614", "prompt": "Solve 6x^2-9x=-57x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "5x^2 - 5x = -40x", "answer": "x = 0 or x = -7", "id": "p0615", "prompt": "Solve 5x^2-5x=-40x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "6x^2 + 8x = 56x", "answer": "x = 0 or x = 8", "id": "p0616", "prompt": "Solve 6x^2+8x=56x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "2x^2 - 9x = -23x", "answer": "x = 0 or x = -7", "id": "p0617", "prompt": "Solve 2x^2-9x=-23x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "5x^2 + 4x = -41x", "answer": "x = 0 or x = -9", "id": "p0618", "prompt": "Solve 5x^2+4x=-41x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "4x^2 + 2x = -26x", "answer": "x = 0 or x = -7", "id": "p0619", "prompt": "Solve 4x^2+2x=-26x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "5x^2 + 2x = -33x", "answer": "x = 0 or x = -7", "id": "p0620", "prompt": "Solve 5x^2+2x=-33x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "2x^2 - 9x = -19x", "answer": "x = 0 or x = -5", "id": "p0621", "prompt": "Solve 2x^2-9x=-19x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "6x^2 - 2x = -32x", "answer": "x = 0 or x = -5", "id": "p0622", "prompt": "Solve 6x^2-2x=-32x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "6x^2 + 5x = 41x", "answer": "x = 0 or x = 6", "id": "p0623", "prompt": "Solve 6x^2+5x=41x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "4x^2 + 8x = -16x", "answer": "x = 0 or x = -6", "id": "p0624", "prompt": "Solve 4x^2+8x=-16x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "2x^2 - 7x = -25x", "answer": "x = 0 or x = -9", "id": "p0625", "prompt": "Solve 2x^2-7x=-25x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "2x^2 - 5x = -3x", "answer": "x = 0 or x = 1", "id": "p0626", "prompt": "Solve 2x^2-5x=-3x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "3x^2 + 8x = -16x", "answer": "x = 0 or x = -8", "id": "p0627", "prompt": "Solve 3x^2+8x=-16x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "4x^2 + 6x = -10x", "answer": "x = 0 or x = -4", "id": "p0628", "prompt": "Solve 4x^2+6x=-10x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "6x^2 - 4x = 32x", "answer": "x = 0 or x = 6", "id": "p0629", "prompt": "Solve 6x^2-4x=32x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "6x^2 - 8x = -32x", "answer": "x = 0 or x = -4", "id": "p0630", "prompt": "Solve 6x^2-8x=-32x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "6x^2 + x = 19x", "answer": "x = 0 or x = 3", "id": "p0631", "prompt": "Solve 6x^2+x=19x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "5x^2 + 9x = 19x", "answer": "x = 0 or x = 2", "id": "p0632", "prompt": "Solve 5x^2+9x=19x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "5x^2 - 2x = 43x", "answer": "x = 0 or x = 9", "id": "p0633", "prompt": "Solve 5x^2-2x=43x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "6x^2 + 7x = x", "answer": "x = 0 or x = -1", "id": "p0634", "prompt": "Solve 6x^2+7x=x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "2x^2 + 5x = -9x", "answer": "x = 0 or x = -7", "id": "p0635", "prompt": "Solve 2x^2+5x=-9x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "3x^2 + 2x = 29x", "answer": "x = 0 or x = 9", "id": "p0636", "prompt": "Solve 3x^2+2x=29x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "3x^2 - 2x = 10x", "answer": "x = 0 or x = 4", "id": "p0637", "prompt": "Solve 3x^2-2x=10x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "2x^2 + x = 3x", "answer": "x = 0 or x = 1", "id": "p0638", "prompt": "Solve 2x^2+x=3x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "4x^2 + 5x = 29x", "answer": "x = 0 or x = 6", "id": "p0639", "prompt": "Solve 4x^2+5x=29x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "4x^2 - 4x = 32x", "answer": "x = 0 or x = 9", "id": "p0640", "prompt": "Solve 4x^2-4x=32x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "5x^2 - 5x = -30x", "answer": "x = 0 or x = -5", "id": "p0641", "prompt": "Solve 5x^2-5x=-30x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "4x^2 - 7x = -23x", "answer": "x = 0 or x = -4", "id": "p0642", "prompt": "Solve 4x^2-7x=-23x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "6x^2 + 7x = 49x", "answer": "x = 0 or x = 7", "id": "p0643", "prompt": "Solve 6x^2+7x=49x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "3x^2 + 5x = 17x", "answer": "x = 0 or x = 4", "id": "p0644", "prompt": "Solve 3x^2+5x=17x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "2x^2 - 7x = -x", "answer": "x = 0 or x = 3", "id": "p0645", "prompt": "Solve 2x^2-7x=-x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "6x^2 + 3x = 57x", "answer": "x = 0 or x = 9", "id": "p0646", "prompt": "Solve 6x^2+3x=57x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "4x^2 - 2x = 18x", "answer": "x = 0 or x = 5", "id": "p0647", "prompt": "Solve 4x^2-2x=18x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "2x^2 - 6x = -20x", "answer": "x = 0 or x = -7", "id": "p0648", "prompt": "Solve 2x^2-6x=-20x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "5x^2 + 8x = 18x", "answer": "x = 0 or x = 2", "id": "p0649", "prompt": "Solve 5x^2+8x=18x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "x_on_both_sides", "problem": "2x^2 + 7x = 9x", "answer": "x = 0 or x = 1", "id": "p0650", "prompt": "Solve 2x^2+7x=9x. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 7)^2 = 100", "answer": "x = 3 or x = -17", "id": "p0651", "prompt": "Solve (x+7)^2=100. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 9)^2 = 144", "answer": "x = 3 or x = -21", "id": "p0652", "prompt": "Solve (x+9)^2=144. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 7)^2 = 100", "answer": "x = 17 or x = -3", "id": "p0653", "prompt": "Solve (x-7)^2=100. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 4)^2 = 49", "answer": "x = 11 or x = -3", "id": "p0654", "prompt": "Solve (x-4)^2=49. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 8)^2 = 36", "answer": "x = 14 or x = 2", "id": "p0655", "prompt": "Solve (x-8)^2=36. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 4)^2 = 9", "answer": "x = -1 or x = -7", "id": "p0656", "prompt": "Solve (x+4)^2=9. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 2)^2 = 25", "answer": "x = 3 or x = -7", "id": "p0657", "prompt": "Solve (x+2)^2=25. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 6)^2 = 121", "answer": "x = 17 or x = -5", "id": "p0658", "prompt": "Solve (x-6)^2=121. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 2)^2 = 144", "answer": "x = 10 or x = -14", "id": "p0659", "prompt": "Solve (x+2)^2=144. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 6)^2 = 64", "answer": "x = 14 or x = -2", "id": "p0660", "prompt": "Solve (x-6)^2=64. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 1)^2 = 121", "answer": "x = 12 or x = -10", "id": "p0661", "prompt": "Solve (x-1)^2=121. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 5)^2 = 64", "answer": "x = 3 or x = -13", "id": "p0662", "prompt": "Solve (x+5)^2=64. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 1)^2 = 100", "answer": "x = 11 or x = -9", "id": "p0663", "prompt": "Solve (x-1)^2=100. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 4)^2 = 81", "answer": "x = 5 or x = -13", "id": "p0664", "prompt": "Solve (x+4)^2=81. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 5)^2 = 16", "answer": "x = 9 or x = 1", "id": "p0665", "prompt": "Solve (x-5)^2=16. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 3)^2 = 100", "answer": "x = 13 or x = -7", "id": "p0666", "prompt": "Solve (x-3)^2=100. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 4)^2 = 4", "answer": "x = 6 or x = 2", "id": "p0667", "prompt": "Solve (x-4)^2=4. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 8)^2 = 121", "answer": "x = 3 or x = -19", "id": "p0668", "prompt": "Solve (x+8)^2=121. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 7)^2 = 36", "answer": "x = -1 or x = -13", "id": "p0669", "prompt": "Solve (x+7)^2=36. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 3)^2 = 16", "answer": "x = 7 or x = -1", "id": "p0670", "prompt": "Solve (x-3)^2=16. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 5)^2 = 49", "answer": "x = 2 or x = -12", "id": "p0671", "prompt": "Solve (x+5)^2=49. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 5)^2 = 4", "answer": "x = 7 or x = 3", "id": "p0672", "prompt": "Solve (x-5)^2=4. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 8)^2 = 16", "answer": "x = 12 or x = 4", "id": "p0673", "prompt": "Solve (x-8)^2=16. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 2)^2 = 144", "answer": "x = 14 or x = -10", "id": "p0674", "prompt": "Solve (x-2)^2=144. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 8)^2 = 4", "answer": "x = 10 or x = 6", "id": "p0675", "prompt": "Solve (x-8)^2=4. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 8)^2 = 49", "answer": "x = -1 or x = -15", "id": "p0676", "prompt": "Solve (x+8)^2=49. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 5)^2 = 144", "answer": "x = 17 or x = -7", "id": "p0677", "prompt": "Solve (x-5)^2=144. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 7)^2 = 16", "answer": "x = 11 or x = 3", "id": "p0678", "prompt": "Solve (x-7)^2=16. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 9)^2 = 121", "answer": "x = 2 or x = -20", "id": "p0679", "prompt": "Solve (x+9)^2=121. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 6)^2 = 100", "answer": "x = 4 or x = -16", "id": "p0680", "prompt": "Solve (x+6)^2=100. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 1)^2 = 4", "answer": "x = 3 or x = -1", "id": "p0681", "prompt": "Solve (x-1)^2=4. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 1)^2 = 100", "answer": "x = 9 or x = -11", "id": "p0682", "prompt": "Solve (x+1)^2=100. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 5)^2 = 4", "answer": "x = -3 or x = -7", "id": "p0683", "prompt": "Solve (x+5)^2=4. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 6)^2 = 25", "answer": "x = 11 or x = 1", "id": "p0684", "prompt": "Solve (x-6)^2=25. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 1)^2 = 144", "answer": "x = 11 or x = -13", "id": "p0685", "prompt": "Solve (x+1)^2=144. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 5)^2 = 36", "answer": "x = 11 or x = -1", "id": "p0686", "prompt": "Solve (x-5)^2=36. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 3)^2 = 64", "answer": "x = 11 or x = -5", "id": "p0687", "prompt": "Solve (x-3)^2=64. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 2)^2 = 121", "answer": "x = 9 or x = -13", "id": "p0688", "prompt": "Solve (x+2)^2=121. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 9)^2 = 4", "answer": "x = 11 or x = 7", "id": "p0689", "prompt": "Solve (x-9)^2=4. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 4)^2 = 36", "answer": "x = 10 or x = -2", "id": "p0690", "prompt": "Solve (x-4)^2=36. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 3)^2 = 100", "answer": "x = 7 or x = -13", "id": "p0691", "prompt": "Solve (x+3)^2=100. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 8)^2 = 36", "answer": "x = -2 or x = -14", "id": "p0692", "prompt": "Solve (x+8)^2=36. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 2)^2 = 16", "answer": "x = 2 or x = -6", "id": "p0693", "prompt": "Solve (x+2)^2=16. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 9)^2 = 49", "answer": "x = 16 or x = 2", "id": "p0694", "prompt": "Solve (x-9)^2=49. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 6)^2 = 16", "answer": "x = -2 or x = -10", "id": "p0695", "prompt": "Solve (x+6)^2=16. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 2)^2 = 49", "answer": "x = 5 or x = -9", "id": "p0696", "prompt": "Solve (x+2)^2=49. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 6)^2 = 144", "answer": "x = 18 or x = -6", "id": "p0697", "prompt": "Solve (x-6)^2=144. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x + 7)^2 = 64", "answer": "x = 1 or x = -15", "id": "p0698", "prompt": "Solve (x+7)^2=64. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 9)^2 = 25", "answer": "x = 14 or x = 4", "id": "p0699", "prompt": "Solve (x-9)^2=25. Show each step on its own line."}
+{"kind": "quadratic", "shape": "bracket_squared", "problem": "(x - 8)^2 = 100", "answer": "x = 18 or x = -2", "id": "p0700", "prompt": "Solve (x-8)^2=100. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "3x^2 - 27 = 0", "answer": "x = 3 or x = -3", "id": "p0701", "prompt": "Solve 3x^2-27=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "7x^2 - 112 = 0", "answer": "x = 4 or x = -4", "id": "p0702", "prompt": "Solve 7x^2-112=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "5x^2 - 500 = 0", "answer": "x = 10 or x = -10", "id": "p0703", "prompt": "Solve 5x^2-500=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "8x^2 - 1152 = 0", "answer": "x = 12 or x = -12", "id": "p0704", "prompt": "Solve 8x^2-1152=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "7x^2 - 252 = 0", "answer": "x = 6 or x = -6", "id": "p0705", "prompt": "Solve 7x^2-252=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "4x^2 - 256 = 0", "answer": "x = 8 or x = -8", "id": "p0706", "prompt": "Solve 4x^2-256=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "3x^2 - 192 = 0", "answer": "x = 8 or x = -8", "id": "p0707", "prompt": "Solve 3x^2-192=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "4x^2 - 100 = 0", "answer": "x = 5 or x = -5", "id": "p0708", "prompt": "Solve 4x^2-100=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "4x^2 - 16 = 0", "answer": "x = 2 or x = -2", "id": "p0709", "prompt": "Solve 4x^2-16=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "3x^2 - 300 = 0", "answer": "x = 10 or x = -10", "id": "p0710", "prompt": "Solve 3x^2-300=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "3x^2 - 147 = 0", "answer": "x = 7 or x = -7", "id": "p0711", "prompt": "Solve 3x^2-147=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "5x^2 - 245 = 0", "answer": "x = 7 or x = -7", "id": "p0712", "prompt": "Solve 5x^2-245=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "9x^2 - 144 = 0", "answer": "x = 4 or x = -4", "id": "p0713", "prompt": "Solve 9x^2-144=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "5x^2 - 180 = 0", "answer": "x = 6 or x = -6", "id": "p0714", "prompt": "Solve 5x^2-180=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "9x^2 - 81 = 0", "answer": "x = 3 or x = -3", "id": "p0715", "prompt": "Solve 9x^2-81=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "2x^2 - 32 = 0", "answer": "x = 4 or x = -4", "id": "p0716", "prompt": "Solve 2x^2-32=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "9x^2 - 576 = 0", "answer": "x = 8 or x = -8", "id": "p0717", "prompt": "Solve 9x^2-576=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "8x^2 - 32 = 0", "answer": "x = 2 or x = -2", "id": "p0718", "prompt": "Solve 8x^2-32=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "6x^2 - 150 = 0", "answer": "x = 5 or x = -5", "id": "p0719", "prompt": "Solve 6x^2-150=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "6x^2 - 384 = 0", "answer": "x = 8 or x = -8", "id": "p0720", "prompt": "Solve 6x^2-384=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "4x^2 - 196 = 0", "answer": "x = 7 or x = -7", "id": "p0721", "prompt": "Solve 4x^2-196=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "6x^2 - 216 = 0", "answer": "x = 6 or x = -6", "id": "p0722", "prompt": "Solve 6x^2-216=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "6x^2 - 54 = 0", "answer": "x = 3 or x = -3", "id": "p0723", "prompt": "Solve 6x^2-54=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "7x^2 - 847 = 0", "answer": "x = 11 or x = -11", "id": "p0724", "prompt": "Solve 7x^2-847=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "7x^2 - 567 = 0", "answer": "x = 9 or x = -9", "id": "p0725", "prompt": "Solve 7x^2-567=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "9x^2 - 729 = 0", "answer": "x = 9 or x = -9", "id": "p0726", "prompt": "Solve 9x^2-729=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "6x^2 - 486 = 0", "answer": "x = 9 or x = -9", "id": "p0727", "prompt": "Solve 6x^2-486=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "6x^2 - 24 = 0", "answer": "x = 2 or x = -2", "id": "p0728", "prompt": "Solve 6x^2-24=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "8x^2 - 128 = 0", "answer": "x = 4 or x = -4", "id": "p0729", "prompt": "Solve 8x^2-128=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "8x^2 - 392 = 0", "answer": "x = 7 or x = -7", "id": "p0730", "prompt": "Solve 8x^2-392=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "2x^2 - 98 = 0", "answer": "x = 7 or x = -7", "id": "p0731", "prompt": "Solve 2x^2-98=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "3x^2 - 12 = 0", "answer": "x = 2 or x = -2", "id": "p0732", "prompt": "Solve 3x^2-12=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "9x^2 - 36 = 0", "answer": "x = 2 or x = -2", "id": "p0733", "prompt": "Solve 9x^2-36=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "7x^2 - 28 = 0", "answer": "x = 2 or x = -2", "id": "p0734", "prompt": "Solve 7x^2-28=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "7x^2 - 448 = 0", "answer": "x = 8 or x = -8", "id": "p0735", "prompt": "Solve 7x^2-448=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "7x^2 - 700 = 0", "answer": "x = 10 or x = -10", "id": "p0736", "prompt": "Solve 7x^2-700=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "5x^2 - 125 = 0", "answer": "x = 5 or x = -5", "id": "p0737", "prompt": "Solve 5x^2-125=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "6x^2 - 294 = 0", "answer": "x = 7 or x = -7", "id": "p0738", "prompt": "Solve 6x^2-294=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "9x^2 - 225 = 0", "answer": "x = 5 or x = -5", "id": "p0739", "prompt": "Solve 9x^2-225=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "5x^2 - 405 = 0", "answer": "x = 9 or x = -9", "id": "p0740", "prompt": "Solve 5x^2-405=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "3x^2 - 243 = 0", "answer": "x = 9 or x = -9", "id": "p0741", "prompt": "Solve 3x^2-243=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "8x^2 - 648 = 0", "answer": "x = 9 or x = -9", "id": "p0742", "prompt": "Solve 8x^2-648=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "4x^2 - 36 = 0", "answer": "x = 3 or x = -3", "id": "p0743", "prompt": "Solve 4x^2-36=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "7x^2 - 63 = 0", "answer": "x = 3 or x = -3", "id": "p0744", "prompt": "Solve 7x^2-63=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "3x^2 - 108 = 0", "answer": "x = 6 or x = -6", "id": "p0745", "prompt": "Solve 3x^2-108=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "5x^2 - 80 = 0", "answer": "x = 4 or x = -4", "id": "p0746", "prompt": "Solve 5x^2-80=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "5x^2 - 605 = 0", "answer": "x = 11 or x = -11", "id": "p0747", "prompt": "Solve 5x^2-605=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "6x^2 - 864 = 0", "answer": "x = 12 or x = -12", "id": "p0748", "prompt": "Solve 6x^2-864=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "9x^2 - 441 = 0", "answer": "x = 7 or x = -7", "id": "p0749", "prompt": "Solve 9x^2-441=0. Show each step on its own line."}
+{"kind": "quadratic", "shape": "square_and_number", "problem": "6x^2 - 96 = 0", "answer": "x = 4 or x = -4", "id": "p0750", "prompt": "Solve 6x^2-96=0. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "17 - 8x > 25", "answer": "x < -1", "id": "p0751", "prompt": "Solve 17-8x>25. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "15 - 9x > -48", "answer": "x < 7", "id": "p0752", "prompt": "Solve 15-9x>-48. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "1 - 5x > 41", "answer": "x < -8", "id": "p0753", "prompt": "Solve 1-5x>41. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-7 - 3x >= 14", "answer": "x <= -7", "id": "p0754", "prompt": "Solve -7-3x>=14. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-7 - 5x < -52", "answer": "x > 9", "id": "p0755", "prompt": "Solve -7-5x<-52. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-7 - 8x < -15", "answer": "x > 1", "id": "p0756", "prompt": "Solve -7-8x<-15. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-10 - 8x < -90", "answer": "x > 10", "id": "p0757", "prompt": "Solve -10-8x<-90. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-10 - 4x >= -6", "answer": "x <= -1", "id": "p0758", "prompt": "Solve -10-4x>=-6. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-5 - 5x > -25", "answer": "x < 4", "id": "p0759", "prompt": "Solve -5-5x>-25. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-4 - 3x <= 29", "answer": "x >= -11", "id": "p0760", "prompt": "Solve -4-3x<=29. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "5 - 8x < -59", "answer": "x > 8", "id": "p0761", "prompt": "Solve 5-8x<-59. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "6 - 3x > -18", "answer": "x < 8", "id": "p0762", "prompt": "Solve 6-3x>-18. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "10 - 9x < 64", "answer": "x > -6", "id": "p0763", "prompt": "Solve 10-9x<64. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "12 - 7x > -72", "answer": "x < 12", "id": "p0764", "prompt": "Solve 12-7x>-72. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-9 - 8x > 15", "answer": "x < -3", "id": "p0765", "prompt": "Solve -9-8x>15. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-4 - 6x >= 38", "answer": "x <= -7", "id": "p0766", "prompt": "Solve -4-6x>=38. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "7 - 2x < -17", "answer": "x > 12", "id": "p0767", "prompt": "Solve 7-2x<-17. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-10 - 4x <= -26", "answer": "x >= 4", "id": "p0768", "prompt": "Solve -10-4x<=-26. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "18 - 4x > 66", "answer": "x < -12", "id": "p0769", "prompt": "Solve 18-4x>66. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "13 - 9x > 4", "answer": "x < 1", "id": "p0770", "prompt": "Solve 13-9x>4. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "9 - 2x <= 3", "answer": "x >= 3", "id": "p0771", "prompt": "Solve 9-2x<=3. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-12 - 8x >= -100", "answer": "x <= 11", "id": "p0772", "prompt": "Solve -12-8x>=-100. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-5 - 4x >= -45", "answer": "x <= 10", "id": "p0773", "prompt": "Solve -5-4x>=-45. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "7 - 3x <= -29", "answer": "x >= 12", "id": "p0774", "prompt": "Solve 7-3x<=-29. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-8 - 6x < 22", "answer": "x > -5", "id": "p0775", "prompt": "Solve -8-6x<22. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-7 - 6x <= -1", "answer": "x >= -1", "id": "p0776", "prompt": "Solve -7-6x<=-1. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-8 - 8x > -64", "answer": "x < 7", "id": "p0777", "prompt": "Solve -8-8x>-64. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-8 - 6x <= 40", "answer": "x >= -8", "id": "p0778", "prompt": "Solve -8-6x<=40. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "13 - 3x >= 43", "answer": "x <= -10", "id": "p0779", "prompt": "Solve 13-3x>=43. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "3 - 6x > -27", "answer": "x < 5", "id": "p0780", "prompt": "Solve 3-6x>-27. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "1 - 9x < 10", "answer": "x > -1", "id": "p0781", "prompt": "Solve 1-9x<10. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-6 - 3x > 18", "answer": "x < -8", "id": "p0782", "prompt": "Solve -6-3x>18. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "8 - 6x > -52", "answer": "x < 10", "id": "p0783", "prompt": "Solve 8-6x>-52. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-12 - 6x < -72", "answer": "x > 10", "id": "p0784", "prompt": "Solve -12-6x<-72. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "11 - 3x < 38", "answer": "x > -9", "id": "p0785", "prompt": "Solve 11-3x<38. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "20 - 4x >= 44", "answer": "x <= -6", "id": "p0786", "prompt": "Solve 20-4x>=44. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "13 - 8x <= 109", "answer": "x >= -12", "id": "p0787", "prompt": "Solve 13-8x<=109. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "17 - 6x < -19", "answer": "x > 6", "id": "p0788", "prompt": "Solve 17-6x<-19. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-10 - 5x > -25", "answer": "x < 3", "id": "p0789", "prompt": "Solve -10-5x>-25. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-5 - 2x > -3", "answer": "x < -1", "id": "p0790", "prompt": "Solve -5-2x>-3. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "2 - 3x <= -34", "answer": "x >= 12", "id": "p0791", "prompt": "Solve 2-3x<=-34. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "1 - 2x > 11", "answer": "x < -5", "id": "p0792", "prompt": "Solve 1-2x>11. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "19 - 5x >= 29", "answer": "x <= -2", "id": "p0793", "prompt": "Solve 19-5x>=29. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "6 - 9x < -93", "answer": "x > 11", "id": "p0794", "prompt": "Solve 6-9x<-93. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-9 - 5x < 36", "answer": "x > -9", "id": "p0795", "prompt": "Solve -9-5x<36. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-11 - 6x > -23", "answer": "x < 2", "id": "p0796", "prompt": "Solve -11-6x>-23. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "12 - 7x > -16", "answer": "x < 4", "id": "p0797", "prompt": "Solve 12-7x>-16. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-5 - 7x <= -68", "answer": "x >= 9", "id": "p0798", "prompt": "Solve -5-7x<=-68. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "1 - 2x >= 25", "answer": "x <= -12", "id": "p0799", "prompt": "Solve 1-2x>=25. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-5 - 9x > 13", "answer": "x < -2", "id": "p0800", "prompt": "Solve -5-9x>13. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "11 - 6x < 35", "answer": "x > -4", "id": "p0801", "prompt": "Solve 11-6x<35. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "14 - 8x <= -34", "answer": "x >= 6", "id": "p0802", "prompt": "Solve 14-8x<=-34. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "10 - 8x >= -30", "answer": "x <= 5", "id": "p0803", "prompt": "Solve 10-8x>=-30. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "12 - 9x >= 120", "answer": "x <= -12", "id": "p0804", "prompt": "Solve 12-9x>=120. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "13 - 6x < -53", "answer": "x > 11", "id": "p0805", "prompt": "Solve 13-6x<-53. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-6 - 7x <= 71", "answer": "x >= -11", "id": "p0806", "prompt": "Solve -6-7x<=71. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "9 - 3x < 42", "answer": "x > -11", "id": "p0807", "prompt": "Solve 9-3x<42. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-7 - 5x >= -37", "answer": "x <= 6", "id": "p0808", "prompt": "Solve -7-5x>=-37. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "11 - 3x <= -7", "answer": "x >= 6", "id": "p0809", "prompt": "Solve 11-3x<=-7. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-11 - 7x >= 24", "answer": "x <= -5", "id": "p0810", "prompt": "Solve -11-7x>=24. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "14 - 8x <= 62", "answer": "x >= -6", "id": "p0811", "prompt": "Solve 14-8x<=62. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "13 - 9x >= -23", "answer": "x <= 4", "id": "p0812", "prompt": "Solve 13-9x>=-23. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-6 - 2x > 14", "answer": "x < -10", "id": "p0813", "prompt": "Solve -6-2x>14. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-5 - 5x >= -50", "answer": "x <= 9", "id": "p0814", "prompt": "Solve -5-5x>=-50. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "16 - 5x > -44", "answer": "x < 12", "id": "p0815", "prompt": "Solve 16-5x>-44. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "6 - 6x <= -66", "answer": "x >= 12", "id": "p0816", "prompt": "Solve 6-6x<=-66. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-2 - 8x >= -58", "answer": "x <= 7", "id": "p0817", "prompt": "Solve -2-8x>=-58. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "14 - 5x >= 4", "answer": "x <= 2", "id": "p0818", "prompt": "Solve 14-5x>=4. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "11 - 8x >= 75", "answer": "x <= -8", "id": "p0819", "prompt": "Solve 11-8x>=75. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "4 - 2x <= -10", "answer": "x >= 7", "id": "p0820", "prompt": "Solve 4-2x<=-10. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "1 - 2x >= -19", "answer": "x <= 10", "id": "p0821", "prompt": "Solve 1-2x>=-19. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "2 - 4x >= 34", "answer": "x <= -8", "id": "p0822", "prompt": "Solve 2-4x>=34. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "4 - 9x >= 40", "answer": "x <= -4", "id": "p0823", "prompt": "Solve 4-9x>=40. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-8 - 8x >= 8", "answer": "x <= -2", "id": "p0824", "prompt": "Solve -8-8x>=8. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "17 - 7x <= -32", "answer": "x >= 7", "id": "p0825", "prompt": "Solve 17-7x<=-32. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "1 - 2x <= 25", "answer": "x >= -12", "id": "p0826", "prompt": "Solve 1-2x<=25. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-7 - 7x > -56", "answer": "x < 7", "id": "p0827", "prompt": "Solve -7-7x>-56. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-9 - 6x <= -69", "answer": "x >= 10", "id": "p0828", "prompt": "Solve -9-6x<=-69. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "16 - 2x > -4", "answer": "x < 10", "id": "p0829", "prompt": "Solve 16-2x>-4. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "13 - 5x >= -42", "answer": "x <= 11", "id": "p0830", "prompt": "Solve 13-5x>=-42. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-12 - 7x <= 37", "answer": "x >= -7", "id": "p0831", "prompt": "Solve -12-7x<=37. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-3 - 6x > 3", "answer": "x < -1", "id": "p0832", "prompt": "Solve -3-6x>3. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "6 - 3x >= 30", "answer": "x <= -8", "id": "p0833", "prompt": "Solve 6-3x>=30. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "15 - 9x >= 24", "answer": "x <= -1", "id": "p0834", "prompt": "Solve 15-9x>=24. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "18 - 7x >= -31", "answer": "x <= 7", "id": "p0835", "prompt": "Solve 18-7x>=-31. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "20 - 4x > -4", "answer": "x < 6", "id": "p0836", "prompt": "Solve 20-4x>-4. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "10 - 4x <= 18", "answer": "x >= -2", "id": "p0837", "prompt": "Solve 10-4x<=18. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "8 - 6x <= 20", "answer": "x >= -2", "id": "p0838", "prompt": "Solve 8-6x<=20. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "20 - 8x < -52", "answer": "x > 9", "id": "p0839", "prompt": "Solve 20-8x<-52. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "3 - 5x < -7", "answer": "x > 2", "id": "p0840", "prompt": "Solve 3-5x<-7. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-5 - 5x > 0", "answer": "x < -1", "id": "p0841", "prompt": "Solve -5-5x>0. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "13 - 7x <= 27", "answer": "x >= -2", "id": "p0842", "prompt": "Solve 13-7x<=27. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "20 - 8x >= 92", "answer": "x <= -9", "id": "p0843", "prompt": "Solve 20-8x>=92. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-12 - 9x >= -39", "answer": "x <= 3", "id": "p0844", "prompt": "Solve -12-9x>=-39. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "18 - 5x >= 48", "answer": "x <= -6", "id": "p0845", "prompt": "Solve 18-5x>=48. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-8 - 6x > 34", "answer": "x < -7", "id": "p0846", "prompt": "Solve -8-6x>34. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "17 - 2x > 7", "answer": "x < 5", "id": "p0847", "prompt": "Solve 17-2x>7. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "-9 - 8x < -97", "answer": "x > 11", "id": "p0848", "prompt": "Solve -9-8x<-97. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "9 - 7x <= -26", "answer": "x >= 5", "id": "p0849", "prompt": "Solve 9-7x<=-26. Show each step on its own line."}
+{"kind": "inequality", "shape": "number_minus_x", "problem": "19 - 2x <= 43", "answer": "x >= -12", "id": "p0850", "prompt": "Solve 19-2x<=43. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-5x + 1 < -49", "answer": "x > 10", "id": "p0851", "prompt": "Solve -5x+1<-49. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "9x + 5 < -94", "answer": "x < -11", "id": "p0852", "prompt": "Solve 9x+5<-94. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-7x - 12 <= 37", "answer": "x >= -7", "id": "p0853", "prompt": "Solve -7x-12<=37. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "6x + 4 >= 46", "answer": "x >= 7", "id": "p0854", "prompt": "Solve 6x+4>=46. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "4x - 1 <= -49", "answer": "x <= -12", "id": "p0855", "prompt": "Solve 4x-1<=-49. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "9x - 3 > 42", "answer": "x > 5", "id": "p0856", "prompt": "Solve 9x-3>42. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-9x + 8 >= -46", "answer": "x <= 6", "id": "p0857", "prompt": "Solve -9x+8>=-46. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-3x - 3 >= -18", "answer": "x <= 5", "id": "p0858", "prompt": "Solve -3x-3>=-18. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-4x + 9 >= -15", "answer": "x <= 6", "id": "p0859", "prompt": "Solve -4x+9>=-15. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-2x + 1 <= 5", "answer": "x >= -2", "id": "p0860", "prompt": "Solve -2x+1<=5. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "6x + 9 <= 57", "answer": "x <= 8", "id": "p0861", "prompt": "Solve 6x+9<=57. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "9x - 5 <= 85", "answer": "x <= 10", "id": "p0862", "prompt": "Solve 9x-5<=85. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "3x + 3 <= 36", "answer": "x <= 11", "id": "p0863", "prompt": "Solve 3x+3<=36. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "2x - 3 <= -9", "answer": "x <= -3", "id": "p0864", "prompt": "Solve 2x-3<=-9. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "5x + 8 < -7", "answer": "x < -3", "id": "p0865", "prompt": "Solve 5x+8<-7. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "7x - 3 >= 39", "answer": "x >= 6", "id": "p0866", "prompt": "Solve 7x-3>=39. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "2x - 4 > -12", "answer": "x > -4", "id": "p0867", "prompt": "Solve 2x-4>-12. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-4x + 11 < -5", "answer": "x > 4", "id": "p0868", "prompt": "Solve -4x+11<-5. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-7x + 7 <= -28", "answer": "x >= 5", "id": "p0869", "prompt": "Solve -7x+7<=-28. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-4x + 11 >= 27", "answer": "x <= -4", "id": "p0870", "prompt": "Solve -4x+11>=27. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-9x - 5 <= 85", "answer": "x >= -10", "id": "p0871", "prompt": "Solve -9x-5<=85. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-6x - 6 <= -36", "answer": "x >= 5", "id": "p0872", "prompt": "Solve -6x-6<=-36. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-4x - 5 >= -49", "answer": "x <= 11", "id": "p0873", "prompt": "Solve -4x-5>=-49. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-2x - 9 <= 13", "answer": "x >= -11", "id": "p0874", "prompt": "Solve -2x-9<=13. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-3x - 1 <= -13", "answer": "x >= 4", "id": "p0875", "prompt": "Solve -3x-1<=-13. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-8x - 7 < 89", "answer": "x > -12", "id": "p0876", "prompt": "Solve -8x-7<89. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-8x + 11 >= -13", "answer": "x <= 3", "id": "p0877", "prompt": "Solve -8x+11>=-13. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-3x + 8 >= 26", "answer": "x <= -6", "id": "p0878", "prompt": "Solve -3x+8>=26. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-5x + 9 > 34", "answer": "x < -5", "id": "p0879", "prompt": "Solve -5x+9>34. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-6x + 2 <= -16", "answer": "x >= 3", "id": "p0880", "prompt": "Solve -6x+2<=-16. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "4x - 2 <= -30", "answer": "x <= -7", "id": "p0881", "prompt": "Solve 4x-2<=-30. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-9x - 6 > -51", "answer": "x < 5", "id": "p0882", "prompt": "Solve -9x-6>-51. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "5x + 9 >= -11", "answer": "x >= -4", "id": "p0883", "prompt": "Solve 5x+9>=-11. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-3x + 5 <= 26", "answer": "x >= -7", "id": "p0884", "prompt": "Solve -3x+5<=26. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "8x + 2 < -6", "answer": "x < -1", "id": "p0885", "prompt": "Solve 8x+2<-6. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "3x + 6 >= 0", "answer": "x >= -2", "id": "p0886", "prompt": "Solve 3x+6>=0. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-7x - 9 > -30", "answer": "x < 3", "id": "p0887", "prompt": "Solve -7x-9>-30. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-6x - 4 >= 20", "answer": "x <= -4", "id": "p0888", "prompt": "Solve -6x-4>=20. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-7x - 10 > 25", "answer": "x < -5", "id": "p0889", "prompt": "Solve -7x-10>25. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-7x - 12 >= 37", "answer": "x <= -7", "id": "p0890", "prompt": "Solve -7x-12>=37. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "6x - 11 > -71", "answer": "x > -10", "id": "p0891", "prompt": "Solve 6x-11>-71. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "8x + 2 > 66", "answer": "x > 8", "id": "p0892", "prompt": "Solve 8x+2>66. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-3x - 8 < 19", "answer": "x > -9", "id": "p0893", "prompt": "Solve -3x-8<19. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "7x - 4 >= 31", "answer": "x >= 5", "id": "p0894", "prompt": "Solve 7x-4>=31. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-4x - 4 > -44", "answer": "x < 10", "id": "p0895", "prompt": "Solve -4x-4>-44. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-4x + 2 < -46", "answer": "x > 12", "id": "p0896", "prompt": "Solve -4x+2<-46. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-3x - 11 > -8", "answer": "x < -1", "id": "p0897", "prompt": "Solve -3x-11>-8. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-7x - 3 > -17", "answer": "x < 2", "id": "p0898", "prompt": "Solve -7x-3>-17. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "-8x - 9 <= 15", "answer": "x >= -3", "id": "p0899", "prompt": "Solve -8x-9<=15. Show each step on its own line."}
+{"kind": "inequality", "shape": "x_plus_number", "problem": "6x + 5 > 77", "answer": "x > 12", "id": "p0900", "prompt": "Solve 6x+5>77. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "8x + 3 < 3x + 53", "answer": "x < 10", "id": "p0901", "prompt": "Solve 8x+3<3x+53. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "5x - 9 < 3x - 3", "answer": "x < 3", "id": "p0902", "prompt": "Solve 5x-9<3x-3. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "9x - 2 <= 3x + 34", "answer": "x <= 6", "id": "p0903", "prompt": "Solve 9x-2<=3x+34. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "4x - 9 >= 5x - 10", "answer": "x <= 1", "id": "p0904", "prompt": "Solve 4x-9>=5x-10. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "3x - 12 < 5x - 26", "answer": "x > 7", "id": "p0905", "prompt": "Solve 3x-12<5x-26. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "4x - 4 < 9x - 9", "answer": "x > 1", "id": "p0906", "prompt": "Solve 4x-4<9x-9. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "9x + 1 > 5x - 31", "answer": "x > -8", "id": "p0907", "prompt": "Solve 9x+1>5x-31. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "7x + 5 < 6x - 1", "answer": "x < -6", "id": "p0908", "prompt": "Solve 7x+5<6x-1. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "6x + 8 <= 7x + 6", "answer": "x >= 2", "id": "p0909", "prompt": "Solve 6x+8<=7x+6. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "4x + 7 > 8x + 51", "answer": "x < -11", "id": "p0910", "prompt": "Solve 4x+7>8x+51. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "3x - 11 > 9x + 49", "answer": "x < -10", "id": "p0911", "prompt": "Solve 3x-11>9x+49. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "3x + 10 > 9x + 22", "answer": "x < -2", "id": "p0912", "prompt": "Solve 3x+10>9x+22. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "2x - 2 < 3x - 5", "answer": "x > 3", "id": "p0913", "prompt": "Solve 2x-2<3x-5. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "9x - 2 > 2x - 37", "answer": "x > -5", "id": "p0914", "prompt": "Solve 9x-2>2x-37. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "5x - 6 > 2x + 18", "answer": "x > 8", "id": "p0915", "prompt": "Solve 5x-6>2x+18. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "6x - 12 > 4x - 36", "answer": "x > -12", "id": "p0916", "prompt": "Solve 6x-12>4x-36. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "7x + 1 >= 2x - 49", "answer": "x >= -10", "id": "p0917", "prompt": "Solve 7x+1>=2x-49. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "5x - 4 <= 9x + 16", "answer": "x >= -5", "id": "p0918", "prompt": "Solve 5x-4<=9x+16. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "6x + 5 > 4x - 7", "answer": "x > -6", "id": "p0919", "prompt": "Solve 6x+5>4x-7. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "2x - 10 <= 9x - 66", "answer": "x >= 8", "id": "p0920", "prompt": "Solve 2x-10<=9x-66. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "4x + 5 <= 7x - 4", "answer": "x >= 3", "id": "p0921", "prompt": "Solve 4x+5<=7x-4. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "7x + 4 >= 9x - 12", "answer": "x <= 8", "id": "p0922", "prompt": "Solve 7x+4>=9x-12. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "5x - 7 >= 8x + 29", "answer": "x <= -12", "id": "p0923", "prompt": "Solve 5x-7>=8x+29. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "2x + 12 < 4x + 16", "answer": "x > -2", "id": "p0924", "prompt": "Solve 2x+12<4x+16. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "8x + 3 <= 3x + 63", "answer": "x <= 12", "id": "p0925", "prompt": "Solve 8x+3<=3x+63. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "8x - 5 > 7x - 12", "answer": "x > -7", "id": "p0926", "prompt": "Solve 8x-5>7x-12. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "8x + 9 < 3x + 54", "answer": "x < 9", "id": "p0927", "prompt": "Solve 8x+9<3x+54. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "6x + 8 < 4x + 12", "answer": "x < 2", "id": "p0928", "prompt": "Solve 6x+8<4x+12. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "7x - 4 < 6x + 3", "answer": "x < 7", "id": "p0929", "prompt": "Solve 7x-4<6x+3. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "8x - 5 < 3x + 45", "answer": "x < 10", "id": "p0930", "prompt": "Solve 8x-5<3x+45. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "9x + 12 >= 2x - 58", "answer": "x >= -10", "id": "p0931", "prompt": "Solve 9x+12>=2x-58. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "4x - 3 > 8x - 15", "answer": "x < 3", "id": "p0932", "prompt": "Solve 4x-3>8x-15. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "8x + 9 < 6x + 13", "answer": "x < 2", "id": "p0933", "prompt": "Solve 8x+9<6x+13. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "4x - 11 >= 7x - 5", "answer": "x <= -2", "id": "p0934", "prompt": "Solve 4x-11>=7x-5. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "9x + 9 <= 6x - 15", "answer": "x <= -8", "id": "p0935", "prompt": "Solve 9x+9<=6x-15. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "5x + 12 >= 2x + 36", "answer": "x >= 8", "id": "p0936", "prompt": "Solve 5x+12>=2x+36. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "3x + 9 >= 8x + 44", "answer": "x <= -7", "id": "p0937", "prompt": "Solve 3x+9>=8x+44. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "3x + 9 >= 6x + 36", "answer": "x <= -9", "id": "p0938", "prompt": "Solve 3x+9>=6x+36. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "9x - 2 >= 8x + 8", "answer": "x >= 10", "id": "p0939", "prompt": "Solve 9x-2>=8x+8. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "9x - 5 > 6x - 8", "answer": "x > -1", "id": "p0940", "prompt": "Solve 9x-5>6x-8. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "7x + 2 < 2x - 53", "answer": "x < -11", "id": "p0941", "prompt": "Solve 7x+2<2x-53. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "2x + 8 > 3x + 10", "answer": "x < -2", "id": "p0942", "prompt": "Solve 2x+8>3x+10. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "5x - 3 < 8x - 12", "answer": "x > 3", "id": "p0943", "prompt": "Solve 5x-3<8x-12. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "8x + 2 <= 6x + 16", "answer": "x <= 7", "id": "p0944", "prompt": "Solve 8x+2<=6x+16. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "3x - 11 <= 4x - 14", "answer": "x >= 3", "id": "p0945", "prompt": "Solve 3x-11<=4x-14. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "4x - 8 < 3x - 17", "answer": "x < -9", "id": "p0946", "prompt": "Solve 4x-8<3x-17. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "3x + 10 < 6x - 2", "answer": "x > 4", "id": "p0947", "prompt": "Solve 3x+10<6x-2. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "7x + 10 >= 6x + 7", "answer": "x >= -3", "id": "p0948", "prompt": "Solve 7x+10>=6x+7. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "4x - 2 >= 3x - 8", "answer": "x >= -6", "id": "p0949", "prompt": "Solve 4x-2>=3x-8. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_both_sides", "problem": "5x - 10 <= 7x + 4", "answer": "x >= -7", "id": "p0950", "prompt": "Solve 5x-10<=7x+4. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "19 - 6(x - 8) < 43", "answer": "x > 4", "id": "p0951", "prompt": "Solve 19-6(x-8)<43. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "3 - 2(x - 2) > 1", "answer": "x < 3", "id": "p0952", "prompt": "Solve 3-2(x-2)>1. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "14 - 8(x + 4) > -98", "answer": "x < 10", "id": "p0953", "prompt": "Solve 14-8(x+4)>-98. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "14 - 6(x - 9) > 8", "answer": "x < 10", "id": "p0954", "prompt": "Solve 14-6(x-9)>8. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "11 - 8(x + 6) >= -117", "answer": "x <= 10", "id": "p0955", "prompt": "Solve 11-8(x+6)>=-117. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "5 - 7(x + 5) <= 12", "answer": "x >= -6", "id": "p0956", "prompt": "Solve 5-7(x+5)<=12. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "2 - 5(x + 2) >= 27", "answer": "x <= -7", "id": "p0957", "prompt": "Solve 2-5(x+2)>=27. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "3 - 6(x - 3) < -27", "answer": "x > 8", "id": "p0958", "prompt": "Solve 3-6(x-3)<-27. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "17 - 2(x + 4) <= -3", "answer": "x >= 6", "id": "p0959", "prompt": "Solve 17-2(x+4)<=-3. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "9 - 6(x + 6) <= 45", "answer": "x >= -12", "id": "p0960", "prompt": "Solve 9-6(x+6)<=45. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "12 - 5(x + 4) >= 47", "answer": "x <= -11", "id": "p0961", "prompt": "Solve 12-5(x+4)>=47. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "18 - 2(x + 6) > 26", "answer": "x < -10", "id": "p0962", "prompt": "Solve 18-2(x+6)>26. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "17 - 7(x + 5) < 59", "answer": "x > -11", "id": "p0963", "prompt": "Solve 17-7(x+5)<59. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "14 - 3(x - 6) > -4", "answer": "x < 12", "id": "p0964", "prompt": "Solve 14-3(x-6)>-4. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "10 - 5(x - 9) > 45", "answer": "x < 2", "id": "p0965", "prompt": "Solve 10-5(x-9)>45. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "8 - 2(x + 7) < -18", "answer": "x > 6", "id": "p0966", "prompt": "Solve 8-2(x+7)<-18. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "13 - 9(x + 3) <= -122", "answer": "x >= 12", "id": "p0967", "prompt": "Solve 13-9(x+3)<=-122. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "7 - 9(x + 3) >= 7", "answer": "x <= -3", "id": "p0968", "prompt": "Solve 7-9(x+3)>=7. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "13 - 3(x - 9) >= 16", "answer": "x <= 8", "id": "p0969", "prompt": "Solve 13-3(x-9)>=16. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "20 - 6(x + 2) < -34", "answer": "x > 7", "id": "p0970", "prompt": "Solve 20-6(x+2)<-34. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "13 - 3(x + 7) >= -38", "answer": "x <= 10", "id": "p0971", "prompt": "Solve 13-3(x+7)>=-38. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "13 - 7(x + 4) < 13", "answer": "x > -4", "id": "p0972", "prompt": "Solve 13-7(x+4)<13. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "15 - 9(x - 6) >= 114", "answer": "x <= -5", "id": "p0973", "prompt": "Solve 15-9(x-6)>=114. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "8 - 9(x + 5) < -28", "answer": "x > -1", "id": "p0974", "prompt": "Solve 8-9(x+5)<-28. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "15 - 5(x - 4) <= -15", "answer": "x >= 10", "id": "p0975", "prompt": "Solve 15-5(x-4)<=-15. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "1 - 7(x - 2) < -13", "answer": "x > 4", "id": "p0976", "prompt": "Solve 1-7(x-2)<-13. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "18 - 8(x + 9) <= -38", "answer": "x >= -2", "id": "p0977", "prompt": "Solve 18-8(x+9)<=-38. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "11 - 5(x + 1) <= 61", "answer": "x >= -11", "id": "p0978", "prompt": "Solve 11-5(x+1)<=61. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "2 - 3(x + 4) > 11", "answer": "x < -7", "id": "p0979", "prompt": "Solve 2-3(x+4)>11. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "12 - 9(x + 4) < -78", "answer": "x > 6", "id": "p0980", "prompt": "Solve 12-9(x+4)<-78. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "10 - 8(x + 4) < -30", "answer": "x > 1", "id": "p0981", "prompt": "Solve 10-8(x+4)<-30. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "7 - 8(x + 4) > 47", "answer": "x < -9", "id": "p0982", "prompt": "Solve 7-8(x+4)>47. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "13 - 5(x - 1) <= -22", "answer": "x >= 8", "id": "p0983", "prompt": "Solve 13-5(x-1)<=-22. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "12 - 9(x + 5) >= 75", "answer": "x <= -12", "id": "p0984", "prompt": "Solve 12-9(x+5)>=75. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "20 - 9(x + 3) > -34", "answer": "x < 3", "id": "p0985", "prompt": "Solve 20-9(x+3)>-34. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "18 - 3(x + 2) >= -15", "answer": "x <= 9", "id": "p0986", "prompt": "Solve 18-3(x+2)>=-15. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "3 - 2(x - 5) > -3", "answer": "x < 8", "id": "p0987", "prompt": "Solve 3-2(x-5)>-3. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "19 - 9(x + 9) > -44", "answer": "x < -2", "id": "p0988", "prompt": "Solve 19-9(x+9)>-44. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "4 - 2(x - 8) >= -2", "answer": "x <= 11", "id": "p0989", "prompt": "Solve 4-2(x-8)>=-2. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "6 - 8(x + 3) > 38", "answer": "x < -7", "id": "p0990", "prompt": "Solve 6-8(x+3)>38. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "4 - 3(x + 4) <= 16", "answer": "x >= -8", "id": "p0991", "prompt": "Solve 4-3(x+4)<=16. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "1 - 9(x + 6) <= 19", "answer": "x >= -8", "id": "p0992", "prompt": "Solve 1-9(x+6)<=19. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "9 - 3(x - 7) <= 0", "answer": "x >= 10", "id": "p0993", "prompt": "Solve 9-3(x-7)<=0. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "6 - 7(x - 5) < 76", "answer": "x > -5", "id": "p0994", "prompt": "Solve 6-7(x-5)<76. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "20 - 2(x + 6) < -8", "answer": "x > 8", "id": "p0995", "prompt": "Solve 20-2(x+6)<-8. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "11 - 7(x + 6) <= -24", "answer": "x >= -1", "id": "p0996", "prompt": "Solve 11-7(x+6)<=-24. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "4 - 3(x + 4) < -23", "answer": "x > 5", "id": "p0997", "prompt": "Solve 4-3(x+4)<-23. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "10 - 4(x - 3) >= -22", "answer": "x <= 11", "id": "p0998", "prompt": "Solve 10-4(x-3)>=-22. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "20 - 3(x - 1) > 41", "answer": "x < -6", "id": "p0999", "prompt": "Solve 20-3(x-1)>41. Show each step on its own line."}
+{"kind": "inequality", "shape": "inequality_bracket", "problem": "8 - 9(x - 8) < 53", "answer": "x > 3", "id": "p1000", "prompt": "Solve 8-9(x-8)<53. Show each step on its own line."}
