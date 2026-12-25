@@ -40,7 +40,7 @@ SLIPS = {
     "lost-solution": ("Divided by x and lost a solution", "page"),
     "lost-negative-root": ("Lost the negative square root", "sheet"),
     "sign-in-bracket": ("Another sign slip when multiplying out", None),
-    "sign-when-moving": ("Sign slip when moving a term", None),
+    "sign-when-moving": ("A minus sign lost or gained when moving a term or dividing", None),
     "flipped-for-nothing": ("Inequality sign flipped with no reason", None),
     "wrong-factors": ("Wrong factors", None),
     "arithmetic": ("Arithmetic", None),
@@ -94,10 +94,13 @@ def name_slip(prev, cur):
                 lead_p, lead_c = Poly(p, X).coeff_monomial(X), Poly(c, X).coeff_monomial(X)
                 return "inequality-not-flipped" if lead_p * lead_c < 0 and prel == crel else "flipped-for-nothing"
         if Poly(p, X).degree() == 2:
-            if before is not None and after is not None and after.is_subset(before):
+            if before is not None and after is not None and after.is_subset(before) and Poly(c, X).degree() == 1:
                 return "lost-negative-root" if re.search(r"\^2$", pl) and "x" not in pr else "lost-solution"
-            if re.search(r"\)\s*\(|\)\^2$", cl) and before is not None and after is not None:
-                return "factor-signs-swapped" if {-v for v in before} == set(after) else "wrong-factors"
+            if before is not None and after is not None and before.is_FiniteSet and after.is_FiniteSet:
+                if {-v for v in before} == set(after):
+                    return "factor-signs-swapped"
+                if re.search(r"\)\s*\(", cl) or Poly(expand(parse_side(cl)), X).degree() == 2 and "(" not in prev and "(" in cl:
+                    return "wrong-factors"
         for slip, wrong in wrong_moves(prev, p):
             if fits(wrong, c):
                 return slip
@@ -153,6 +156,10 @@ def wrong_moves(prev, p):
             q = Poly(parse_side(inside), X)
             middle = 2 * q.coeff_monomial(X) * q.coeff_monomial(1) * X
             moves.append(("square-of-sum", p - way * (-1 if sign == "-" else 1) * middle))
+    for side, way in ((left, 1), (right, -1)):  # the minus in front of the whole bracket is lost
+        for sign, num, inside in BRACKET.findall(side):
+            if sign == "-":
+                moves.append(("sign-when-moving", p + way * 2 * (int(num) if num else 1) * expand(parse_side(inside))))
     if "(" not in prev:
         for side in (left, right):
             for t in expand(parse_side(side)).as_ordered_terms():
@@ -181,7 +188,9 @@ def side_sum(cur, prev, right):
 
 def one_case(cur, now, quadratic):
     s = sols(cur)
-    return bool(quadratic and " or " not in cur and s is not None and now is not None and s.is_FiniteSet and now.is_FiniteSet
+    if not quadratic or " or " in cur or s is None or Poly(net(cur), X).degree() != 1:
+        return False
+    return bool(now is not None and s.is_FiniteSet and now.is_FiniteSet
                 and len(now) > 1 and 0 < len(s) < len(now) and s.is_subset(now))
 
 

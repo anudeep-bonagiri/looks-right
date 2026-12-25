@@ -101,3 +101,21 @@ def test_hidden_thinking_is_left_out():
     assert visible("<|channel|>analysis<|message|>hm x = 9<|end|><|start|>assistant<|channel|>final<|message|>x = 7<|return|>") == "x = 7"
     assert visible("<|channel|>analysis<|message|>hm x = 9") is None
     assert visible("<think>x = 9</think>\n\nx = 7<|im_end|>") == "x = 7"
+
+
+def test_a_step_that_substitutes_is_not_a_check():
+    text = "Step 1: Expand\n(x - 3)\u00b2 = x\u00b2 - 6x + 9\n\nStep 2: Substitute back into the equation\nx\u00b2 - 6x + 9 - x\u00b2 = -9\n\nx = (-18) / (-6)\nx = 3\n\nCheck: with x = 5 it fails"
+    got = read(text)
+    assert got["final"] == "x = 3"
+    assert "x = 5" not in got["lines"]
+
+
+def test_a_root_that_is_not_whole_leaves_the_line_unread():
+    assert read(r"$\sqrt{(x-8)^2} = \pm\sqrt{36}$")["lines"] == []
+    assert read(r"$x - 8 = \pm\sqrt{36}$")["lines"] == ["x - 8 = 6 or x - 8 = -6"]
+
+
+def test_decimals_and_loose_brackets():
+    assert read("x = -4.5")["final"] == "x = -9/2"
+    assert read("(6x^2 - 54x = 0)")["lines"] == ["6x^2 - 54x = 0"]
+    assert read("x+9)^2=144")["lines"] == []

@@ -14,23 +14,23 @@ import subprocess
 import sys
 import time
 
-# name, model on Hugging Face, sampling settings when the model's files carry none
+# name, model on Hugging Face, GB it takes on the card, sampling settings when the model's files carry none
 MODELS = [
-    ("qwen3.5-2b", "Qwen/Qwen3.5-2B", dict(temperature=1.0, top_p=1.0, top_k=20, presence_penalty=2.0)),  # from its model card
-    ("qwen3-4b", "Qwen/Qwen3-4B-Instruct-2507", None),
-    ("gpt-oss-20b", "openai/gpt-oss-20b", None),
-    ("gemma-4-31b", "google/gemma-4-31B-it-qat-w4a16-ct", None),  # Google's own 4-bit copy: the full one does not fit
+    ("qwen3.5-2b", "Qwen/Qwen3.5-2B", 11, dict(temperature=1.0, top_p=1.0, top_k=20, presence_penalty=2.0)),  # from its model card
+    ("qwen3-4b", "Qwen/Qwen3-4B-Instruct-2507", 15, None),
+    ("gpt-oss-20b", "openai/gpt-oss-20b", 21, None),
+    ("gemma-4-31b", "google/gemma-4-31B-it-qat-w4a16-ct", 28, None),  # Google's own 4-bit copy: the full one does not fit
 ]
 MAX_TOKENS = 8192
-SHARE = 0.40  # of an 80 GB card: at most 32 GB, other jobs run beside this one
+KV_BYTES = 5 * 1024 ** 3  # room for the text being written, set by hand because other jobs share the card
 
 
 def ask(name, problems_path, out_dir):
     from vllm import LLM, SamplingParams
 
-    repo, card = next((m[1], m[2]) for m in MODELS if m[0] == name)
+    repo, card = next((m[1], m[3]) for m in MODELS if m[0] == name)
     rows = [json.loads(line) for line in open(problems_path)]
-    llm = LLM(repo, gpu_memory_utilization=SHARE, max_model_len=12288, seed=1, limit_mm_per_prompt={"image": 0} if "gemma" in name or "3.5" in name else None)
+    llm = LLM(repo, gpu_memory_utilization=0.25, kv_cache_memory_bytes=KV_BYTES, max_model_len=10240, enforce_eager=True, seed=1, limit_mm_per_prompt={"image": 0} if "gemma" in name or "3.5" in name else None)
     shipped = SamplingParams(**card) if card else llm.get_default_sampling_params()
     steady = SamplingParams(temperature=0)
     chats = [[{"role": "user", "content": r["prompt"]}] for r in rows]
@@ -48,17 +48,27 @@ def ask(name, problems_path, out_dir):
         print("DONE %s %s: %d answers, %.0f s, %s" % (name, setting, len(outs), time.time() - start, params), flush=True)
 
 
+def free_gb():
+    out = subprocess.run(["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"], capture_output=True, text=True).stdout
+    return int(out.split()[0]) / 1024
+
+
 def main():
     problems, out_dir = sys.argv[1], sys.argv[2]
     os.makedirs(out_dir, exist_ok=True)
     if "--only" in sys.argv:
         return ask(sys.argv[sys.argv.index("--only") + 1], problems, out_dir)
-    failed = []
-    for name, _, _ in MODELS:  # one process a model, so its memory is given back
-        if subprocess.run([sys.executable, __file__, problems, out_dir, "--only", name]).returncode:
-            failed.append(name)
-    print("failed:", failed or "none")
-    sys.exit(bool(failed))
+    left = [m for m in MODELS if not os.path.exists(os.path.join(out_dir, m[0] + ".steady.jsonl"))]
+    for _ in range(12):  # another job may take the memory first: go round again
+        for m in list(left):  # one process a model, so its memory is given back
+            while free_gb() < m[2] + 3:
+                time.sleep(15)
+            if subprocess.run([sys.executable, __file__, problems, out_dir, "--only", m[0]]).returncode == 0:
+                left.remove(m)
+        if not left:
+            break
+    print("not run:", [m[0] for m in left] or "none")
+    sys.exit(bool(left))
 
 
 if __name__ == "__main__":
