@@ -108,7 +108,7 @@
    "fix": "(x - 2)(x - 3) = 0",
    "slip": "wrong-factors",
    "slip_label": "Wrong factors",
-   "why": "-1 and -6 add to -7, so the middle term would be -7x, not -5x.",
+   "why": "-1 and -6 add to -7, not -5.",
    "right_answer": "x = 2 or x = 3",
    "fixed_lines": [
     {"math": "(x - 2)(x - 3) = 0"},
@@ -131,7 +131,7 @@
    "fix": "x^2 + 6x + 9 - x^2 + 2x - 1",
    "slip": "minus-before-bracket",
    "slip_label": "Minus in front of a bracket",
-   "why": "The minus changes both -2x and 1, so they become 2x and -1.",
+   "why": "The minus changes both: -2x to 2x, 1 to -1.",
    "right_answer": "8x + 8",
    "fixed_lines": [
     {"math": "x^2 + 6x + 9 - x^2 + 2x - 1"},
@@ -220,7 +220,7 @@
    "fix": "3(x - 2)(x + 2)",
    "slip": "wrong-factors",
    "slip_label": "Wrong factors",
-   "why": "4 is 2 squared, so the brackets have 2 in them, not 4.",
+   "why": "4 is 2 squared, so the brackets need 2, not 4.",
    "right_answer": "3(x - 2)(x + 2)",
    "fixed_lines": [
     {"math": "3(x - 2)(x + 2)"}
@@ -315,7 +315,7 @@
    "fix": "-4 + 25 = 3x",
    "slip": "sign-when-moving",
    "slip_label": "Minus sign gained",
-   "why": "Adding 3x to both sides leaves 3x on the right, not -3x.",
+   "why": "3x added on the right is 3x, not -3x.",
    "right_answer": "x = 7",
    "fixed_lines": [
     {"math": "-4 + 25 = 3x"},
@@ -340,7 +340,7 @@
    "fix": "-3 > 4x - 15",
    "slip": "sign-when-moving",
    "slip_label": "Minus sign gained",
-   "why": "Adding 4x to both sides leaves 4x on the right, not -4x.",
+   "why": "4x added on the right is 4x, not -4x.",
    "right_answer": "x < 3",
    "fixed_lines": [
     {"math": "-3 > 4x - 15"},
@@ -365,7 +365,7 @@
    "fix": "-6(x - 2) = 19 - 1",
    "slip": "sign-when-moving",
    "slip_label": "Minus sign lost",
-   "why": "It is minus 6 times the bracket. The minus sign was lost.",
+   "why": "It is -6 times the bracket, not 6.",
    "right_answer": "x = -1",
    "fixed_lines": [
     {"math": "-6(x - 2) = 19 - 1"},
@@ -514,7 +514,7 @@
    "fix": "13 + 9 - 3x = 25",
    "slip": "one-side-only",
    "slip_label": "Changed one side only",
-   "why": "Removing the bracket changes nothing on the right, so 25 stays 25.",
+   "why": "The right side does not change. It stays 25.",
    "right_answer": "x = -1",
    "fixed_lines": [
     {"math": "13 + 9 - 3x = 25"},
@@ -540,7 +540,7 @@
    "fix": "13 - 2x - 2 = 27",
    "slip": "one-side-only",
    "slip_label": "Changed one side only",
-   "why": "Removing the bracket changes nothing on the right, so 27 stays 27.",
+   "why": "The right side does not change. It stays 27.",
    "right_answer": "x = -8",
    "fixed_lines": [
     {"math": "13 - 2x - 2 = 27"},
@@ -591,7 +591,7 @@
    "fix": "1 - 2x = -15 + 4",
    "slip": "minus-before-bracket",
    "slip_label": "Minus in front of a bracket",
-   "why": "The minus makes the 4 a -4 on the left. Clearing it adds 4 to the right.",
+   "why": "To clear the -4, add 4 to both sides.",
    "right_answer": "x = 6",
    "fixed_lines": [
     {"math": "1 - 2x = -15 + 4"},
@@ -617,7 +617,7 @@
    "fix": "3 = 4x - 5",
    "slip": "sign-when-moving",
    "slip_label": "Minus sign gained",
-   "why": "Adding 4x to both sides leaves 4x on the right, not -4x.",
+   "why": "4x added on the right is 4x, not -4x.",
    "right_answer": "x = 2",
    "fixed_lines": [
     {"math": "3 = 4x - 5"},
@@ -632,7 +632,7 @@
    "wrong": true,
    "lines": [
     {"math": "3(x + 6) = 7x + 54", "note": "The problem"},
-    {"math": "3x - 7x + 6 = 54", "note": "Multiply out the bracket, then subtract 7x from both sides"},
+    {"math": "3x - 7x + 6 = 54", "note": "Multiply out, then subtract 7x from both sides"},
     {"math": "-4x + 6 = 54", "note": "Collect like terms"},
     {"math": "-4x = 48", "note": "Subtract 6 from both sides"},
     {"math": "x = -12", "note": "Divide both sides by -4"}
@@ -788,7 +788,7 @@
    "fix": "10x - 2x - 8 = -72",
    "slip": "arithmetic",
    "slip_label": "Changed one side only",
-   "why": "Nothing was added on the left, so the right side stays -72.",
+   "why": "The right side does not change. It stays -72.",
    "right_answer": "x = -8",
    "fixed_lines": [
     {"math": "10x - 2x - 8 = -72"},
@@ -998,7 +998,7 @@
    "fix": "(x + 8)(x + 1) = 0",
    "slip": "wrong-factors",
    "slip_label": "Wrong factors",
-   "why": "4 + 2 is 6, so the middle term would be 6x, not 9x.",
+   "why": "4 + 2 is 6, so that makes 6x, not 9x.",
    "right_answer": "x = -8 or x = -1",
    "fixed_lines": [
     {"math": "(x + 8)(x + 1) = 0"},
@@ -1020,7 +1020,7 @@
    "fix": "(x + 3)(x - 6) = 0",
    "slip": "factor-signs-swapped",
    "slip_label": "Signs swapped when factoring",
-   "why": "(x - 3)(x + 6) multiplies out to x^2 + 3x - 18, not x^2 - 3x - 18.",
+   "why": "Multiplied out, the middle term is 3x, not -3x.",
    "right_answer": "x = -3 or x = 6",
    "fixed_lines": [
     {"math": "(x + 3)(x - 6) = 0"},
@@ -1042,7 +1042,7 @@
    "fix": "(x - 3)(x + 4) = 0",
    "slip": "factor-signs-swapped",
    "slip_label": "Signs swapped when factoring",
-   "why": "(x + 3)(x - 4) multiplies out to x^2 - x - 12, not x^2 + x - 12.",
+   "why": "Multiplied out, the middle term is -x, not x.",
    "right_answer": "x = 3 or x = -4",
    "fixed_lines": [
     {"math": "(x - 3)(x + 4) = 0"},
@@ -1124,7 +1124,7 @@
    "lines": [
     {"math": "6x^2 + x = 19x", "note": "The problem"},
     {"math": "6x^2 = 19x - x", "note": "Subtract x from both sides"},
-    {"math": "6x^2 + 18x = 0", "note": "Collect like terms, then subtract 18x from both sides"},
+    {"math": "6x^2 + 18x = 0", "note": "Subtract 18x from both sides"},
     {"math": "6x(x + 3) = 0", "note": "Take out the common factor 6x"},
     {"math": "x = 0 or x = -3", "note": "Set each part to zero"}
    ],
@@ -1132,7 +1132,7 @@
    "fix": "6x^2 - 18x = 0",
    "slip": "sign-when-moving",
    "slip_label": "Minus sign lost",
-   "why": "Subtracting 18x from both sides leaves -18x on the left.",
+   "why": "18x moves to the left as -18x.",
    "right_answer": "x = 0 or x = 3",
    "fixed_lines": [
     {"math": "6x^2 - 18x = 0"},
@@ -1156,7 +1156,7 @@
    "fix": "-6x > -23 + 11",
    "slip": "sign-when-moving",
    "slip_label": "Minus sign lost",
-   "why": "Adding 11 clears the -11. The minus in front of 6x stays.",
+   "why": "Only the -11 moves. -6x keeps its minus.",
    "right_answer": "x < 2",
    "fixed_lines": [
     {"math": "-6x > -23 + 11"},
@@ -1180,7 +1180,7 @@
    "fix": "x < 10",
    "slip": "inequality-not-flipped",
    "slip_label": "Inequality sign not flipped",
-   "why": "Dividing both sides by a negative number turns the sign around.",
+   "why": "Dividing by a negative turns the sign around.",
    "right_answer": "x < 10",
    "fixed_lines": [
     {"math": "x < 10"}
@@ -1201,7 +1201,7 @@
    "fix": "x > -9",
    "slip": "inequality-not-flipped",
    "slip_label": "Inequality sign not flipped",
-   "why": "Dividing both sides by a negative number turns the sign around.",
+   "why": "Dividing by a negative turns the sign around.",
    "right_answer": "x > -9",
    "fixed_lines": [
     {"math": "x > -9"}
@@ -1223,7 +1223,7 @@
    "fix": "7x > -35",
    "slip": "flipped-for-nothing",
    "slip_label": "Sign flipped for no reason",
-   "why": "The sign only turns when you multiply or divide by a negative number.",
+   "why": "Adding or subtracting never turns the sign.",
    "right_answer": "x > -5",
    "fixed_lines": [
     {"math": "7x > -35"},
@@ -1247,7 +1247,7 @@
    "fix": "2x > 3x + 10 - 8",
    "slip": "flipped-for-nothing",
    "slip_label": "Sign flipped for no reason",
-   "why": "The sign only turns when you multiply or divide by a negative number.",
+   "why": "Adding or subtracting never turns the sign.",
    "right_answer": "x < -2",
    "fixed_lines": [
     {"math": "2x > 3x + 10 - 8"},
@@ -1297,7 +1297,7 @@
    "fix": "8 - 9x + 72 < 53",
    "slip": "one-side-only",
    "slip_label": "Changed one side only",
-   "why": "Multiplying out changes nothing on the right, so 53 stays 53.",
+   "why": "The right side does not change. It stays 53.",
    "right_answer": "x > 3",
    "fixed_lines": [
     {"math": "8 - 9x + 72 < 53"},
@@ -1345,7 +1345,7 @@
    "fix": "3 > 6x - 27",
    "slip": "sign-when-moving",
    "slip_label": "Minus sign gained",
-   "why": "Adding 6x to both sides leaves 6x on the right, not -6x.",
+   "why": "6x added on the right is 6x, not -6x.",
    "right_answer": "x < 5",
    "fixed_lines": [
     {"math": "3 > 6x - 27"},
@@ -1370,7 +1370,7 @@
    "fix": "2x - 3 + 9 <= -9 + 9",
    "slip": "flipped-for-nothing",
    "slip_label": "Sign flipped for no reason",
-   "why": "The sign only turns when you multiply or divide by a negative number.",
+   "why": "Adding or subtracting never turns the sign.",
    "right_answer": "x <= -3",
    "fixed_lines": [
     {"math": "2x - 3 + 9 <= -9 + 9"},

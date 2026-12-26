@@ -1,5 +1,5 @@
 """The page works out what you get when an answer is put back into line 1 (src/check.js).
-SymPy works out the same numbers here, for all 22 solutions and all 9 corrected ones."""
+SymPy works out the same numbers here, for all 134 solutions, paper sheet included, and every corrected one."""
 import json
 import os
 import re
@@ -11,26 +11,40 @@ from sympy import S, simplify
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from checker import X, parse_side, solution_set  # noqa: E402
+from checker import X, parse_side, right_version, solution_set  # noqa: E402
 
-ITEMS = {i["id"]: i for name in ("bank", "sheet")
-         for i in json.load(open(os.path.join(ROOT, "src", "data", name + ".json")))}
 ASK_THE_PAGE = """
 import fs from 'node:fs'
+import { solutions } from './src/bank.js'
 import { putBack, putFixBack } from './src/check.js'
-const items = ['bank', 'sheet'].flatMap((n) => JSON.parse(fs.readFileSync(`src/data/${n}.json`, 'utf8')))
-console.log(JSON.stringify(items.flatMap((i) => [
+const items = [...solutions, ...JSON.parse(fs.readFileSync('src/data/sheet.json', 'utf8'))]
+console.log(JSON.stringify({ items, page: items.flatMap((i) => [
   { id: i.id, fixed: false, ...putBack(i) },
   ...(i.wrong ? [{ id: i.id, fixed: true, ...putFixBack(i) }] : []),
-])))
+]) }))
 """
-PAGE = json.loads(subprocess.run(["node", "--input-type=module", "-e", ASK_THE_PAGE],
+SHEET = json.load(open(os.path.join(ROOT, "src", "data", "sheet.json")))
+ASKED = json.loads(subprocess.run(["node", "--input-type=module", "-e", ASK_THE_PAGE],
                                  cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 
 
+ITEMS, PAGE = {i["id"]: i for i in ASKED["items"]}, ASKED["page"]
+
+
 def test_covers_every_solution():
-    assert len(ITEMS) == 22
-    assert len(PAGE) == 22 + 9
+    wrong = [i for i in ITEMS.values() if i["wrong"]]
+    assert len(ITEMS) == 128 + len(SHEET)
+    assert len(PAGE) == len(ITEMS) + len(wrong)
+
+
+def test_the_page_builds_the_right_versions_the_way_the_checker_does():
+    built = 0
+    for item in ITEMS.values():
+        if item["wrong"] and item["id"] + "r" in ITEMS:
+            page = {k: v for k, v in ITEMS[item["id"] + "r"].items() if k != "problem"}
+            assert page == right_version(item, item["id"] + "r")
+            built += 1
+    assert built == 54
 
 
 @pytest.mark.parametrize("t", PAGE, ids=lambda t: t["id"] + ("-fixed" if t["fixed"] else ""))

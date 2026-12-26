@@ -92,7 +92,7 @@ export function tells(bank = problems) {
   return { right, of: rows.length, percent: (100 * right) / rows.length }
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const N = 200000
   const line = (name, shares) => console.log(name.padEnd(44) + shares.map((s) => `${s.toFixed(1)}%`.padStart(8)).join(''))
   console.log(`Test 1, counting. ${N} sittings each way. How often the best counter calls the next solution in part two`)
