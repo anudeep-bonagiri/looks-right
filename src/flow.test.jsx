@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import App from './App.jsx'
 import bank from './data/bank.json'
+import { byId, problems, solutions } from './bank.js'
 import { pretty } from './math.js'
 
 window.scrollTo = vi.fn()
@@ -41,6 +42,19 @@ const teach = () => {
 const partOne = (name) => {
   for (let i = 0; i < 5; i++) click(name)
 }
+const NEXT_ONE = /^Show the (other|next|last) one$/
+// through the reveal, however many were wrong
+const allTaught = () => {
+  let taught = 1
+  teach()
+  for (; said(NEXT_ONE); taught++) {
+    click(NEXT_ONE)
+    teach()
+  }
+  return taught
+}
+const kept = () => JSON.parse(window.sessionStorage.getItem('looks-right'))
+const wrongIn = (part) => kept()[part].filter((id) => byId[id].wrong).length
 
 describe('a full sitting, clicked through', () => {
   it('a guesser: accepts everything, then taps line 2 every time, and is not told it went well', () => {
@@ -97,19 +111,49 @@ describe('a full sitting, clicked through', () => {
 
   it('"Not yet" to everything is not counted as accepting', () => {
     open('/')
+    const [one, two] = [wrongIn('part1'), wrongIn('part2')]
     partOne('Not yet')
-    expect(screen.getByText('Two of those were wrong. You said \u201cNot yet\u201d to both.')).toBeTruthy()
-    teach()
-    click('Show the other one')
-    teach()
+    expect(page()).toContain('You said \u201cNot yet\u201d to')
+    expect(allTaught()).toBe(one)
     click('Start part two')
     for (let i = 1; i <= 5; i++) {
       click('All correct')
       if (said(PUT)) teach()
       click(i < 5 ? 'Next' : 'See my result')
     }
-    expect(screen.getByText('2 of 4')).toBeTruthy()
-    expect(page()).toContain('you accepted 0 of 2 wrong ones and said \u201cNot yet\u201d to 2.')
+    expect(screen.getByText(`${two} of ${one + two}`)).toBeTruthy()
+    expect(page()).toMatch(new RegExp(`you accepted 0 of ${one} wrong ones? and said \u201cNot yet\u201d to ${one}\\.`))
+  })
+
+  it('any number wrong, from one to five in part one and none to five in part two: every sitting ends in a result', () => {
+    const met = { part1: new Set(), part2: new Set() }
+    const full = () => met.part1.size === 5 && met.part2.size === 6
+    for (let seed = 100; !full() && seed < 400; seed++) {
+      window.sessionStorage.clear()
+      open(`/?seed=${seed}`)
+      const [one, two] = [wrongIn('part1'), wrongIn('part2')]
+      if (met.part1.has(one) && met.part2.has(two)) {
+        cleanup()
+        continue
+      }
+      met.part1.add(one)
+      met.part2.add(two)
+      partOne('I could do this')
+      expect(allTaught()).toBe(one)
+      expect(page()).toContain('In the next five, any number can be wrong, even none.')
+      click('Start part two')
+      for (let i = 1; i <= 5; i++) {
+        click('All correct')
+        if (said(PUT)) teach()
+        click(i < 5 ? 'Next' : 'See my result')
+      }
+      expect(screen.getByText(`${one + two} of ${one + two}`)).toBeTruthy()
+      if (two === 0) expect(page()).toContain('Once you knew, none of the five were wrong, and you doubted none of them.')
+      if (two === 5) expect(page()).toContain('Once you knew, all five were wrong, and you found the wrong line in 0.')
+      expect(page()).not.toMatch(/of 0\b/)
+      cleanup()
+    }
+    expect(full()).toBe(true)
   })
 })
 
@@ -132,24 +176,25 @@ describe('putting the answer back', () => {
 
   it('every wrong solution in the bank ends on its corrected lines, which the script has checked', () => {
     const met = new Set()
-    for (let seed = 1; met.size < 6 && seed < 60; seed++) {
+    const strip = (t) => t.replace(/^= /, '')
+    for (let seed = 1; met.size < 64 && seed < 400; seed++) {
       window.sessionStorage.clear()
       open(`/?seed=${seed}`)
-      partOne('I could do this')
-      for (const go of ['Show the other one', 'Start part two']) {
-        const item = bank.find((i) => pretty(i.lines[0].math) === linesHere()[0])
-        const seen = teach()
-        expect(seen).not.toBe('')
-        const strip = (t) => t.replace(/^= /, '')
-        expect(linesHere().map(strip)).toEqual(
-          [...item.lines.slice(0, item.bad_line), ...item.fixed_lines].map((l) => pretty(l.math)),
-        )
-        met.add(item.id)
-        click(go)
+      const planted = kept().part1.map((id) => byId[id]).filter((i) => i.wrong)
+      if (planted.every((i) => met.has(i.id))) {
+        cleanup()
+        continue
       }
+      partOne('I could do this')
+      planted.forEach((item, k) => {
+        if (k) click(NEXT_ONE)
+        expect(teach()).not.toBe('')
+        expect(linesHere().map(strip)).toEqual([...item.lines.slice(0, item.bad_line), ...item.fixed_lines].map((l) => pretty(l.math)))
+        met.add(item.id)
+      })
       cleanup()
     }
-    expect([...met].sort()).toEqual(['q02', 'q05', 'q08', 'q10', 'q13', 'q15'])
+    expect([...met].sort()).toEqual(problems.map((p) => p.wrong.id).sort())
   })
 
   it('tapping the red line does the same as the button', () => {
@@ -180,9 +225,7 @@ describe('putting the answer back', () => {
 describe('five more', () => {
   const toResult = () => {
     partOne('I could do this')
-    teach()
-    click('Show the other one')
-    teach()
+    allTaught()
     click('Start part two')
     fiveRounds()
   }
@@ -200,15 +243,19 @@ describe('five more', () => {
     open('/')
     toResult()
     met.length = 0
-    const before = JSON.parse(window.sessionStorage.getItem('looks-right'))
-    const seen = [...before.part1, ...before.part2].map((id) => pretty(bank.find((i) => i.id === id).lines[0].math))
-    click('Try five new ones')
-    expect(screen.getByText('Five more, 1 of 5')).toBeTruthy()
-    fiveRounds()
-    expect(met.filter((m) => seen.includes(m))).toHaveLength(0)
-    expect(page()).not.toContain('Before you knew')
-    expect(page()).toContain('Of the 2 wrong ones, you found the line in 0 and let 2 through.')
-    expect(screen.getByText('0 of 2')).toBeTruthy()
+    const seen = [...kept().part1, ...kept().part2].map((id) => pretty(byId[id].lines[0].math))
+    for (let round = 1; round <= 10; round++) {
+      click('Try five new ones')
+      expect(screen.getByText('Five more, 1 of 5')).toBeTruthy()
+      const wrong = wrongIn('more')
+      fiveRounds()
+      expect(page()).not.toContain('Before you knew')
+      if (wrong > 1) expect(page()).toContain(`Of the ${wrong} wrong ones, you found the line in 0 and let ${wrong} through.`)
+      if (wrong === 1) expect(page()).toContain('One was wrong, and you let it through.')
+      if (wrong === 0) expect(page()).toContain('None of these five were wrong. You doubted none of them.')
+    }
+    expect(met).toHaveLength(50)
+    expect(new Set([...met, ...seen]).size).toBe(60) // no problem came twice
     click('Five more, some you have seen')
     expect(screen.getByText('Five more, 1 of 5')).toBeTruthy()
     fiveRounds()
@@ -236,10 +283,9 @@ describe('a reload', () => {
     reload()
     expect(linesHere()).toEqual(lines)
     click('Fix it')
-    click('Show the other one')
-    teach()
+    for (; said(NEXT_ONE); teach()) click(NEXT_ONE)
     reload()
-    expect(page()).toContain('The other 3 were correct.')
+    expect(page()).toContain('In the next five, any number can be wrong')
     click('Start part two')
     click('All correct')
     const verdict = document.querySelector('.ask').textContent
@@ -293,7 +339,7 @@ describe('the scene', () => {
   it('keys 1, 2 and 3 press the three bars', () => {
     render(<App />)
     for (const key of ['1', '2', '3', '1', '2']) fireEvent.keyDown(window, { key })
-    expect(screen.getByText(/^Two of those were wrong/)).toBeTruthy()
+    expect(screen.getByText(/of those (was|were) wrong/)).toBeTruthy()
   })
 
   it('a line button says its equation in words, and what a press does', () => {
@@ -336,5 +382,66 @@ describe('the reveal with motion on', () => {
     expect(document.querySelectorAll('.line.bad')).toHaveLength(1)
     teach()
     expect(document.querySelectorAll('.line.bad')).toHaveLength(0)
+  })
+})
+
+describe('?trial, one student at a time', () => {
+  const oneStudent = (first) => {
+    click('I am 18 or older. Start')
+    partOne('I could do this')
+    allTaught()
+    click('Start part two')
+    for (let i = 1; i <= 5; i++) {
+      if (i === 1) click(/^Line 2:/)
+      else click('All correct')
+      if (said(PUT)) teach()
+      click(i < 5 ? 'Next' : 'See my result')
+    }
+    click(first)
+  }
+
+  it('starts on a card that asks for a yes and does not give the check away', () => {
+    open('/?trial')
+    expect(page()).toContain('No name and no login.')
+    expect(page()).not.toMatch(/wrong|mistake|error|catch|trick|check/i)
+    expect(said('I could do this')).toBeNull()
+    click('I am 18 or older. Start')
+    expect(screen.getByText('1 of 5')).toBeTruthy()
+  })
+
+  it('one tap copies one line with counts and nothing personal, then the next student gets a clean start', async () => {
+    const copied = []
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (t) => copied.push(t) } })
+    open('/?trial')
+    oneStudent('The third button')
+    const was = kept()
+    await act(async () => click('Copy the result'))
+    expect(copied).toHaveLength(1)
+    expect(copied[0]).toMatch(/^Looks Right trial \| \d+ min \| part one: accepted (\d) of \1 wrong, not yet 0, doubted 0 of \d right \| part two: /)
+    expect(copied[0]).toContain('first thought some were wrong: the third button')
+    expect(copied[0].split(' | ').at(-1)).toBe(
+      `${was.part1.map((id) => `${id}:could`).join(' ')} / ${was.part2.map((id, i) => `${id}:${i ? 'ok' : 2}`).join(' ')}`,
+    )
+    expect(page()).toContain(copied[0]) // the student can read all of it
+    click('Next student')
+    expect(said('I am 18 or older. Start')).toBeTruthy()
+    expect(kept()).toMatchObject({ answers: [], steps: {}, shown: [] })
+    expect(kept().first).toBeUndefined()
+  })
+
+  it('says so when the browser will not copy, and leaves the line on the page', async () => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined })
+    open('/?trial')
+    oneStudent('While answering')
+    await act(async () => click('Copy the result'))
+    expect(page()).toContain('This browser would not copy.')
+    expect(document.querySelector('.copyline').textContent).toMatch(/^Looks Right trial/)
+    expect(said('Next student')).toBeTruthy()
+  })
+
+  it('the plain address has no card and no copy button', () => {
+    open('/')
+    expect(said('I am 18 or older. Start')).toBeNull()
+    expect(solutions).toHaveLength(128)
   })
 })

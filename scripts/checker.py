@@ -175,3 +175,61 @@ def check_item(item):
         "problems": problems,
         "pass": not problems,
     }
+
+
+def right_version(item, new_id):
+    """The same problem without the slip: the lines above it, then the corrected ones. src/bank.js builds it the same way."""
+    bad = item["bad_line"]
+    note = item.get("fix_note") or item["lines"][bad]["note"]
+    return {"id": new_id, "kind": item["kind"], "prompt": item["prompt"], "wrong": False,
+            "lines": item["lines"][:bad] + [{"math": item["fix"], "note": note}] + item["fixed_lines"][1:]}
+
+
+# ---- the short note beside a line, such as "Subtract 2x from both sides"
+_OP = re.compile(r"^(add|subtract|multiply|divide)(?: both sides)?(?: by)? (.+?)(?: (?:to|from) both sides)?( and flip the sign)?$")
+_SAME_VALUE = re.compile(r"^(multiply out|collect|remove|work out|square|factor|take out the common factor|divide the top|use the difference)\b")
+_FLIP = {"<": ">", ">": "<", "<=": ">=", ">=": "<=", "=": "="}
+
+
+def _parts(line):
+    out = []
+    for part in line.split(" or "):
+        left, rel, right = _REL.split(part)
+        out.append((parse_side(left), rel, parse_side(right)))
+    return out
+
+
+def _do(op, by, part):
+    left, rel, right = part
+    if op == "add":
+        return left + by, rel, right + by
+    if op == "subtract":
+        return left - by, rel, right - by
+    if op == "divide":
+        by = 1 / by
+    return left * by, _FLIP[rel] if by.is_negative else rel, right * by
+
+
+def note_ok(kind, note, prev, cur):
+    """Do what the note says to the line above. True when that gives this line, side by side, False when it
+    does not, None when the note is not one this can carry out."""
+    if kind == "simplify":
+        return same_value(prev, cur) if _SAME_VALUE.match(note.lower()) else None
+    if note in ("Set each bracket to zero", "Set each part to zero"):
+        return all(p[2] == 0 for p in _parts(prev)) and same_solutions(prev, cur)
+    if note == "Take the square root of both sides":
+        ((left, _, right),) = _parts(prev)
+        return same_solutions(prev, cur) and all(simplify(a ** 2 - left) == 0 and b ** 2 == right for a, _, b in _parts(cur))
+    now = _parts(prev)
+    for do in note.lower().split(", then "):
+        if _SAME_VALUE.match(do):
+            continue
+        found = _OP.match(do)
+        if not found or "x" in found[2] and found[1] in ("multiply", "divide"):
+            return None
+        now = [_do(found[1], parse_side(found[2]), p) for p in now]
+    want = _parts(cur)
+    if len(now) != len(want):
+        return False
+    same = lambda a, b: simplify(a[0] - b[0]) == 0 and simplify(a[2] - b[2]) == 0 and a[1] == b[1]
+    return all(same(a, b) or same((a[2], _FLIP[a[1]], a[0]), b) for a, b in zip(now, want))

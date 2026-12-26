@@ -90,9 +90,11 @@ const split = (line) => {
 const answersIn = (line) => line.split(' or ').map((part) => split(part))
 
 // An answer such as x >= -3 allows many numbers. Take an easy one that is not the edge, since the edge says nothing.
-function numberInside({ rel, right }) {
+// When the answer is wrong, take the first of them that shows it.
+function numberInside({ rel, right }, fails) {
   const edge = Number(right)
-  return [0, edge - 1, edge + 1].map(String).find((x) => x !== right && compare(x, rel, right))
+  const allowed = [0, edge - 1, edge + 1, edge - 10, edge + 10].map(String).filter((x) => x !== right && compare(x, rel, right))
+  return allowed.find(fails) ?? allowed[0]
 }
 
 // Put `answer` back into line 1 of the solution.
@@ -112,11 +114,12 @@ function check(item, answer) {
     return { x, ...sides, holds: compare(sides.left, rel, sides.right) }
   }
   if (rel !== '=') {
-    const tries = [at(numberInside(split(answer)))]
+    const tries = [at(numberInside(split(answer), (x) => !at(x).holds))]
     return { form: 'inequality', rel, tries, passes: tries[0].holds, lost: [] }
   }
   const given = answersIn(answer).map((a) => a.right)
-  const tries = given.map(at)
+  // the one that fails comes first: it is the one the page writes into line 1
+  const tries = given.map(at).sort((a, b) => a.holds - b.holds)
   const passes = tries.every((t) => t.holds)
   const known = item.wrong ? answersIn(item.right_answer).map((a) => a.right) : given
   const lost = passes ? known.filter((x) => !given.includes(x) && at(x).holds) : []

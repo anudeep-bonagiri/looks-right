@@ -80,7 +80,7 @@ button { font: inherit; color: inherit; background: none; border: 0; border-radi
   font-size: 16px;
   overflow: auto;
 }
-.about h2 { font: 600 40px/1.05 var(--math); }
+.about h1, .about h2 { font: 600 40px/1.05 var(--math); }
 .about p { max-width: 34em; }
 .quiet { min-height: 44px; text-align: left; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .about .chip { margin-top: 4px; padding: 0 18px; height: 48px; background: var(--ink); color: var(--paper); font-weight: 700; font-size: 15px; }
@@ -221,6 +221,7 @@ button.line[aria-disabled='true'] { cursor: default; }
 .bars button:active { transform: translateY(2px); }
 .bars button:focus-visible { outline: 3px solid var(--paper); outline-offset: -7px; }
 /* the three answers: one bar cut in equal thirds, so no answer is bigger or nearer than another */
+.bars.two { grid-template-columns: repeat(2, 1fr); }
 .bars.three { grid-template-columns: repeat(3, 1fr); }
 .bars.three button { padding: 0 4px; font-size: min(16px, 3.75vw); }
 
@@ -247,6 +248,8 @@ button.line[aria-disabled='true'] { cursor: default; }
 .more h2 { font: 600 24px/1.15 var(--math); }
 .more h2 ~ h2 { margin-top: 34px; }
 .more .quiet { margin-top: 14px; }
+.more .copyline { padding: 12px; border: 1px solid var(--ink); font-size: 14px; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; }
+.more .copyline ~ h2 { margin-top: 34px; }
 .slips { margin-top: 22px; }
 .slips li { margin-top: 10px; padding-left: 14px; border-left: 2px solid var(--ink); }
 
@@ -255,6 +258,7 @@ button.line[aria-disabled='true'] { cursor: default; }
 .report h1 { font: 600 34px/1.08 var(--math); margin: 10px 0 6px; text-wrap: balance; }
 .report p { margin-top: 10px; }
 summary.quiet { cursor: pointer; line-height: 44px; }
+.report h2 { font: 600 24px/1.15 var(--math); margin-top: 26px; text-wrap: balance; }
 .checked { margin: 18px 0 14px; border-bottom: 1px solid var(--ink); }
 .checked > li { border-top: 1px solid var(--ink); }
 .checked summary { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 9px 0; cursor: pointer; list-style: none; }

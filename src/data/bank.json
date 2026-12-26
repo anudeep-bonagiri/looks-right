@@ -356,6 +356,7 @@
   ],
   "bad_line": 3,
   "fix": "x = 0 or x = 7",
+  "fix_note": "Either x is 0, or divide both sides by x",
   "slip": "lost-solution",
   "slip_label": "Divided by x and lost a solution",
   "why": "Dividing both sides by x throws away x = 0, which also works.",

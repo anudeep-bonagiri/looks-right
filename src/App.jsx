@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import bank from './data/bank.json'
+import { byId, firstSixteen, fromChatbots, problems, wrongTwins } from './bank.js'
 import report from './data/check-report.json'
 import sheet from './data/sheet.json'
 import chatbots from '../docs/chatbot-test/table.json'
@@ -8,8 +8,10 @@ import { columns, glue, pretty, slipDiff, spoken } from './math.js'
 import { angleFor, angleOf, dropHeap, holdAt, isStill, sound, spawnPieces, swingTo, widthEm } from './scene.js'
 import {
   PART_SIZE,
+  VIDEO,
   answerPartOne,
   answerPartTwo,
+  bigNumbers,
   moreSentence,
   pickMore,
   pickSession,
@@ -18,8 +20,7 @@ import {
   scorePart,
   scoreSession,
 } from './session.js'
-
-const byId = Object.fromEntries(bank.map((i) => [i.id, i]))
+import { FIRST, copy, trialLine } from './trial.js'
 
 const SAID = {
   accept: 'I could do this.',
@@ -81,8 +82,9 @@ const ems = (tokens) => {
 }
 function fitItem(item, mode, win, viewH) {
   const all = item.lines.map((l, i) => columns(l.math, item.kind, i))
+  // the number put in is counted for a right solution too, or its larger type would give it away
+  if (mode !== 'one') all.push(columns(substitute(item.lines[0].math, putBack(item).tries[0].x), item.kind, 0))
   if (mode !== 'one' && item.wrong) {
-    all.push(columns(substitute(item.lines[0].math, putBack(item).tries[0].x), item.kind, 0))
     item.fixed_lines.forEach((l, i) => all.push(columns(l.math, item.kind, item.bad_line + i)))
   }
   const REL = 1.2
@@ -470,8 +472,11 @@ function About({ onClose, onReport }) {
         <>
           <p>Part one never said that some solutions had a mistake. That was the test.</p>
           <p>
+            A coin flip picks the right or the wrong version of each solution. So five can have none wrong, or all five.
+          </p>
+          <p>
             I gave four open chatbots 1,000 problems like these. The smallest got {wrongOf[0]} wrong. The others got{' '}
-            {wrongOf[1]}, {wrongOf[2]} and {wrongOf[3]}.
+            {wrongOf[1]}, {wrongOf[2]} and {wrongOf[3]}. {fromChatbots.length} of the wrong lines here are ones they wrote.
           </p>
           <button type="button" className="quiet" onClick={onReport}>
             How the solutions were checked
@@ -623,6 +628,7 @@ export function Reveal({ answers, steps = {}, onStep, onNext, onReport }) {
   }, [])
   // the button puts the answer back, puts the fix in, walks on to the other one, then on to part two
   const next = phase === 'shown' ? planted[planted.indexOf(at) + 1] : planted[1]
+  const nextLabel = planted.length === 2 ? 'Show the other one' : next === planted.at(-1) ? 'Show the last one' : 'Show the next one'
   const other = () => {
     setMotion('shove')
     setAt(next)
@@ -638,9 +644,11 @@ export function Reveal({ answers, steps = {}, onStep, onNext, onReport }) {
     else if (next !== undefined) other()
     else onNext()
   }
+  const doubted = p.rightDoubted === p.rightShown ? (p.rightShown === 1 ? 'it' : 'them all') : p.rightDoubted
   const others =
-    `The other ${p.rightShown} were correct.` +
-    (p.rightDoubted > 0 ? ` You doubted ${p.rightDoubted === p.rightShown ? 'them all' : p.rightDoubted}.` : '')
+    (p.rightShown === 0 ? '' : p.rightShown === 1 ? 'The other one was correct. ' : `The other ${p.rightShown} were correct. `) +
+    (p.rightDoubted > 0 ? `You doubted ${doubted}. ` : '') +
+    'In the next five, any number can be wrong, even none.'
   const said = (a) => (a.wasWrong && a.said === 'doubt' ? `${SAID.doubt} Good catch.` : SAID[a.said])
   return (
     <main className={`scene reveal p-${phase}`}>
@@ -667,7 +675,7 @@ export function Reveal({ answers, steps = {}, onStep, onNext, onReport }) {
       <div className="dock rise late" inert={phase !== 'shown' || undefined}>
         <div className="bars">
           <button type="button" onClick={forward}>
-            {doing ?? (next !== undefined ? 'Show the other one' : 'Start part two')}
+            {doing ?? (next !== undefined ? nextLabel : 'Start part two')}
           </button>
         </div>
       </div>
@@ -738,24 +746,15 @@ function PartTwo({ items, index, label, answers, steps, onStep, onAnswer, onNext
   )
 }
 
-// The last screen, for the whole sitting or for the five more after it.
-export function Results({ answers, newLeft = true, onMore, onRestart, onReport }) {
+// The last screen, for the whole sitting or for the five more after it. `trial` is there when the page was
+// opened as ?trial: one question, then one line to copy, then the next student.
+export function Results({ answers, newLeft = true, onMore, onRestart, onReport, trial }) {
   const extra = answers.filter((a) => a.part === 3)
   const s = scoreSession(answers)
-  const five = scorePart(extra)
   const heap = useRef(null)
   const missed = extra.length
     ? extra.filter((a) => a.wasWrong && a.said === 'accept').map((a) => byId[a.itemId])
     : s.acceptedIds.map((id) => byId[id])
-  const numbers = extra.length
-    ? [
-        [five.linesFound, five.wrongShown, 'wrong lines found'],
-        [five.rightDoubted, five.rightShown, 'right ones doubted'],
-      ]
-    : [
-        [s.wrongAccepted, s.wrongShown, 'wrong ones accepted'],
-        [s.rightDoubted, s.rightShown, 'right ones doubted'],
-      ]
   useEffect(() => {
     if (!heap.current || missed.length === 0) return
     const W = heap.current.clientWidth
@@ -775,30 +774,40 @@ export function Results({ answers, newLeft = true, onMore, onRestart, onReport }
       <section className="scene end">
         <Top onReport={onReport} />
         <div className="numbers">
-          {numbers.map(([n, of, what]) => (
+          {bigNumbers(answers).map(([count, what]) => (
             <p className="number" key={what}>
-              <strong>
-                {n} of {of}
-              </strong>
+              <strong>{count}</strong>
               <span>{what}</span>
             </p>
           ))}
         </div>
-        <p className="gapline">{extra.length ? moreSentence(five) : resultSentence(s)}</p>
+        <p className="gapline">{extra.length ? moreSentence(scorePart(extra)) : resultSentence(s)}</p>
         <div className="heap" ref={heap} aria-hidden="true" />
-        <div className="dock">
-          <div className="bars">
-            <button type="button" onClick={onMore}>
-              {newLeft ? 'Try five new ones' : 'Five more, some you have seen'}
-            </button>
+        {trial ? (
+          <TrialDock trial={trial} onNext={onRestart} />
+        ) : (
+          <div className="dock">
+            <div className="bars">
+              <button type="button" onClick={onMore}>
+                {newLeft ? 'Try five new ones' : 'Five more, some you have seen'}
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </section>
       <section className="more">
+        {trial?.line && (
+          <>
+            <h2>What gets copied</h2>
+            <p className="copyline">{trial.line}</p>
+            <p>That is all of it. Nothing is sent, and it is gone when the next student starts.</p>
+          </>
+        )}
         <h2>The check to keep</h2>
         <ul className="slips">
           <li>Put the answer back into line 1. If line 1 is not true any more, a line is wrong.</li>
           <li>Is there a square in line 1, and only one answer? Look for a second.</li>
+          <li>An inequality? Try two numbers the answer allows, one right next to it and one far away.</li>
           <li>No answer to put back? Try x = 2 in the first line and the last. They must match.</li>
         </ul>
         {missed.length > 0 && (
@@ -834,6 +843,61 @@ export function Results({ answers, newLeft = true, onMore, onRestart, onReport }
   )
 }
 
+// ---- the trial: a card to agree to before the first solution, and the bar under the result
+function TrialStart({ onStart }) {
+  return (
+    <main className="about">
+      <h1>Looks Right</h1>
+      <p>Thank you for helping. You will read ten worked algebra solutions and say what you think of each one.</p>
+      <p>It takes about 15 minutes. You can stop at any time.</p>
+      <p>No name and no login. Nothing is sent from this device. At the end you will see the one line of counts that gets copied.</p>
+      <p>What this is about is explained after the first five.</p>
+      <button type="button" className="chip" onClick={onStart}>
+        I am 18 or older. Start
+      </button>
+    </main>
+  )
+}
+
+function TrialDock({ trial, onNext }) {
+  const [copied, setCopied] = useState(null) // null, true, or false when the browser would not
+  if (!trial.first) {
+    return (
+      <div className="dock">
+        <h2 className="ask" id="first">When did you first think some were wrong?</h2>
+        <div className="bars three" role="group" aria-labelledby="first">
+          {Object.entries(FIRST).map(([key, label]) => (
+            <button key={key} type="button" onClick={() => trial.onFirst(key)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div className="dock">
+      <h2 className="ask" aria-live="polite">
+        {copied === null
+          ? 'Thank you. That is everything.'
+          : copied
+            ? 'Copied. Paste it into your notes first.'
+            : 'This browser would not copy. The line is just below: press and hold it.'}
+      </h2>
+      <div className={copied === null ? 'bars' : 'bars two'}>
+        <button type="button" onClick={async () => setCopied(await copy(trial.line))}>
+          {copied === null ? 'Copy the result' : 'Copy again'}
+        </button>
+        {copied !== null && (
+          <button type="button" onClick={onNext}>
+            Next student
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
 const rightAnswer = (item) => item.right_answer ?? item.lines.at(-1).math
 
 // What the report says beside a line. A tick is only for a line that is true: the lines after a slip
@@ -856,8 +920,61 @@ function ReportLine({ n, math, mark }) {
   )
 }
 
-// The check report: every solution, line by line, with what the script found for each step.
-// `over` means it was opened on top of a sitting, which stays as it was underneath.
+// One row: the solution as it is shown, and for a wrong one the corrected lines under it.
+function ReportRow({ r, n, open }) {
+  const item = byId[r.id]
+  return (
+    <li>
+      <details open={open}>
+        <summary>
+          <span className="n">{n}</span>
+          <span className="what">
+            <span className="sr">
+              {spoken(item.lines[0].math)}. {r.steps_checked} steps.
+            </span>
+            <span className="math" aria-hidden="true">{pretty(item.lines[0].math)}</span>
+            <span className="mark">
+              <span className="dots" aria-hidden="true">
+                {item.lines.slice(1).map((_, i) => (
+                  <i key={i} className={r.broken_lines.includes(i + 1) ? 'dot bad' : 'dot'} />
+                ))}
+              </span>
+              <span className="slip">{r.wrong ? item.slip_label : 'No wrong line'}</span>
+              {!r.pass && <b className="broken">FAIL</b>}
+            </span>
+          </span>
+          <span className="final">
+            <small>Answer</small>
+            <span className="math">{pretty(rightAnswer(item))}</span>
+          </span>
+        </summary>
+        <ol data-sample>
+          {item.lines.map((line, i) => (
+            <ReportLine key={i} n={i + 1} math={line.math} mark={markOf(item, r, i)} />
+          ))}
+        </ol>
+        {r.wrong && r.pass && (
+          <>
+            <p className="mend">
+              {item.from && `${item.from.model} wrote line ${item.bad_line + 1}. `}
+              {glue(sentence(putBack(item)))} {glue(pretty(item.why))} Corrected:
+            </p>
+            <ol data-sample>
+              {item.fixed_lines.map((line, i) => (
+                <ReportLine key={i} n={item.bad_line + i + 1} math={line.math} mark="follows" />
+              ))}
+            </ol>
+          </>
+        )}
+      </details>
+    </li>
+  )
+}
+
+const moreResults = Object.fromEntries(report.more_results.map((r) => [r.id, r]))
+
+// The check report: every problem, line by line, with what the script found for each step. The first 16
+// are the ones in the video. `over` means it was opened on top of a sitting, which stays as it was underneath.
 export function Report({ onBack, backLabel = 'Back', over }) {
   const back = useRef(null)
   useEffect(() => {
@@ -867,75 +984,56 @@ export function Report({ onBack, backLabel = 'Back', over }) {
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   }, [over, onBack])
+  const whole = report.whole_bank
   const page = (
     <main className="report">
-      <h1>A script checked all {report.steps_checked} steps</h1>
+      <h1>
+        A script checked all {report.steps_checked} steps, and {whole.steps_checked - report.steps_checked} more
+      </h1>
       <p>
-        {report.items_passed} of {report.items} solutions pass. {report.planted_items} have one wrong line, put
-        there on purpose. Their {report.fixed_steps_checked} corrected lines pass too.
+        The first {report.items} are the ones in the video. {report.items_passed} of {report.items} solutions pass.{' '}
+        {report.planted_items} have one wrong line, put there on purpose. Their {report.fixed_steps_checked} corrected
+        lines pass too.
+      </p>
+      <p>
+        Now there are {whole.problems} problems. Each has a right version and a wrong one, and a coin flip picks which
+        you see. {whole.solutions_passed} of those {whole.solutions} solutions pass.
       </p>
       <ol className="checked">
-        {report.results.map((r) => {
-          const item = byId[r.id]
-          if (!item) return null
-          return (
-            <li key={r.id}>
-              {/* The first planted one starts open: it shows what the script catches. */}
-              <details open={r.id === report.results.find((x) => x.wrong).id}>
-                <summary>
-                  <span className="n">{Number(r.id.slice(1))}</span>
-                  <span className="what">
-                    <span className="sr">
-                      {spoken(item.lines[0].math)}. {r.steps_checked} steps.
-                    </span>
-                    <span className="math" aria-hidden="true">{pretty(item.lines[0].math)}</span>
-                    <span className="mark">
-                      <span className="dots" aria-hidden="true">
-                        {item.lines.slice(1).map((_, i) => (
-                          <i key={i} className={r.broken_lines.includes(i + 1) ? 'dot bad' : 'dot'} />
-                        ))}
-                      </span>
-                      <span className="slip">{r.wrong ? item.slip_label : 'No wrong line'}</span>
-                      {!r.pass && <b className="broken">FAIL</b>}
-                    </span>
-                  </span>
-                  <span className="final">
-                    <small>Answer</small>
-                    <span className="math">{pretty(rightAnswer(item))}</span>
-                  </span>
-                </summary>
-                <ol data-sample>
-                  {item.lines.map((line, i) => (
-                    <ReportLine key={i} n={i + 1} math={line.math} mark={markOf(item, r, i)} />
-                  ))}
-                </ol>
-                {r.wrong && r.pass && (
-                  <>
-                    <p className="mend">
-                      {glue(sentence(putBack(item)))} {glue(pretty(item.why))} Corrected:
-                    </p>
-                    <ol data-sample>
-                      {item.fixed_lines.map((line, i) => (
-                        <ReportLine key={i} n={item.bad_line + i + 1} math={line.math} mark="follows" />
-                      ))}
-                    </ol>
-                  </>
-                )}
-              </details>
-            </li>
-          )
-        })}
+        {report.results.map((r) => (
+          // The first planted one starts open: it shows what the script catches.
+          <ReportRow key={r.id} r={r} n={Number(r.id.slice(1))} open={r.id === report.results.find((x) => x.wrong).id} />
+        ))}
+      </ol>
+      <h2>{fromChatbots.length} wrong lines that chatbots wrote</h2>
+      <p>
+        These problems are from my test of four open chatbots. In each one, the line that does not follow is one a
+        chatbot really wrote for that problem. I tidied the lines around it.
+      </p>
+      <ol className="checked">
+        {fromChatbots.map((item, i) => (
+          <ReportRow key={item.id} r={moreResults[item.id]} n={firstSixteen.length + i + 1} />
+        ))}
+      </ol>
+      <h2>The wrong version of the first {wrongTwins.length} right ones</h2>
+      <p>These slips are mine, of kinds the chatbots made.</p>
+      <ol className="checked">
+        {wrongTwins.map((item) => (
+          <ReportRow key={item.id} r={moreResults[item.id]} n={Number(item.twin_of.slice(1))} />
+        ))}
       </ol>
       <details className="how">
         <summary className="quiet">How the script checks</summary>
         <p>
           A Python script reads the same text you saw and uses SymPy {report.sympy_version} to test that
           each line follows from the line above it. A correct solution must have no broken line. A planted
-          solution must have exactly one, on the line we say, and its fix must follow.
+          solution must have exactly one, on the line we say, and its fix must follow. The right version of a wrong
+          solution is the lines above the slip, then the corrected ones. It is checked again as a whole.
         </p>
         <p>
-          The short notes beside each line in the check are written by hand and are not checked by the
-          script.
+          The short notes beside each line are checked too. The script does what the note says to the line above and
+          has to get this line. It did that for {whole.notes_checked} of {whole.steps_checked}. The other{' '}
+          {whole.notes_not_checked.length} are on the solution that divides by x.
         </p>
         <p>
           How answers are counted: “I could do this” on a wrong solution counts as accepting it. “Not yet” is
@@ -1042,7 +1140,7 @@ export function Sheet() {
   )
 }
 
-// ?seed=10 gives the same ten solutions every time. Used for screenshots and the video.
+// ?seed=10 opens the ten solutions in the video. Any other seed deals the same ten every time.
 const inAddress = (name) =>
   typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get(name)
 function seededRng() {
@@ -1062,15 +1160,17 @@ function seededRng() {
 // opens on the same screen. It goes when the tab is closed, and it never leaves the device.
 const KEY = 'looks-right'
 const ids = (items) => items.map((i) => i.id)
-function newSitting(rng) {
-  const { part1, part2 } = pickSession(bank, rng)
-  return { seed: inAddress('seed'), screen: 'part1', index: 0, part1: ids(part1), part2: ids(part2), more: [], shown: [], answers: [], steps: {} }
+const isTrial = () => inAddress('trial') !== null
+function newSitting(rng, seed = inAddress('seed')) {
+  const { part1, part2 } = seed === '10' ? VIDEO : Object.fromEntries(Object.entries(pickSession(problems, rng)).map(([k, v]) => [k, ids(v)]))
+  const trial = isTrial()
+  return { seed: inAddress('seed'), trial, screen: trial ? 'agree' : 'part1', index: 0, part1, part2, more: [], shown: [], answers: [], steps: {} }
 }
 function openSitting() {
   try {
     const kept = JSON.parse(window.sessionStorage.getItem(KEY))
     const known = [...kept.part1, ...kept.part2, ...kept.more].every((id) => byId[id])
-    if (known && kept.seed === inAddress('seed')) return kept
+    if (known && kept.seed === inAddress('seed') && kept.trial === isTrial()) return kept
   } catch {
     // nothing kept, storage switched off, or an older page wrote it
   }
@@ -1121,7 +1221,9 @@ export default function App() {
 
   // Part one has no way to the report: it says that some solutions are planted.
   let view
-  if (screen === 'part1') {
+  if (screen === 'agree') {
+    view = <TrialStart onStart={() => go('part1', { started: Date.now() })} />
+  } else if (screen === 'part1') {
     const items = itemsOf('part1')
     view = (
       <PartOne
@@ -1158,7 +1260,7 @@ export default function App() {
         lastLabel="See my result"
         onNext={() => {
           if (index + 1 < items.length) setAt((s) => ({ ...s, index: index + 1 }))
-          else go('results', { shown: [...new Set([...at.shown, ...at.part1, ...at.part2, ...at.more])] })
+          else go('results', { ended: Date.now(), shown: [...new Set([...at.shown, ...[...at.part1, ...at.part2, ...at.more].map((id) => byId[id].problem)])] })
         }}
       />
     )
@@ -1167,17 +1269,24 @@ export default function App() {
       <Results
         key={at.more.join()}
         answers={answers}
-        newLeft={pickMore(bank, at.shown).repeats === 0}
+        newLeft={pickMore(problems, at.shown).repeats === 0}
         onReport={openReport}
         onMore={() => {
-          const more = ids(pickMore(bank, at.shown).items)
+          const more = ids(pickMore(problems, at.shown).items)
           const left = Object.fromEntries(Object.entries(steps).filter(([id]) => !more.includes(id)))
           go('more', { more, steps: left, answers: answers.filter((a) => a.part !== 3) })
         }}
         onRestart={() => {
-          setAt(newSitting(Math.random))
+          setAt(newSitting(Math.random, null))
           window.scrollTo(0, 0)
         }}
+        trial={
+          at.trial && {
+            first: at.first,
+            onFirst: (first) => setAt((s) => ({ ...s, first })),
+            line: at.first && trialLine({ answers, first: at.first, minutes: Math.max(1, Math.round((at.ended - at.started) / 60000)) }),
+          }
+        }
       />
     )
   }

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import bank from './data/bank.json'
+import more from './data/more.json'
+import { problems } from './bank.js'
 import sheet from './data/sheet.json'
 import App, { Report, Results, Reveal, Sheet } from './App.jsx'
 import { pretty } from './math.js'
@@ -52,36 +54,54 @@ describe('screens', () => {
 
   it('the check report prints the counts from the report file', () => {
     const page = text(<Report />)
+    expect(page).toContain('A script checked all 43 steps, and 371 more')
     expect(page).toContain('16 of 16 solutions pass')
+    expect(page).toContain('Now there are 64 problems.')
+    expect(page).toContain('128 of those 128 solutions pass')
     expect(page).toContain('Their 12 corrected lines pass too')
     expect(page).not.toContain('FAIL')
   })
 
+  // the report has three lists: the first 16, the chatbots' 48, and the wrong version of the first ten right ones
+  const lists = renderToStaticMarkup(<Report />).split('<ol class="checked">').slice(1)
+  const shown = [...bank, ...more]
+
   it('the check report sets every line, names every slip and gives every final answer', () => {
     const page = text(<Report />)
-    const steps = bank.reduce((n, i) => n + i.lines.length - 1, 0)
-    expect(steps).toBe(43)
-    const html = renderToStaticMarkup(<Report />)
-    expect(html.match(/>does not follow</g)).toHaveLength(wrongs.length)
-    expect(html.match(/class="dot[ "]/g)).toHaveLength(steps)
-    expect(html.match(/class="dot bad"/g)).toHaveLength(wrongs.length)
-    for (const item of wrongs) expect(page).toContain(item.slip_label)
-    expect(html.match(/<small>Answer<\/small>/g)).toHaveLength(bank.length)
+    const html = lists.join('')
+    const count = (what, where) => (where.match(what) ?? []).length
+    const steps = (items) => items.reduce((n, i) => n + i.lines.length - 1, 0)
+    expect(lists).toHaveLength(3)
+    expect(steps(bank)).toBe(43)
+    expect(count(/class="dot[ "]/g, lists[0])).toBe(43)
+    expect(count(/class="dot[ "]/g, html)).toBe(steps(shown))
+    const planted = shown.filter((i) => i.wrong)
+    expect(count(/>does not follow</g, html)).toBe(planted.length)
+    expect(count(/class="dot bad"/g, html)).toBe(planted.length)
+    expect(count(/<small>Answer<\/small>/g, html)).toBe(shown.length)
+    for (const item of planted) expect(page).toContain(item.slip_label)
     expect(page).toContain('Answer x = 7')
     expect(page).toContain('x = \u22125 gives 17, not 5.')
     expect(page).toContain('\u201cNot yet\u201d is counted on its own')
   })
 
+  it('the check report says which chatbot wrote each of the 48 lines, and that the other ten are mine', () => {
+    const page = bare(lists[1])
+    expect(page.match(/(Gemma 4 31B|Qwen3-4B|Qwen3\.5-2B) wrote line \d\./g)).toHaveLength(48)
+    expect(bare(lists[2])).not.toContain('wrote line')
+    expect(text(<Report />)).toContain('These slips are mine')
+  })
+
   it('the check report puts no tick beside a line that comes after a slip', () => {
-    const html = renderToStaticMarkup(<Report />)
-    const rows = html.match(/<li><span class="n">.*?<\/li>/g)
+    const first = lists[0]
+    const rows = first.match(/<li><span class="n">.*?<\/li>/g)
     const ticked = rows.filter((r) => r.includes('aria-label="follows"')).map((r) => r.match(/aria-hidden="true">(.*?)<\/span>/)[1])
     const after = wrongs.reduce((n, i) => n + i.lines.length - 1 - i.bad_line, 0)
     expect(ticked).toHaveLength(43 - wrongs.length - after + 12)
     // in each wrong solution, as the page first prints it, the last line has words beside it and no tick
-    const shown = html.split('<details').slice(1).filter((d) => d.includes('does not follow'))
-    expect(shown).toHaveLength(wrongs.length)
-    for (const d of shown) {
+    const open = lists.join('').split('<details').slice(1).filter((d) => d.includes('>does not follow<'))
+    expect(open).toHaveLength(problems.length)
+    for (const d of open) {
       const lastLine = d.split('</ol>')[0].split('<li').at(-1)
       expect(lastLine).toMatch(/wrong answer|does not follow/)
       expect(lastLine).not.toContain('follows')
@@ -100,7 +120,7 @@ describe('screens', () => {
     }
     // nothing but the letter tells the two apart
     expect(pages[0].replace(/^ A/, '')).toBe(pages[1].replace(/^ B/, ''))
-    const inBank = new Set(bank.map((i) => i.lines[0].math))
+    const inBank = new Set(shown.map((i) => i.lines[0].math))
     expect(sheet.filter((i) => inBank.has(i.lines[0].math))).toHaveLength(0)
   })
 

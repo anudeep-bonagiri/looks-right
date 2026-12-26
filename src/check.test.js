@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import bank from './data/bank.json'
 import sheet from './data/sheet.json'
+import { problems, solutions } from './bank.js'
 import { putBack, putFixBack, sentence, substitute, tryLabel, valueOf } from './check.js'
 import { pretty } from './math.js'
 
 const all = [...bank, ...sheet]
+const every = [...solutions, ...sheet]
 const plain = (t) => t.replace(/\u2212/g, '-')
 
 // Worked by hand, one for each of the 22 solutions: what the student sees after putting the answer back.
@@ -44,7 +46,7 @@ describe('putting the answer back', () => {
     expect(plain(sentence(putBack(item)))).toBe(SEEN[id])
   })
 
-  it.each(all.map((i) => [i.id, i]))('%s: a right solution passes, a wrong one fails or has lost an answer', (id, item) => {
+  it.each(every.map((i) => [i.id, i]))('%s: a right solution passes, a wrong one fails or has lost an answer', (id, item) => {
     const t = putBack(item)
     if (!item.wrong) expect(t).toMatchObject({ passes: true, lost: [] })
     else if (LOST.includes(id)) {
@@ -56,8 +58,20 @@ describe('putting the answer back', () => {
     } else expect(t).toMatchObject({ passes: false, lost: [] })
   })
 
-  it.each(all.filter((i) => i.wrong).map((i) => [i.id, i]))('%s: the corrected answer passes the same check', (_, item) => {
+  it.each(every.filter((i) => i.wrong).map((i) => [i.id, i]))('%s: the corrected answer passes the same check', (_, item) => {
     expect(putFixBack(item)).toMatchObject({ passes: true, lost: [] })
+  })
+
+  it('writes the number that fails into line 1, when only one of two answers fails', () => {
+    const c36 = problems.find((p) => p.id === 'c36').wrong
+    expect(plain(tryLabel(putBack(c36)))).toBe('Put x = -14 back in')
+    expect(plain(sentence(putBack(c36)))).toBe('x = -14 gives 484, not 36. x = 14 gives 36 on both sides.')
+  })
+
+  it('catches 63 of the 64 wrong solutions, and 5 of the first 6', () => {
+    const caught = (items) => items.filter((i) => !putBack(i).passes).length
+    expect(caught(problems.map((p) => p.wrong))).toBe(63)
+    expect([caught(bank.filter((i) => i.wrong)), bank.filter((i) => i.wrong).length]).toEqual([5, 6])
   })
 
   it('sets the number into line 1 the way it would be written by hand', () => {
@@ -70,7 +84,7 @@ describe('putting the answer back', () => {
     expect(put('q10', '2')).toBe('(2 + 4)^2 - 2^2')
   })
 
-  it.each(all.map((i) => [i.id, i]))('%s: line 1 with the number in it has the value the page prints', (_, item) => {
+  it.each(every.map((i) => [i.id, i]))('%s: line 1 with the number in it has the value the page prints', (_, item) => {
     for (const t of putBack(item).tries) {
       const set = substitute(item.lines[0].math, t.x).replace(/[\u0001\u0002]/g, '')
       expect(set).not.toContain('x')

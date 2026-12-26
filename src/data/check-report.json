@@ -1,5 +1,5 @@
 {
- "bank_sha256": "d872d6bbb351156560efae887f6ce7ffb444b0a84ebdc5b7073c457be599a271",
+ "bank_sha256": "cf987fd8445de5249385503982675aa4f61e99f1b7257c9d6368e91762186ca3",
  "sympy_version": "1.14.0",
  "items": 16,
  "correct_items": 10,
@@ -204,6 +204,1487 @@
    "kind": "simplify",
    "wrong": false,
    "steps_checked": 2,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  }
+ ],
+ "more_sha256": "454be51a24ee861246df53cdb6a63df7f93033a72f102a5e7e87c30dddbb0b10",
+ "whole_bank": {
+  "problems": 64,
+  "from_chatbots": 48,
+  "solutions": 128,
+  "solutions_passed": 128,
+  "right": 64,
+  "wrong": 64,
+  "steps_checked": 414,
+  "notes_checked": 412,
+  "notes_not_checked": [
+   "q13 line 4",
+   "q13r line 4"
+  ]
+ },
+ "more_results": [
+  {
+   "id": "q01w",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 1,
+   "broken_lines": [
+    3
+   ],
+   "expected_broken_lines": [
+    3
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q03w",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q04w",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 4,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q06w",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 2,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q07w",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 2,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q09w",
+   "kind": "simplify",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q11w",
+   "kind": "simplify",
+   "wrong": true,
+   "steps_checked": 2,
+   "fixed_steps_checked": 1,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q12w",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q14w",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q16w",
+   "kind": "simplify",
+   "wrong": true,
+   "steps_checked": 2,
+   "fixed_steps_checked": 1,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c01",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    3
+   ],
+   "expected_broken_lines": [
+    3
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c02",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    3
+   ],
+   "expected_broken_lines": [
+    3
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c03",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c04",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c05",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c06",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 4,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c07",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 1,
+   "broken_lines": [
+    4
+   ],
+   "expected_broken_lines": [
+    4
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c08",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 4,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c09",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c10",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c11",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c12",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 4,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c13",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 4,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c14",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c15",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 4,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c16",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    3
+   ],
+   "expected_broken_lines": [
+    3
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c17",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 4,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c18",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c19",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c20",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c21",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 1,
+   "broken_lines": [
+    4
+   ],
+   "expected_broken_lines": [
+    4
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c22",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c23",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c24",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c25",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 2,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c26",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 2,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c27",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c28",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 1,
+   "broken_lines": [
+    4
+   ],
+   "expected_broken_lines": [
+    4
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c29",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 1,
+   "broken_lines": [
+    4
+   ],
+   "expected_broken_lines": [
+    4
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c30",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 4,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c31",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 2,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c32",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 2,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c33",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 2,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c34",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 2,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c35",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 2,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c36",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c37",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 2,
+   "fixed_steps_checked": 1,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c38",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c39",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c40",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 1,
+   "broken_lines": [
+    3
+   ],
+   "expected_broken_lines": [
+    3
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c41",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 2,
+   "fixed_steps_checked": 1,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c42",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c43",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 4,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c44",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    3
+   ],
+   "expected_broken_lines": [
+    3
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c45",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 4,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c46",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 2,
+   "broken_lines": [
+    2
+   ],
+   "expected_broken_lines": [
+    2
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c47",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 3,
+   "fixed_steps_checked": 3,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c48",
+   "kind": "solve",
+   "wrong": true,
+   "steps_checked": 4,
+   "fixed_steps_checked": 4,
+   "broken_lines": [
+    1
+   ],
+   "expected_broken_lines": [
+    1
+   ],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q02r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q05r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 2,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q08r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 2,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q10r",
+   "kind": "simplify",
+   "wrong": false,
+   "steps_checked": 2,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q13r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 3,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "q15r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 3,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c01r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c02r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c03r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 3,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c04r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c05r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c06r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c07r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c08r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c09r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 3,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c10r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c11r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c12r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c13r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c14r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c15r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c16r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c17r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c18r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 3,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c19r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c20r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c21r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c22r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c23r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c24r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c25r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 2,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c26r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 2,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c27r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 3,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c28r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c29r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c30r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c31r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 2,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c32r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 2,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c33r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 2,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c34r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 2,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c35r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 2,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c36r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 3,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c37r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 2,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c38r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c39r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 3,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c40r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 3,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c41r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 2,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c42r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 3,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c43r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c44r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c45r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c46r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 3,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c47r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 3,
+   "fixed_steps_checked": 0,
+   "broken_lines": [],
+   "expected_broken_lines": [],
+   "problems": [],
+   "pass": true
+  },
+  {
+   "id": "c48r",
+   "kind": "solve",
+   "wrong": false,
+   "steps_checked": 4,
    "fixed_steps_checked": 0,
    "broken_lines": [],
    "expected_broken_lines": [],

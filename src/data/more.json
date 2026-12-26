@@ -1,0 +1,1382 @@
+[
+  {
+   "id": "q01w",
+   "twin_of": "q01",
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "3(x - 2) = 2x + 5", "note": "The problem"},
+    {"math": "3x - 6 = 2x + 5", "note": "Multiply out the bracket"},
+    {"math": "x - 6 = 5", "note": "Subtract 2x from both sides"},
+    {"math": "x = -1", "note": "Add 6 to both sides"}
+   ],
+   "bad_line": 3,
+   "fix": "x = 11",
+   "slip": "sign-when-moving",
+   "slip_label": "A number worked out wrong",
+   "why": "5 + 6 is 11, not -1.",
+   "right_answer": "x = 11",
+   "fixed_lines": [
+    {"math": "x = 11"}
+   ]
+  },
+  {
+   "id": "q03w",
+   "twin_of": "q03",
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "(x + 1)/2 - 3 = 4", "note": "The problem"},
+    {"math": "(x + 1)/2 = 1", "note": "Add 3 to both sides"},
+    {"math": "x + 1 = 2", "note": "Multiply both sides by 2"},
+    {"math": "x = 1", "note": "Subtract 1 from both sides"}
+   ],
+   "bad_line": 1,
+   "fix": "(x + 1)/2 = 7",
+   "slip": "sign-when-moving",
+   "slip_label": "A number worked out wrong",
+   "why": "4 + 3 is 7, not 1.",
+   "right_answer": "x = 13",
+   "fixed_lines": [
+    {"math": "(x + 1)/2 = 7"},
+    {"math": "x + 1 = 14", "note": "Multiply both sides by 2"},
+    {"math": "x = 13", "note": "Subtract 1 from both sides"}
+   ]
+  },
+  {
+   "id": "q04w",
+   "twin_of": "q04",
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "5 - 2(x + 1) = 9", "note": "The problem"},
+    {"math": "5 - 2x + 2 = 9", "note": "Multiply out the bracket"},
+    {"math": "7 - 2x = 9", "note": "Collect like terms"},
+    {"math": "-2x = 2", "note": "Subtract 7 from both sides"},
+    {"math": "x = -1", "note": "Divide both sides by -2"}
+   ],
+   "bad_line": 1,
+   "fix": "5 - 2x - 2 = 9",
+   "slip": "sign-in-bracket",
+   "slip_label": "Wrong sign from the bracket",
+   "why": "-2 times 1 is -2, not 2.",
+   "right_answer": "x = -3",
+   "fixed_lines": [
+    {"math": "5 - 2x - 2 = 9"},
+    {"math": "3 - 2x = 9", "note": "Collect like terms"},
+    {"math": "-2x = 6", "note": "Subtract 3 from both sides"},
+    {"math": "x = -3", "note": "Divide both sides by -2"}
+   ]
+  },
+  {
+   "id": "q06w",
+   "twin_of": "q06",
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "-3x + 4 > 16", "note": "The problem"},
+    {"math": "-3x > 9", "note": "Subtract 4 from both sides"},
+    {"math": "x < -3", "note": "Divide both sides by -3 and flip the sign"}
+   ],
+   "bad_line": 1,
+   "fix": "-3x > 12",
+   "slip": "arithmetic",
+   "slip_label": "A number worked out wrong",
+   "why": "16 - 4 is 12, not 9.",
+   "right_answer": "x < -4",
+   "fixed_lines": [
+    {"math": "-3x > 12"},
+    {"math": "x < -4", "note": "Divide both sides by -3 and flip the sign"}
+   ]
+  },
+  {
+   "id": "q07w",
+   "twin_of": "q07",
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "x^2 - 5x + 6 = 0", "note": "The problem"},
+    {"math": "(x - 1)(x - 6) = 0", "note": "Factor the left side"},
+    {"math": "x = 1 or x = 6", "note": "Set each bracket to zero"}
+   ],
+   "bad_line": 1,
+   "fix": "(x - 2)(x - 3) = 0",
+   "slip": "wrong-factors",
+   "slip_label": "Wrong factors",
+   "why": "-1 and -6 add to -7, so the middle term would be -7x, not -5x.",
+   "right_answer": "x = 2 or x = 3",
+   "fixed_lines": [
+    {"math": "(x - 2)(x - 3) = 0"},
+    {"math": "x = 2 or x = 3", "note": "Set each bracket to zero"}
+   ]
+  },
+  {
+   "id": "q09w",
+   "twin_of": "q09",
+   "kind": "simplify",
+   "prompt": "Simplify.",
+   "wrong": true,
+   "lines": [
+    {"math": "(x + 3)^2 - (x - 1)^2", "note": "The problem"},
+    {"math": "(x^2 + 6x + 9) - (x^2 - 2x + 1)", "note": "Square each bracket"},
+    {"math": "x^2 + 6x + 9 - x^2 - 2x + 1", "note": "Remove the brackets"},
+    {"math": "4x + 10", "note": "Collect like terms"}
+   ],
+   "bad_line": 2,
+   "fix": "x^2 + 6x + 9 - x^2 + 2x - 1",
+   "slip": "minus-before-bracket",
+   "slip_label": "Minus in front of a bracket",
+   "why": "The minus changes both -2x and 1, so they become 2x and -1.",
+   "right_answer": "8x + 8",
+   "fixed_lines": [
+    {"math": "x^2 + 6x + 9 - x^2 + 2x - 1"},
+    {"math": "8x + 8", "note": "Collect like terms"}
+   ]
+  },
+  {
+   "id": "q11w",
+   "twin_of": "q11",
+   "kind": "simplify",
+   "prompt": "Simplify.",
+   "wrong": true,
+   "lines": [
+    {"math": "2(3x - 4) - 5(x - 2)", "note": "The problem"},
+    {"math": "6x - 8 - 5x + 10", "note": "Multiply out both brackets"},
+    {"math": "x - 2", "note": "Collect like terms"}
+   ],
+   "bad_line": 2,
+   "fix": "x + 2",
+   "slip": "arithmetic",
+   "slip_label": "Minus sign gained",
+   "why": "-8 + 10 is 2, not -2.",
+   "right_answer": "x + 2",
+   "fixed_lines": [
+    {"math": "x + 2"}
+   ]
+  },
+  {
+   "id": "q12w",
+   "twin_of": "q12",
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "7x - 3 = 4x + 12", "note": "The problem"},
+    {"math": "3x - 3 = 12", "note": "Subtract 4x from both sides"},
+    {"math": "3x = 9", "note": "Add 3 to both sides"},
+    {"math": "x = 3", "note": "Divide both sides by 3"}
+   ],
+   "bad_line": 2,
+   "fix": "3x = 15",
+   "slip": "sign-when-moving",
+   "slip_label": "A number worked out wrong",
+   "why": "12 + 3 is 15, not 9.",
+   "right_answer": "x = 5",
+   "fixed_lines": [
+    {"math": "3x = 15"},
+    {"math": "x = 5", "note": "Divide both sides by 3"}
+   ]
+  },
+  {
+   "id": "q14w",
+   "twin_of": "q14",
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "2x^2 - 18 = 0", "note": "The problem"},
+    {"math": "2x^2 = 18", "note": "Add 18 to both sides"},
+    {"math": "x^2 = 36", "note": "Divide both sides by 2"},
+    {"math": "x = 6 or x = -6", "note": "Take the square root of both sides"}
+   ],
+   "bad_line": 2,
+   "fix": "x^2 = 9",
+   "slip": "arithmetic",
+   "slip_label": "A number worked out wrong",
+   "why": "18 divided by 2 is 9, not 36.",
+   "right_answer": "x = 3 or x = -3",
+   "fixed_lines": [
+    {"math": "x^2 = 9"},
+    {"math": "x = 3 or x = -3", "note": "Take the square root of both sides"}
+   ]
+  },
+  {
+   "id": "q16w",
+   "twin_of": "q16",
+   "kind": "simplify",
+   "prompt": "Factor fully.",
+   "wrong": true,
+   "lines": [
+    {"math": "3x^2 - 12", "note": "The problem"},
+    {"math": "3(x^2 - 4)", "note": "Take out the common factor 3"},
+    {"math": "3(x - 4)(x + 4)", "note": "Use the difference of two squares"}
+   ],
+   "bad_line": 2,
+   "fix": "3(x - 2)(x + 2)",
+   "slip": "wrong-factors",
+   "slip_label": "Wrong factors",
+   "why": "4 is 2 squared, so the brackets have 2 in them, not 4.",
+   "right_answer": "3(x - 2)(x + 2)",
+   "fixed_lines": [
+    {"math": "3(x - 2)(x + 2)"}
+   ]
+  },
+  {
+   "id": "c01",
+   "from": {"model": "Gemma 4 31B", "run": "shipped", "problem": "p0105"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "8 - 3(x + 2) = 35", "note": "The problem"},
+    {"math": "8 - 3x - 6 = 35", "note": "Multiply out the bracket"},
+    {"math": "2 - 3x = 35", "note": "Collect the numbers"},
+    {"math": "-3x = 27", "note": "Subtract 2 from both sides"},
+    {"math": "x = -9", "note": "Divide both sides by -3"}
+   ],
+   "bad_line": 3,
+   "fix": "-3x = 33",
+   "slip": "arithmetic",
+   "slip_label": "A number worked out wrong",
+   "why": "35 - 2 is 33, not 27.",
+   "right_answer": "x = -11",
+   "fixed_lines": [
+    {"math": "-3x = 33"},
+    {"math": "x = -11", "note": "Divide both sides by -3"}
+   ]
+  },
+  {
+   "id": "c02",
+   "from": {"model": "Gemma 4 31B", "run": "shipped", "problem": "p0148"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "10 - (5x - 5) = 70", "note": "The problem"},
+    {"math": "10 - 5x + 5 = 70", "note": "Remove the bracket"},
+    {"math": "15 - 5x = 70", "note": "Collect the numbers"},
+    {"math": "-5x = 60", "note": "Subtract 15 from both sides"},
+    {"math": "x = -12", "note": "Divide both sides by -5"}
+   ],
+   "bad_line": 3,
+   "fix": "-5x = 55",
+   "slip": "arithmetic",
+   "slip_label": "A number worked out wrong",
+   "why": "70 - 15 is 55, not 60.",
+   "right_answer": "x = -11",
+   "fixed_lines": [
+    {"math": "-5x = 55"},
+    {"math": "x = -11", "note": "Divide both sides by -5"}
+   ]
+  },
+  {
+   "id": "c03",
+   "from": {"model": "Gemma 4 31B", "run": "shipped", "problem": "p0254"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "2x + 3 = 6x + 51", "note": "The problem"},
+    {"math": "-2x + 3 = 51", "note": "Subtract 6x from both sides"},
+    {"math": "-2x = 48", "note": "Subtract 3 from both sides"},
+    {"math": "x = -24", "note": "Divide both sides by -2"}
+   ],
+   "bad_line": 1,
+   "fix": "-4x + 3 = 51",
+   "slip": "arithmetic",
+   "slip_label": "A number worked out wrong",
+   "why": "2x - 6x is -4x, not -2x.",
+   "right_answer": "x = -12",
+   "fixed_lines": [
+    {"math": "-4x + 3 = 51"},
+    {"math": "-4x = 48", "note": "Subtract 3 from both sides"},
+    {"math": "x = -12", "note": "Divide both sides by -4"}
+   ]
+  },
+  {
+   "id": "c04",
+   "from": {"model": "Gemma 4 31B", "run": "shipped", "problem": "p0313"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "3x - 4 = 6x - 25", "note": "The problem"},
+    {"math": "-3x - 4 = -25", "note": "Subtract 6x from both sides"},
+    {"math": "-4 + 25 = -3x", "note": "Add 3x to both sides, then add 25 to both sides"},
+    {"math": "21 = -3x", "note": "Work out the left side"},
+    {"math": "x = -7", "note": "Divide both sides by -3"}
+   ],
+   "bad_line": 2,
+   "fix": "-4 + 25 = 3x",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign gained",
+   "why": "Adding 3x to both sides leaves 3x on the right, not -3x.",
+   "right_answer": "x = 7",
+   "fixed_lines": [
+    {"math": "-4 + 25 = 3x"},
+    {"math": "21 = 3x", "note": "Work out the left side"},
+    {"math": "x = 7", "note": "Divide both sides by 3"}
+   ]
+  },
+  {
+   "id": "c05",
+   "from": {"model": "Gemma 4 31B", "run": "shipped", "problem": "p0932"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "4x - 3 > 8x - 15", "note": "The problem"},
+    {"math": "-4x - 3 > -15", "note": "Subtract 8x from both sides"},
+    {"math": "-3 > -4x - 15", "note": "Add 4x to both sides"},
+    {"math": "12 > -4x", "note": "Add 15 to both sides"},
+    {"math": "x > -3", "note": "Divide both sides by -4 and flip the sign"}
+   ],
+   "bad_line": 2,
+   "fix": "-3 > 4x - 15",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign gained",
+   "why": "Adding 4x to both sides leaves 4x on the right, not -4x.",
+   "right_answer": "x < 3",
+   "fixed_lines": [
+    {"math": "-3 > 4x - 15"},
+    {"math": "12 > 4x", "note": "Add 15 to both sides"},
+    {"math": "x < 3", "note": "Divide both sides by 4"}
+   ]
+  },
+  {
+   "id": "c06",
+   "from": {"model": "Qwen3-4B", "run": "shipped", "problem": "p0065"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "1 - 6(x - 2) = 19", "note": "The problem"},
+    {"math": "6(x - 2) = 19 - 1", "note": "Subtract 1 from both sides"},
+    {"math": "6(x - 2) = 18", "note": "Work out the right side"},
+    {"math": "x - 2 = 3", "note": "Divide both sides by 6"},
+    {"math": "x = 5", "note": "Add 2 to both sides"}
+   ],
+   "bad_line": 1,
+   "fix": "-6(x - 2) = 19 - 1",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign lost",
+   "why": "It is minus 6 times the bracket. The minus sign was lost.",
+   "right_answer": "x = -1",
+   "fixed_lines": [
+    {"math": "-6(x - 2) = 19 - 1"},
+    {"math": "-6(x - 2) = 18", "note": "Work out the right side"},
+    {"math": "x - 2 = -3", "note": "Divide both sides by -6"},
+    {"math": "x = -1", "note": "Add 2 to both sides"}
+   ]
+  },
+  {
+   "id": "c07",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0005"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "2(x + 5) - 4(x - 2) = 6", "note": "The problem"},
+    {"math": "2x + 10 - 4x + 8 = 6", "note": "Multiply out both brackets"},
+    {"math": "-2x + 18 = 6", "note": "Collect like terms"},
+    {"math": "-2x = -12", "note": "Subtract 18 from both sides"},
+    {"math": "x = -6", "note": "Divide both sides by -2"}
+   ],
+   "bad_line": 4,
+   "fix": "x = 6",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign gained",
+   "why": "-12 divided by -2 is 6, not -6.",
+   "right_answer": "x = 6",
+   "fixed_lines": [
+    {"math": "x = 6"}
+   ]
+  },
+  {
+   "id": "c08",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0018"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "8(x + 8) - 5(x + 9) = -17", "note": "The problem"},
+    {"math": "x + 64 - 5x - 45 = -17", "note": "Multiply out both brackets"},
+    {"math": "-4x + 19 = -17", "note": "Collect like terms"},
+    {"math": "-4x = -36", "note": "Subtract 19 from both sides"},
+    {"math": "x = 9", "note": "Divide both sides by -4"}
+   ],
+   "bad_line": 1,
+   "fix": "8x + 64 - 5x - 45 = -17",
+   "slip": "arithmetic",
+   "slip_label": "Multiplied only one term",
+   "why": "The 8 multiplies both x and 8, so x becomes 8x.",
+   "right_answer": "x = -12",
+   "fixed_lines": [
+    {"math": "8x + 64 - 5x - 45 = -17"},
+    {"math": "3x + 19 = -17", "note": "Collect like terms"},
+    {"math": "3x = -36", "note": "Subtract 19 from both sides"},
+    {"math": "x = -12", "note": "Divide both sides by 3"}
+   ]
+  },
+  {
+   "id": "c09",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0035"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "9(x + 1) - 8(x - 2) = 20", "note": "The problem"},
+    {"math": "9x + 9 - 8x - 16 = 20", "note": "Multiply out both brackets"},
+    {"math": "x - 7 = 20", "note": "Collect like terms"},
+    {"math": "x = 27", "note": "Add 7 to both sides"}
+   ],
+   "bad_line": 1,
+   "fix": "9x + 9 - 8x + 16 = 20",
+   "slip": "negative-times-negative",
+   "slip_label": "Negative times negative",
+   "why": "-8 times -2 is +16, not -16.",
+   "right_answer": "x = -5",
+   "fixed_lines": [
+    {"math": "9x + 9 - 8x + 16 = 20"},
+    {"math": "x + 25 = 20", "note": "Collect like terms"},
+    {"math": "x = -5", "note": "Subtract 25 from both sides"}
+   ]
+  },
+  {
+   "id": "c10",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0051"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "6(x - 2) - 9(x - 8) = 45", "note": "The problem"},
+    {"math": "6x - 12 - 9x + 72 = 45", "note": "Multiply out both brackets"},
+    {"math": "3x + 60 = 45", "note": "Collect like terms"},
+    {"math": "3x = -15", "note": "Subtract 60 from both sides"},
+    {"math": "x = -5", "note": "Divide both sides by 3"}
+   ],
+   "bad_line": 2,
+   "fix": "-3x + 60 = 45",
+   "slip": "arithmetic",
+   "slip_label": "Minus sign lost",
+   "why": "6x - 9x is -3x, not 3x.",
+   "right_answer": "x = 5",
+   "fixed_lines": [
+    {"math": "-3x + 60 = 45"},
+    {"math": "-3x = -15", "note": "Subtract 60 from both sides"},
+    {"math": "x = 5", "note": "Divide both sides by -3"}
+   ]
+  },
+  {
+   "id": "c11",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0012"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "5(x + 9) - 4(x + 9) = 19", "note": "The problem"},
+    {"math": "5x + 45 - (4x + 36) = 19", "note": "Multiply out both brackets"},
+    {"math": "5x + 18 - 4x = 19", "note": "Remove the bracket, then collect the numbers"},
+    {"math": "x + 18 = 19", "note": "Collect like terms"},
+    {"math": "x = 1", "note": "Subtract 18 from both sides"}
+   ],
+   "bad_line": 2,
+   "fix": "5x + 9 - 4x = 19",
+   "slip": "arithmetic",
+   "slip_label": "A number worked out wrong",
+   "why": "45 - 36 is 9, not 18.",
+   "right_answer": "x = 10",
+   "fixed_lines": [
+    {"math": "5x + 9 - 4x = 19"},
+    {"math": "x + 9 = 19", "note": "Collect like terms"},
+    {"math": "x = 10", "note": "Subtract 9 from both sides"}
+   ]
+  },
+  {
+   "id": "c12",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0141"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "13 - (3x - 9) = 25", "note": "The problem"},
+    {"math": "13 + 9 - 3x = 25 + 9", "note": "Remove the bracket"},
+    {"math": "22 - 3x = 34", "note": "Collect the numbers"},
+    {"math": "-3x = 12", "note": "Subtract 22 from both sides"},
+    {"math": "x = -4", "note": "Divide both sides by -3"}
+   ],
+   "bad_line": 1,
+   "fix": "13 + 9 - 3x = 25",
+   "slip": "one-side-only",
+   "slip_label": "Changed one side only",
+   "why": "Removing the bracket changes nothing on the right, so 25 stays 25.",
+   "right_answer": "x = -1",
+   "fixed_lines": [
+    {"math": "13 + 9 - 3x = 25"},
+    {"math": "22 - 3x = 25", "note": "Collect the numbers"},
+    {"math": "-3x = 3", "note": "Subtract 22 from both sides"},
+    {"math": "x = -1", "note": "Divide both sides by -3"}
+   ]
+  },
+  {
+   "id": "c13",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0140"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "13 - (2x + 2) = 27", "note": "The problem"},
+    {"math": "13 - 2x - 2 = 27 - 2", "note": "Remove the bracket"},
+    {"math": "11 - 2x = 25", "note": "Collect the numbers"},
+    {"math": "-2x = 14", "note": "Subtract 11 from both sides"},
+    {"math": "x = -7", "note": "Divide both sides by -2"}
+   ],
+   "bad_line": 1,
+   "fix": "13 - 2x - 2 = 27",
+   "slip": "one-side-only",
+   "slip_label": "Changed one side only",
+   "why": "Removing the bracket changes nothing on the right, so 27 stays 27.",
+   "right_answer": "x = -8",
+   "fixed_lines": [
+    {"math": "13 - 2x - 2 = 27"},
+    {"math": "11 - 2x = 27", "note": "Collect the numbers"},
+    {"math": "-2x = 16", "note": "Subtract 11 from both sides"},
+    {"math": "x = -8", "note": "Divide both sides by -2"}
+   ]
+  },
+  {
+   "id": "c14",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0136"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "6 - (x + 5) = -4", "note": "The problem"},
+    {"math": "6 - x - 5 = -4", "note": "Remove the bracket"},
+    {"math": "-x - 5 = -4", "note": "Collect the numbers"},
+    {"math": "-x = 1", "note": "Add 5 to both sides"},
+    {"math": "x = -1", "note": "Multiply both sides by -1"}
+   ],
+   "bad_line": 2,
+   "fix": "-x + 1 = -4",
+   "slip": "arithmetic",
+   "slip_label": "A number left out",
+   "why": "6 - 5 is 1. The 6 went missing.",
+   "right_answer": "x = 5",
+   "fixed_lines": [
+    {"math": "-x + 1 = -4"},
+    {"math": "-x = -5", "note": "Subtract 1 from both sides"},
+    {"math": "x = 5", "note": "Multiply both sides by -1"}
+   ]
+  },
+  {
+   "id": "c15",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0132"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "1 - (2x + 4) = -15", "note": "The problem"},
+    {"math": "1 - 2x = -15 - 4", "note": "Remove the bracket, then add 4 to both sides"},
+    {"math": "1 - 2x = -19", "note": "Work out the right side"},
+    {"math": "-2x = -20", "note": "Subtract 1 from both sides"},
+    {"math": "x = 10", "note": "Divide both sides by -2"}
+   ],
+   "bad_line": 1,
+   "fix": "1 - 2x = -15 + 4",
+   "slip": "minus-before-bracket",
+   "slip_label": "Minus in front of a bracket",
+   "why": "The minus makes the 4 a -4 on the left. Clearing it adds 4 to the right.",
+   "right_answer": "x = 6",
+   "fixed_lines": [
+    {"math": "1 - 2x = -15 + 4"},
+    {"math": "1 - 2x = -11", "note": "Work out the right side"},
+    {"math": "-2x = -12", "note": "Subtract 1 from both sides"},
+    {"math": "x = 6", "note": "Divide both sides by -2"}
+   ]
+  },
+  {
+   "id": "c16",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0066"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "19 - 4(x + 4) = -5", "note": "The problem"},
+    {"math": "19 - 4x - 16 = -5", "note": "Multiply out the bracket"},
+    {"math": "-4x + 3 = -5", "note": "Collect like terms"},
+    {"math": "3 = -4x - 5", "note": "Add 4x to both sides"},
+    {"math": "x = -2", "note": "Add 5 to both sides, then divide by -4"}
+   ],
+   "bad_line": 3,
+   "fix": "3 = 4x - 5",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign gained",
+   "why": "Adding 4x to both sides leaves 4x on the right, not -4x.",
+   "right_answer": "x = 2",
+   "fixed_lines": [
+    {"math": "3 = 4x - 5"},
+    {"math": "x = 2", "note": "Add 5 to both sides, then divide by 4"}
+   ]
+  },
+  {
+   "id": "c17",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0480"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "3(x + 6) = 7x + 54", "note": "The problem"},
+    {"math": "3x - 7x + 6 = 54", "note": "Multiply out the bracket, then subtract 7x from both sides"},
+    {"math": "-4x + 6 = 54", "note": "Collect like terms"},
+    {"math": "-4x = 48", "note": "Subtract 6 from both sides"},
+    {"math": "x = -12", "note": "Divide both sides by -4"}
+   ],
+   "bad_line": 1,
+   "fix": "3x - 7x + 18 = 54",
+   "slip": "multiplied-one-term",
+   "slip_label": "Multiplied only one term",
+   "why": "The 3 multiplies both x and 6, so 6 becomes 18.",
+   "right_answer": "x = -9",
+   "fixed_lines": [
+    {"math": "3x - 7x + 18 = 54"},
+    {"math": "-4x + 18 = 54", "note": "Collect like terms"},
+    {"math": "-4x = 36", "note": "Subtract 18 from both sides"},
+    {"math": "x = -9", "note": "Divide both sides by -4"}
+   ]
+  },
+  {
+   "id": "c18",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0384"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "2(x + 5) = 3x + 11", "note": "The problem"},
+    {"math": "2x + 10 = 3x + 11", "note": "Multiply out the bracket"},
+    {"math": "x + 10 = 11", "note": "Subtract 3x from both sides"},
+    {"math": "x = 1", "note": "Subtract 10 from both sides"}
+   ],
+   "bad_line": 2,
+   "fix": "-x + 10 = 11",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign lost",
+   "why": "2x - 3x is -x, not x.",
+   "right_answer": "x = -1",
+   "fixed_lines": [
+    {"math": "-x + 10 = 11"},
+    {"math": "x = -1", "note": "Subtract 10 from both sides, then multiply by -1"}
+   ]
+  },
+  {
+   "id": "c19",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0388"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "2(x + 7) = 5x + 44", "note": "The problem"},
+    {"math": "2x + 14 = 5x + 44", "note": "Multiply out the bracket"},
+    {"math": "3x + 14 = 44", "note": "Subtract 5x from both sides"},
+    {"math": "3x = 30", "note": "Subtract 14 from both sides"},
+    {"math": "x = 10", "note": "Divide both sides by 3"}
+   ],
+   "bad_line": 2,
+   "fix": "-3x + 14 = 44",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign lost",
+   "why": "2x - 5x is -3x, not 3x.",
+   "right_answer": "x = -10",
+   "fixed_lines": [
+    {"math": "-3x + 14 = 44"},
+    {"math": "-3x = 30", "note": "Subtract 14 from both sides"},
+    {"math": "x = -10", "note": "Divide both sides by -3"}
+   ]
+  },
+  {
+   "id": "c20",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0493"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "7(x - 1) = 9x - 17", "note": "The problem"},
+    {"math": "7x - 7 = 9x - 17", "note": "Multiply out the bracket"},
+    {"math": "-7 = 9x - 7x - 7", "note": "Subtract 7x from both sides"},
+    {"math": "0 = 2x", "note": "Add 7 to both sides, then collect like terms"},
+    {"math": "x = 0", "note": "Divide both sides by 2"}
+   ],
+   "bad_line": 2,
+   "fix": "-7 = 9x - 7x - 17",
+   "slip": "arithmetic",
+   "slip_label": "A number copied wrong",
+   "why": "The last number is -17. It was copied as -7.",
+   "right_answer": "x = 5",
+   "fixed_lines": [
+    {"math": "-7 = 9x - 7x - 17"},
+    {"math": "10 = 2x", "note": "Add 17 to both sides, then collect like terms"},
+    {"math": "x = 5", "note": "Divide both sides by 2"}
+   ]
+  },
+  {
+   "id": "c21",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0152"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "(9x - 24)/3 = x - 10", "note": "The problem"},
+    {"math": "9x - 24 = 3x - 30", "note": "Multiply both sides by 3"},
+    {"math": "-24 = -6x - 30", "note": "Subtract 9x from both sides"},
+    {"math": "6 = -6x", "note": "Add 30 to both sides"},
+    {"math": "x = 1", "note": "Divide both sides by -6"}
+   ],
+   "bad_line": 4,
+   "fix": "x = -1",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign lost",
+   "why": "6 divided by -6 is -1, not 1.",
+   "right_answer": "x = -1",
+   "fixed_lines": [
+    {"math": "x = -1"}
+   ]
+  },
+  {
+   "id": "c22",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0183"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "(12x + 21)/3 = x - 5", "note": "The problem"},
+    {"math": "12x + 21 = 3x - 15", "note": "Multiply both sides by 3"},
+    {"math": "21 = -12x - 15", "note": "Subtract 12x from both sides"},
+    {"math": "36 = -12x", "note": "Add 15 to both sides"},
+    {"math": "x = -3", "note": "Divide both sides by -12"}
+   ],
+   "bad_line": 2,
+   "fix": "21 = -9x - 15",
+   "slip": "arithmetic",
+   "slip_label": "A number worked out wrong",
+   "why": "3x - 12x is -9x, not -12x.",
+   "right_answer": "x = -4",
+   "fixed_lines": [
+    {"math": "21 = -9x - 15"},
+    {"math": "36 = -9x", "note": "Add 15 to both sides"},
+    {"math": "x = -4", "note": "Divide both sides by -9"}
+   ]
+  },
+  {
+   "id": "c23",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0197"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "(10x - 8)/2 = x - 36", "note": "The problem"},
+    {"math": "10x - 8 = 2x - 72", "note": "Multiply both sides by 2"},
+    {"math": "10x - 2x - 8 = -72 + 72", "note": "Subtract 2x from both sides"},
+    {"math": "8x - 8 = 0", "note": "Work out both sides"},
+    {"math": "x = 1", "note": "Add 8 to both sides, then divide by 8"}
+   ],
+   "bad_line": 2,
+   "fix": "10x - 2x - 8 = -72",
+   "slip": "arithmetic",
+   "slip_label": "Changed one side only",
+   "why": "Nothing was added on the left, so the right side stays -72.",
+   "right_answer": "x = -8",
+   "fixed_lines": [
+    {"math": "10x - 2x - 8 = -72"},
+    {"math": "8x - 8 = -72", "note": "Collect like terms"},
+    {"math": "x = -8", "note": "Add 8 to both sides, then divide by 8"}
+   ]
+  },
+  {
+   "id": "c24",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0182"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "(18x - 15)/3 = x + 20", "note": "The problem"},
+    {"math": "6x - 5 = x + 20", "note": "Divide the top by 3"},
+    {"math": "-5 = 5x + 20", "note": "Subtract 6x from both sides"},
+    {"math": "-25 = 5x", "note": "Subtract 20 from both sides"},
+    {"math": "x = -5", "note": "Divide both sides by 5"}
+   ],
+   "bad_line": 2,
+   "fix": "-5 = -5x + 20",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign lost",
+   "why": "x - 6x is -5x, not 5x.",
+   "right_answer": "x = 5",
+   "fixed_lines": [
+    {"math": "-5 = -5x + 20"},
+    {"math": "-25 = -5x", "note": "Subtract 20 from both sides"},
+    {"math": "x = 5", "note": "Divide both sides by -5"}
+   ]
+  },
+  {
+   "id": "c25",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0253"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "6x - 9 = 7x - 15", "note": "The problem"},
+    {"math": "-3 = x - 15", "note": "Subtract 6x from both sides"},
+    {"math": "x = 12", "note": "Add 15 to both sides"}
+   ],
+   "bad_line": 1,
+   "fix": "-9 = x - 15",
+   "slip": "arithmetic",
+   "slip_label": "A number worked out wrong",
+   "why": "Taking away 6x leaves -9 on the left, not -3.",
+   "right_answer": "x = 6",
+   "fixed_lines": [
+    {"math": "-9 = x - 15"},
+    {"math": "x = 6", "note": "Add 15 to both sides"}
+   ]
+  },
+  {
+   "id": "c26",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0301"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "8x + 8 = 9x + 15", "note": "The problem"},
+    {"math": "8x = 7x + 7", "note": "Subtract 8 from both sides"},
+    {"math": "x = 7", "note": "Subtract 7x from both sides"}
+   ],
+   "bad_line": 1,
+   "fix": "8x = 9x + 7",
+   "slip": "arithmetic",
+   "slip_label": "A number worked out wrong",
+   "why": "Only the 15 changes, to 7. 9x stays 9x.",
+   "right_answer": "x = -7",
+   "fixed_lines": [
+    {"math": "8x = 9x + 7"},
+    {"math": "x = -7", "note": "Subtract 9x from both sides, then multiply by -1"}
+   ]
+  },
+  {
+   "id": "c27",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0343"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "3x + 1 = 4x - 7", "note": "The problem"},
+    {"math": "2x + 1 = -7", "note": "Subtract 4x from both sides"},
+    {"math": "2x = -8", "note": "Subtract 1 from both sides"},
+    {"math": "x = -4", "note": "Divide both sides by 2"}
+   ],
+   "bad_line": 1,
+   "fix": "-x + 1 = -7",
+   "slip": "arithmetic",
+   "slip_label": "A number worked out wrong",
+   "why": "3x - 4x is -x, not 2x.",
+   "right_answer": "x = 8",
+   "fixed_lines": [
+    {"math": "-x + 1 = -7"},
+    {"math": "-x = -8", "note": "Subtract 1 from both sides"},
+    {"math": "x = 8", "note": "Multiply both sides by -1"}
+   ]
+  },
+  {
+   "id": "c28",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0332"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "3x - 4 = 8x - 34", "note": "The problem"},
+    {"math": "-4 = 5x - 34", "note": "Subtract 3x from both sides"},
+    {"math": "0 = 5x - 30", "note": "Add 4 to both sides"},
+    {"math": "-5x = -30", "note": "Subtract 5x from both sides"},
+    {"math": "x = -6", "note": "Divide both sides by -5"}
+   ],
+   "bad_line": 4,
+   "fix": "x = 6",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign gained",
+   "why": "-30 divided by -5 is 6, not -6.",
+   "right_answer": "x = 6",
+   "fixed_lines": [
+    {"math": "x = 6"}
+   ]
+  },
+  {
+   "id": "c29",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0247"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "(x - 9)^2 - x^2 = 135", "note": "The problem"},
+    {"math": "x^2 - 18x + 81 - x^2 = 135", "note": "Square the bracket"},
+    {"math": "-18x + 81 = 135", "note": "Collect like terms"},
+    {"math": "-18x = 54", "note": "Subtract 81 from both sides"},
+    {"math": "x = 3", "note": "Divide both sides by -18"}
+   ],
+   "bad_line": 4,
+   "fix": "x = -3",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign lost",
+   "why": "54 divided by -18 is -3, not 3.",
+   "right_answer": "x = -3",
+   "fixed_lines": [
+    {"math": "x = -3"}
+   ]
+  },
+  {
+   "id": "c30",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0223"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "(x + 1)^2 - x^2 = -3", "note": "The problem"},
+    {"math": "x^2 + 2x + 1 - x^2 = 3", "note": "Square the bracket"},
+    {"math": "2x + 1 = 3", "note": "Collect like terms"},
+    {"math": "2x = 2", "note": "Subtract 1 from both sides"},
+    {"math": "x = 1", "note": "Divide both sides by 2"}
+   ],
+   "bad_line": 1,
+   "fix": "x^2 + 2x + 1 - x^2 = -3",
+   "slip": "arithmetic",
+   "slip_label": "A number copied wrong",
+   "why": "The right side is -3. It was copied as 3.",
+   "right_answer": "x = -2",
+   "fixed_lines": [
+    {"math": "x^2 + 2x + 1 - x^2 = -3"},
+    {"math": "2x + 1 = -3", "note": "Collect like terms"},
+    {"math": "2x = -4", "note": "Subtract 1 from both sides"},
+    {"math": "x = -2", "note": "Divide both sides by 2"}
+   ]
+  },
+  {
+   "id": "c31",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0511"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "x^2 - 11x + 30 = 0", "note": "The problem"},
+    {"math": "(x - 4)(x - 7) = 0", "note": "Factor the left side"},
+    {"math": "x = 4 or x = 7", "note": "Set each bracket to zero"}
+   ],
+   "bad_line": 1,
+   "fix": "(x - 5)(x - 6) = 0",
+   "slip": "wrong-factors",
+   "slip_label": "Wrong factors",
+   "why": "-4 times -7 is 28, not 30.",
+   "right_answer": "x = 5 or x = 6",
+   "fixed_lines": [
+    {"math": "(x - 5)(x - 6) = 0"},
+    {"math": "x = 5 or x = 6", "note": "Set each bracket to zero"}
+   ]
+  },
+  {
+   "id": "c32",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0562"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "x^2 + 9x + 8 = 0", "note": "The problem"},
+    {"math": "(x + 4)(x + 2) = 0", "note": "Factor the left side"},
+    {"math": "x = -4 or x = -2", "note": "Set each bracket to zero"}
+   ],
+   "bad_line": 1,
+   "fix": "(x + 8)(x + 1) = 0",
+   "slip": "wrong-factors",
+   "slip_label": "Wrong factors",
+   "why": "4 + 2 is 6, so the middle term would be 6x, not 9x.",
+   "right_answer": "x = -8 or x = -1",
+   "fixed_lines": [
+    {"math": "(x + 8)(x + 1) = 0"},
+    {"math": "x = -8 or x = -1", "note": "Set each bracket to zero"}
+   ]
+  },
+  {
+   "id": "c33",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0524"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "x^2 - 3x - 18 = 0", "note": "The problem"},
+    {"math": "(x - 3)(x + 6) = 0", "note": "Factor the left side"},
+    {"math": "x = 3 or x = -6", "note": "Set each bracket to zero"}
+   ],
+   "bad_line": 1,
+   "fix": "(x + 3)(x - 6) = 0",
+   "slip": "factor-signs-swapped",
+   "slip_label": "Signs swapped when factoring",
+   "why": "(x - 3)(x + 6) multiplies out to x^2 + 3x - 18, not x^2 - 3x - 18.",
+   "right_answer": "x = -3 or x = 6",
+   "fixed_lines": [
+    {"math": "(x + 3)(x - 6) = 0"},
+    {"math": "x = -3 or x = 6", "note": "Set each bracket to zero"}
+   ]
+  },
+  {
+   "id": "c34",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0594"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "x^2 + x - 12 = 0", "note": "The problem"},
+    {"math": "(x + 3)(x - 4) = 0", "note": "Factor the left side"},
+    {"math": "x = -3 or x = 4", "note": "Set each bracket to zero"}
+   ],
+   "bad_line": 1,
+   "fix": "(x - 3)(x + 4) = 0",
+   "slip": "factor-signs-swapped",
+   "slip_label": "Signs swapped when factoring",
+   "why": "(x + 3)(x - 4) multiplies out to x^2 - x - 12, not x^2 + x - 12.",
+   "right_answer": "x = 3 or x = -4",
+   "fixed_lines": [
+    {"math": "(x - 3)(x + 4) = 0"},
+    {"math": "x = 3 or x = -4", "note": "Set each bracket to zero"}
+   ]
+  },
+  {
+   "id": "c35",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0531"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "x^2 + 5x - 6 = 0", "note": "The problem"},
+    {"math": "(x + 7)(x - 1) = 0", "note": "Factor the left side"},
+    {"math": "x = -7 or x = 1", "note": "Set each bracket to zero"}
+   ],
+   "bad_line": 1,
+   "fix": "(x + 6)(x - 1) = 0",
+   "slip": "wrong-factors",
+   "slip_label": "Wrong factors",
+   "why": "7 times -1 is -7, not -6.",
+   "right_answer": "x = -6 or x = 1",
+   "fixed_lines": [
+    {"math": "(x + 6)(x - 1) = 0"},
+    {"math": "x = -6 or x = 1", "note": "Set each bracket to zero"}
+   ]
+  },
+  {
+   "id": "c36",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0655"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "(x - 8)^2 = 36", "note": "The problem"},
+    {"math": "x - 8 = 6 or x - 8 = -6", "note": "Take the square root of both sides"},
+    {"math": "x = 6 + 8 or x = -6 - 8", "note": "Add 8 to both sides"},
+    {"math": "x = 14 or x = -14", "note": "Work out both answers"}
+   ],
+   "bad_line": 2,
+   "fix": "x = 6 + 8 or x = -6 + 8",
+   "slip": "sign-when-moving",
+   "slip_label": "Changed one side only",
+   "why": "Add 8 both times. -6 + 8 is 2.",
+   "right_answer": "x = 14 or x = 2",
+   "fixed_lines": [
+    {"math": "x = 6 + 8 or x = -6 + 8"},
+    {"math": "x = 14 or x = 2", "note": "Work out both answers"}
+   ]
+  },
+  {
+   "id": "c37",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0668"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "(x + 8)^2 = 121", "note": "The problem"},
+    {"math": "x + 8 = 11 or x + 8 = -11", "note": "Take the square root of both sides"},
+    {"math": "x = 3 or x = -4", "note": "Subtract 8 from both sides"}
+   ],
+   "bad_line": 2,
+   "fix": "x = 3 or x = -19",
+   "slip": "sign-when-moving",
+   "slip_label": "A number worked out wrong",
+   "why": "-11 - 8 is -19, not -4.",
+   "right_answer": "x = 3 or x = -19",
+   "fixed_lines": [
+    {"math": "x = 3 or x = -19"}
+   ]
+  },
+  {
+   "id": "c38",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0631"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "6x^2 + x = 19x", "note": "The problem"},
+    {"math": "6x^2 = 19x - x", "note": "Subtract x from both sides"},
+    {"math": "6x^2 + 18x = 0", "note": "Collect like terms, then subtract 18x from both sides"},
+    {"math": "6x(x + 3) = 0", "note": "Take out the common factor 6x"},
+    {"math": "x = 0 or x = -3", "note": "Set each part to zero"}
+   ],
+   "bad_line": 2,
+   "fix": "6x^2 - 18x = 0",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign lost",
+   "why": "Subtracting 18x from both sides leaves -18x on the left.",
+   "right_answer": "x = 0 or x = 3",
+   "fixed_lines": [
+    {"math": "6x^2 - 18x = 0"},
+    {"math": "6x(x - 3) = 0", "note": "Take out the common factor 6x"},
+    {"math": "x = 0 or x = 3", "note": "Set each part to zero"}
+   ]
+  },
+  {
+   "id": "c39",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0796"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "-11 - 6x > -23", "note": "The problem"},
+    {"math": "6x > -23 + 11", "note": "Add 11 to both sides"},
+    {"math": "6x > -12", "note": "Work out the right side"},
+    {"math": "x > -2", "note": "Divide both sides by 6"}
+   ],
+   "bad_line": 1,
+   "fix": "-6x > -23 + 11",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign lost",
+   "why": "Adding 11 clears the -11. The minus in front of 6x stays.",
+   "right_answer": "x < 2",
+   "fixed_lines": [
+    {"math": "-6x > -23 + 11"},
+    {"math": "-6x > -12", "note": "Work out the right side"},
+    {"math": "x < 2", "note": "Divide both sides by -6 and flip the sign"}
+   ]
+  },
+  {
+   "id": "c40",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0829"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "16 - 2x > -4", "note": "The problem"},
+    {"math": "-2x > -4 - 16", "note": "Subtract 16 from both sides"},
+    {"math": "-2x > -20", "note": "Work out the right side"},
+    {"math": "x > 10", "note": "Divide both sides by -2"}
+   ],
+   "bad_line": 3,
+   "fix": "x < 10",
+   "slip": "inequality-not-flipped",
+   "slip_label": "Inequality sign not flipped",
+   "why": "Dividing both sides by a negative number turns the sign around.",
+   "right_answer": "x < 10",
+   "fixed_lines": [
+    {"math": "x < 10"}
+   ]
+  },
+  {
+   "id": "c41",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0795"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "-9 - 5x < 36", "note": "The problem"},
+    {"math": "-5x < 45", "note": "Add 9 to both sides"},
+    {"math": "x < -9", "note": "Divide both sides by -5"}
+   ],
+   "bad_line": 2,
+   "fix": "x > -9",
+   "slip": "inequality-not-flipped",
+   "slip_label": "Inequality sign not flipped",
+   "why": "Dividing both sides by a negative number turns the sign around.",
+   "right_answer": "x > -9",
+   "fixed_lines": [
+    {"math": "x > -9"}
+   ]
+  },
+  {
+   "id": "c42",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0914"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "9x - 2 > 2x - 37", "note": "The problem"},
+    {"math": "9x > 2x - 35", "note": "Add 2 to both sides"},
+    {"math": "7x < -35", "note": "Subtract 2x from both sides"},
+    {"math": "x < -5", "note": "Divide both sides by 7"}
+   ],
+   "bad_line": 2,
+   "fix": "7x > -35",
+   "slip": "flipped-for-nothing",
+   "slip_label": "Sign flipped for no reason",
+   "why": "The sign only turns when you multiply or divide by a negative number.",
+   "right_answer": "x > -5",
+   "fixed_lines": [
+    {"math": "7x > -35"},
+    {"math": "x > -5", "note": "Divide both sides by 7"}
+   ]
+  },
+  {
+   "id": "c43",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0942"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "2x + 8 > 3x + 10", "note": "The problem"},
+    {"math": "2x < 3x + 10 - 8", "note": "Subtract 8 from both sides"},
+    {"math": "2x < 3x + 2", "note": "Work out the right side"},
+    {"math": "-x < 2", "note": "Subtract 3x from both sides"},
+    {"math": "x > -2", "note": "Multiply both sides by -1 and flip the sign"}
+   ],
+   "bad_line": 1,
+   "fix": "2x > 3x + 10 - 8",
+   "slip": "flipped-for-nothing",
+   "slip_label": "Sign flipped for no reason",
+   "why": "The sign only turns when you multiply or divide by a negative number.",
+   "right_answer": "x < -2",
+   "fixed_lines": [
+    {"math": "2x > 3x + 10 - 8"},
+    {"math": "2x > 3x + 2", "note": "Work out the right side"},
+    {"math": "-x > 2", "note": "Subtract 3x from both sides"},
+    {"math": "x < -2", "note": "Multiply both sides by -1 and flip the sign"}
+   ]
+  },
+  {
+   "id": "c44",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0997"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "4 - 3(x + 4) < -23", "note": "The problem"},
+    {"math": "4 - 3x - 12 < -23", "note": "Multiply out the bracket"},
+    {"math": "-8 - 3x < -23", "note": "Collect the numbers"},
+    {"math": "-3x < -9", "note": "Add 8 to both sides"},
+    {"math": "x > 3", "note": "Divide both sides by -3 and flip the sign"}
+   ],
+   "bad_line": 3,
+   "fix": "-3x < -15",
+   "slip": "arithmetic",
+   "slip_label": "A number worked out wrong",
+   "why": "-23 + 8 is -15, not -9.",
+   "right_answer": "x > 5",
+   "fixed_lines": [
+    {"math": "-3x < -15"},
+    {"math": "x > 5", "note": "Divide both sides by -3 and flip the sign"}
+   ]
+  },
+  {
+   "id": "c45",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p1000"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "8 - 9(x - 8) < 53", "note": "The problem"},
+    {"math": "8 - 9x + 72 < 53 + 9", "note": "Multiply out the bracket"},
+    {"math": "80 - 9x < 62", "note": "Collect the numbers"},
+    {"math": "-9x < -18", "note": "Subtract 80 from both sides"},
+    {"math": "x > 2", "note": "Divide both sides by -9 and flip the sign"}
+   ],
+   "bad_line": 1,
+   "fix": "8 - 9x + 72 < 53",
+   "slip": "one-side-only",
+   "slip_label": "Changed one side only",
+   "why": "Multiplying out changes nothing on the right, so 53 stays 53.",
+   "right_answer": "x > 3",
+   "fixed_lines": [
+    {"math": "8 - 9x + 72 < 53"},
+    {"math": "80 - 9x < 53", "note": "Collect the numbers"},
+    {"math": "-9x < -27", "note": "Subtract 80 from both sides"},
+    {"math": "x > 3", "note": "Divide both sides by -9 and flip the sign"}
+   ]
+  },
+  {
+   "id": "c46",
+   "from": {"model": "Qwen3.5-2B", "run": "steady", "problem": "p0767"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "7 - 2x < -17", "note": "The problem"},
+    {"math": "-2x < -17 - 7", "note": "Subtract 7 from both sides"},
+    {"math": "-2x < -20", "note": "Work out the right side"},
+    {"math": "x > 10", "note": "Divide both sides by -2 and flip the sign"}
+   ],
+   "bad_line": 2,
+   "fix": "-2x < -24",
+   "slip": "arithmetic",
+   "slip_label": "A number worked out wrong",
+   "why": "-17 - 7 is -24, not -20.",
+   "right_answer": "x > 12",
+   "fixed_lines": [
+    {"math": "-2x < -24"},
+    {"math": "x > 12", "note": "Divide both sides by -2 and flip the sign"}
+   ]
+  },
+  {
+   "id": "c47",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0780"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "3 - 6x > -27", "note": "The problem"},
+    {"math": "3 > -6x - 27", "note": "Add 6x to both sides"},
+    {"math": "30 > -6x", "note": "Add 27 to both sides"},
+    {"math": "x > -5", "note": "Divide both sides by -6 and flip the sign"}
+   ],
+   "bad_line": 1,
+   "fix": "3 > 6x - 27",
+   "slip": "sign-when-moving",
+   "slip_label": "Minus sign gained",
+   "why": "Adding 6x to both sides leaves 6x on the right, not -6x.",
+   "right_answer": "x < 5",
+   "fixed_lines": [
+    {"math": "3 > 6x - 27"},
+    {"math": "30 > 6x", "note": "Add 27 to both sides"},
+    {"math": "x < 5", "note": "Divide both sides by 6"}
+   ]
+  },
+  {
+   "id": "c48",
+   "from": {"model": "Qwen3.5-2B", "run": "shipped", "problem": "p0864"},
+   "kind": "solve",
+   "prompt": "Solve for x.",
+   "wrong": true,
+   "lines": [
+    {"math": "2x - 3 <= -9", "note": "The problem"},
+    {"math": "2x - 3 + 9 >= -9 + 9", "note": "Add 9 to both sides"},
+    {"math": "2x + 6 >= 0", "note": "Work out both sides"},
+    {"math": "2x >= -6", "note": "Subtract 6 from both sides"},
+    {"math": "x >= -3", "note": "Divide both sides by 2"}
+   ],
+   "bad_line": 1,
+   "fix": "2x - 3 + 9 <= -9 + 9",
+   "slip": "flipped-for-nothing",
+   "slip_label": "Sign flipped for no reason",
+   "why": "The sign only turns when you multiply or divide by a negative number.",
+   "right_answer": "x <= -3",
+   "fixed_lines": [
+    {"math": "2x - 3 + 9 <= -9 + 9"},
+    {"math": "2x + 6 <= 0", "note": "Work out both sides"},
+    {"math": "2x <= -6", "note": "Subtract 6 from both sides"},
+    {"math": "x <= -3", "note": "Divide both sides by 2"}
+   ]
+  }
+]

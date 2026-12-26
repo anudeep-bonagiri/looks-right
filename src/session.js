@@ -2,7 +2,6 @@
 // No network, no storage. Everything here is covered by src/session.test.js.
 
 export const PART_SIZE = 5
-export const WRONG_PER_PART = 2
 
 export function shuffle(list, rng = Math.random) {
   const out = [...list]
@@ -13,40 +12,36 @@ export function shuffle(list, rng = Math.random) {
   return out
 }
 
-// Two parts of five, each with two planted items and three correct ones. No item repeats.
-export function pickSession(bank, rng = Math.random) {
-  const wrong = shuffle(bank.filter((i) => i.wrong), rng)
-  const right = shuffle(bank.filter((i) => !i.wrong), rng)
-  const rightPerPart = PART_SIZE - WRONG_PER_PART
-  if (wrong.length < 2 * WRONG_PER_PART || right.length < 2 * rightPerPart) {
-    throw new Error('bank is too small for two parts')
+// A coin flip for each solution: true is a wrong one. So five can hold no wrong one, or five, and what the
+// others turned out to be says nothing about the next. `some` flips again when all five come up right:
+// part one has to have something to show, and there the student has not been told that any are wrong.
+export function flipCoins(rng, some = false) {
+  let flips
+  do flips = Array.from({ length: PART_SIZE }, () => rng() < 0.5)
+  while (some && !flips.includes(true))
+  return flips
+}
+const deal = (five, flips) => five.map((problem, i) => (flips[i] ? problem.wrong : problem.right))
+
+// Two parts of five problems. No problem comes twice, in either version.
+export function pickSession(problems, rng = Math.random) {
+  if (problems.length < 2 * PART_SIZE) throw new Error('bank is too small for two parts')
+  const mixed = shuffle(problems, rng)
+  return {
+    part1: deal(mixed.slice(0, PART_SIZE), flipCoins(rng, true)),
+    part2: deal(mixed.slice(PART_SIZE, 2 * PART_SIZE), flipCoins(rng)),
   }
-  const part = (n) =>
-    shuffle(
-      [
-        ...wrong.slice(n * WRONG_PER_PART, (n + 1) * WRONG_PER_PART),
-        ...right.slice(n * rightPerPart, (n + 1) * rightPerPart),
-      ],
-      rng,
-    )
-  return { part1: part(0), part2: part(1) }
 }
 
-// Five more once the sitting is over. Solutions this student has not seen come first.
-export function pickMore(bank, seenIds, rng = Math.random) {
+// ?seed=10: the ten solutions in the video, in the same order.
+export const VIDEO = { part1: ['q14', 'q02', 'q05', 'q06', 'q04'], part2: ['q16', 'q11', 'q08', 'q15', 'q09'] }
+
+// Five more once the sitting is over. Problems this student has not seen come first.
+export function pickMore(problems, seenIds, rng = Math.random) {
   const seen = new Set(seenIds)
-  const take = (list, n) => {
-    const mixed = shuffle(list, rng)
-    return [...mixed.filter((i) => !seen.has(i.id)), ...mixed.filter((i) => seen.has(i.id))].slice(0, n)
-  }
-  const items = shuffle(
-    [
-      ...take(bank.filter((i) => i.wrong), WRONG_PER_PART),
-      ...take(bank.filter((i) => !i.wrong), PART_SIZE - WRONG_PER_PART),
-    ],
-    rng,
-  )
-  return { items, repeats: items.filter((i) => seen.has(i.id)).length }
+  const mixed = shuffle(problems, rng)
+  const five = shuffle([...mixed.filter((p) => !seen.has(p.id)), ...mixed.filter((p) => seen.has(p.id))].slice(0, PART_SIZE), rng)
+  return { items: deal(five, flipCoins(rng)), repeats: five.filter((p) => seen.has(p.id)).length }
 }
 
 // Part one. The student does not know yet that some solutions are wrong.
@@ -99,32 +94,71 @@ export function scoreSession(answers) {
 
 const NOT_YET = '\u201cNot yet\u201d'
 
-// The sentence on the reveal screen. Built only from what the student said. A part has two wrong ones.
-export function revealHeadline({ wrongAccepted: could, wrongUnsure: unsure }) {
-  const first = 'Two of those were wrong'
-  if (could === 2) return `${first}, and you said you could do both.`
-  if (unsure === 2) return `${first}. You said ${NOT_YET} to both.`
-  if (could + unsure === 0) return `${first}, and you flagged both.`
-  if (could && unsure) return `${first}. You said you could do one, and ${NOT_YET} to the other.`
-  if (could) return `${first}. You said you could do one and flagged the other.`
-  return `${first}. You flagged one and said ${NOT_YET} to the other.`
+const WORD = ['none', 'one', 'two', 'three', 'four', 'five']
+const allOf = (n) => (n === 1 ? 'it' : n === 2 ? 'both' : `all ${WORD[n]}`)
+const list = (parts) => (parts.length < 3 ? parts.join(' and ') : `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`)
+
+// The sentence on the reveal screen. Built only from what the student said.
+export function revealHeadline({ wrongShown: n, wrongAccepted: could, wrongUnsure: unsure }) {
+  const first = n === 1 ? 'One of those was wrong' : n === PART_SIZE ? 'All five of those were wrong' : `${WORD[n][0].toUpperCase()}${WORD[n].slice(1)} of those were wrong`
+  const flagged = n - could - unsure
+  if (could === n) return `${first}, and you said you could do ${allOf(n)}.`
+  if (unsure === n) return `${first}. You said ${NOT_YET} to ${allOf(n)}.`
+  if (flagged === n) return `${first}, and you flagged ${allOf(n)}.`
+  if (n === 2) {
+    if (could && unsure) return `${first}. You said you could do one, and ${NOT_YET} to the other.`
+    if (could) return `${first}. You said you could do one and flagged the other.`
+    return `${first}. You flagged one and said ${NOT_YET} to the other.`
+  }
+  return `${first}. You ${list([
+    could && `said you could do ${WORD[could]}`,
+    flagged && `flagged ${WORD[flagged]}`,
+    unsure && `said ${NOT_YET} to ${WORD[unsure]}`,
+  ].filter(Boolean))}.`
 }
+
+const wrongOnes = (n) => (n === 1 ? 'wrong one' : 'wrong ones')
+const rightOnes = (n) => (n === 1 ? 'right one' : 'right ones')
 
 // The comparison on the result screen. Tapping any line stops a wrong one from counting as accepted,
 // so the second half says how many exact lines were found and what it cost in right ones.
+// A part can have no wrong one, or no right one. Then it says so, and never "0 of 0".
 export function resultSentence({ part1, part2 }) {
+  const before =
+    `Before you knew, you accepted ${part1.wrongAccepted} of ${part1.wrongShown} ${wrongOnes(part1.wrongShown)}` +
+    (part1.wrongUnsure ? ` and said ${NOT_YET} to ${part1.wrongUnsure}. ` : '. ')
+  if (!part2.wrongShown) return `${before}Once you knew, none of the five were wrong, and you doubted ${part2.rightDoubted || 'none'} of them.`
+  if (!part2.rightShown) return `${before}Once you knew, all five were wrong, and you found the wrong line in ${part2.linesFound}.`
   return (
-    `Before you knew, you accepted ${part1.wrongAccepted} of ${part1.wrongShown} wrong ones` +
-    (part1.wrongUnsure ? ` and said ${NOT_YET} to ${part1.wrongUnsure}. ` : '. ') +
+    before +
     `Once you knew, you found the wrong line in ${part2.linesFound} of ${part2.wrongShown} ` +
-    `and doubted ${part2.rightDoubted} of ${part2.rightShown} right ones.`
+    `and doubted ${part2.rightDoubted} of ${part2.rightShown} ${rightOnes(part2.rightShown)}.`
   )
 }
 
-export function moreSentence({ wrongShown, wrongAccepted, linesFound }) {
+export function moreSentence({ wrongShown, wrongAccepted, linesFound, rightDoubted }) {
+  if (!wrongShown) return `None of these five were wrong. You doubted ${rightDoubted || 'none'} of them.`
+  if (wrongShown === 1) {
+    return linesFound ? 'One was wrong, and you found the line.' : wrongAccepted ? 'One was wrong, and you let it through.' : 'One was wrong. You tapped a different line.'
+  }
   const elsewhere = wrongShown - wrongAccepted - linesFound
   return (
     `Of the ${wrongShown} wrong ones, you found the line in ${linesFound} and let ${wrongAccepted} through.` +
     (elsewhere ? ` In ${elsewhere} you tapped a different line.` : '')
   )
+}
+
+// The two big numbers. A count out of nothing is not a score, so it is said in words.
+export function bigNumbers(answers) {
+  const more = answers.filter((a) => a.part === 3)
+  const s = more.length ? scorePart(more) : scoreSession(answers)
+  const five = more.length ? 'of these five were' : 'of the ten were'
+  return [
+    !s.wrongShown
+      ? ['None', `${five} wrong`]
+      : more.length
+        ? [`${s.linesFound} of ${s.wrongShown}`, `wrong ${s.wrongShown === 1 ? 'line' : 'lines'} found`]
+        : [`${s.wrongAccepted} of ${s.wrongShown}`, `${wrongOnes(s.wrongShown)} accepted`],
+    s.rightShown ? [`${s.rightDoubted} of ${s.rightShown}`, `${rightOnes(s.rightShown)} doubted`] : ['None', `${five} right, so none to doubt`],
+  ]
 }
