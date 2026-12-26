@@ -1031,9 +1031,9 @@ export function Report({ onBack, backLabel = 'Back', over }) {
           solution is the lines above the slip, then the corrected ones. It is checked again as a whole.
         </p>
         <p>
-          The short notes beside each line are checked too. The script does what the note says to the line above and
-          has to get this line. It did that for {whole.notes_checked} of {whole.steps_checked}. The other{' '}
-          {whole.notes_not_checked.length} are on the solution that divides by x.
+          The short notes beside each line are checked too. The script does what the note says to the line above. That
+          has to give the line, or on a wrong line it must not. It can do that for {whole.notes_checked} of{' '}
+          {whole.steps_checked}. The other {whole.notes_not_checked.length} are on the solution that divides by x.
         </p>
         <p>
           How answers are counted: “I could do this” on a wrong solution counts as accepting it. “Not yet” is

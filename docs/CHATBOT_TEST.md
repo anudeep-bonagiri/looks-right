@@ -51,7 +51,7 @@ This is the first line that doesn't follow, in the 259 wrong answers from Qwen3.
 | Another sign slip when multiplying out | 1 | 0 | |
 | Something else | 16 | 1 | |
 
-**The planted mistakes are real, but they aren't the usual ones.** They're 11 of the 259. The slip in the demo does happen, almost to the letter: Qwen3.5-2B turned 9(x + 1) - 8(x - 2) = 20 into 9x + 9 - 8x - 16 = 20 and got x = 27, not -5. It also wrote "remember to flip the inequality sign" and then didn't flip it. But "Divided only one term" never came up, and neither did "Lost the negative square root". What it does most is get a number wrong. None of the 11 slips from the three larger models was a planted kind: 8 were a wrong number and 3 a lost minus sign.
+**The planted mistakes are real, but they aren't the usual ones.** They're 11 of the 259. (That was the page as it was then. On December 26 I added 48 problems from this test, each with a wrong line one of these chatbots wrote: [GUESS_TEST.md](GUESS_TEST.md#how-the-bank-grew).) The slip in the demo does happen, almost to the letter: Qwen3.5-2B turned 9(x + 1) - 8(x - 2) = 20 into 9x + 9 - 8x - 16 = 20 and got x = 27, not -5. It also wrote "remember to flip the inequality sign" and then didn't flip it. But "Divided only one term" never came up, and neither did "Lost the negative square root". What it does most is get a number wrong. None of the 11 slips from the three larger models was a planted kind: 8 were a wrong number and 3 a lost minus sign.
 
 ### What I read myself
 

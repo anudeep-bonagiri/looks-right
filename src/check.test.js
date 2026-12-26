@@ -74,6 +74,25 @@ describe('putting the answer back', () => {
     expect([caught(bank.filter((i) => i.wrong)), bank.filter((i) => i.wrong).length]).toEqual([5, 6])
   })
 
+  it('an inequality: two numbers the answer allows, one right next to it and one far away, show every wrong one', () => {
+    const holds = { '<': (a, b) => a < b, '>': (a, b) => a > b, '<=': (a, b) => a <= b, '>=': (a, b) => a >= b }
+    const number = (text) => text.split('/').map(Number).reduce((n, d) => n / d)
+    const unequal = problems.filter((p) => /[<>]/.test(p.wrong.lines[0].math))
+    expect(unequal).toHaveLength(13)
+    for (const { right, wrong } of unequal) {
+      const [, left, rel, side] = wrong.lines[0].math.match(/^(.*?) (<=|>=|<|>) (.*)$/)
+      const works = (item) => {
+        const [, way, edge] = item.lines.at(-1).math.match(/^x (\S+) (\S+)$/)
+        const toward = way[0] === '<' ? -1 : 1
+        return [1, 100].every((far) => {
+          const x = String(Number(edge) + toward * far)
+          return holds[rel](number(valueOf(left, x)), number(valueOf(side, x)))
+        })
+      }
+      expect([wrong.id, works(wrong), works(right)]).toEqual([wrong.id, false, true])
+    }
+  })
+
   it('sets the number into line 1 the way it would be written by hand', () => {
     const put = (id, x) => plain(substitute(all.find((i) => i.id === id).lines[0].math, x).replace(/[\u0001\u0002]/g, ''))
     expect(put('q02', '-5')).toBe('2(-5 + 3) - 3(-5 - 2) = 5')
