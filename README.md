@@ -140,4 +140,4 @@ How the solutions are dealt and scored is in [src/session.js](src/session.js). R
 
 ## AI use
 
-The solutions, the code and this text were drafted with Claude Code. No model is called while the site runs.
+An AI model drafted the solutions, and a script checks every step ([scripts/checker.py](scripts/checker.py)). No model is called while the site runs.

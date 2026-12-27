@@ -467,7 +467,7 @@ function About({ onClose, onReport }) {
         could have done it yourself.
       </p>
       <p>No login. No name. Nothing leaves this device.</p>
-      <p>The solutions and the code were drafted with Claude Code. No model is called while the site runs.</p>
+      <p>An AI model drafted the solutions, and a script checks every step. No model is called while the site runs.</p>
       {onReport ? (
         <>
           <p>Part one never said that some solutions had a mistake. That was the test.</p>
