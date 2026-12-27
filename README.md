@@ -102,9 +102,11 @@ Every student says yes first, gives no name, and is told at the end what the che
 
 ## Run it
 
-Built and tested on Node 24 and Python 3 with SymPy 1.14 (`pip install -r requirements.txt`).
+Built and tested on Node 24 and Python 3 with SymPy 1.14.
 
 ```
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
 npm install
 npm run dev      # the app, on the address it prints
 npm run check    # check all 128 solutions and the paper sheet with SymPy, and rewrite the report
